@@ -21,9 +21,7 @@
 }
 
 .nm2-editorial > *,
-.nm2-project-detail > *,
-.nm2-capability-composition > *,
-.nm2-project-ledger > * {
+.nm2-project-detail > * {
   min-width: 0;
 }
 
@@ -71,13 +69,6 @@
   text-align: center;
 }
 
-.nm2-invitation > a {
-  min-height: 2.75rem;
-  height: auto;
-  white-space: normal;
-  text-align: center;
-}
-
 .nm2-statement-section {
   background: var(--nm2-section);
 }
@@ -87,59 +78,6 @@
   gap: 2rem;
   align-items: center;
   margin-block-start: 1.5rem;
-}
-
-.nm2-fact-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  color: var(--nm2-text);
-  font-size: 0.875rem;
-}
-
-.nm2-fact-tags li {
-  padding-block: 0.5rem;
-  border-block-end: 1px solid var(--nm2-line);
-}
-
-.nm2-memory-art {
-  max-width: 26rem;
-  width: 100%;
-  justify-self: center;
-}
-
-.nm2-memory-art svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  stroke-width: 1.5;
-}
-
-.nm2-art-orbit {
-  stroke: var(--nm2-spectrum-violet);
-}
-
-.nm2-art-orbit-secondary {
-  stroke: var(--nm2-spectrum-teal);
-}
-
-.nm2-art-memory-back,
-.nm2-art-memory-top {
-  fill: var(--nm2-surface);
-  stroke: var(--nm2-spectrum-ice);
-}
-
-.nm2-art-memory-line {
-  stroke: var(--nm2-spectrum-ice);
-}
-
-.nm2-project-ledger {
-  display: grid;
-  gap: 1.5rem;
-  padding: 2rem 0;
-  margin-block-start: 2rem;
-  border-block-end: 1px solid var(--nm2-line);
-  align-items: start;
 }
 
 .nm2-ledger-name {
@@ -156,28 +94,7 @@
   color: var(--nm2-text);
 }
 
-.nm2-ledger-summary {
-  color: var(--nm2-text);
-}
-
-.nm2-capability-section {
-  background: var(--nm2-section);
-}
-
-.nm2-capability-composition {
-  display: grid;
-  gap: 2rem;
-}
-
-.nm2-current-capability {
-  padding: clamp(1.5rem, 4vw, 3rem);
-}
-
-.nm2-future-capability {
-  padding: 0.5rem 0;
-}
-
-:is(.nm2-current-capability, .nm2-future-capability, .nm2-method-list article,
+:is(.nm2-method-list article,
   .nm2-mechanism-steps li, .nm2-contribution-paths article, .nm2-safety article) h3 {
   font-family: var(--font-heading);
   font-size: clamp(1.375rem, 2vw, 1.75rem);
@@ -189,57 +106,13 @@
   text-wrap: balance;
 }
 
-:is(.nm2-current-capability, .nm2-future-capability, .nm2-method-list article,
+:is(.nm2-method-list article,
   .nm2-contribution-paths article, .nm2-safety article) > p {
   max-width: 68ch;
   color: var(--nm2-muted);
   line-height: 1.65;
 }
 
-.nm2-context-flow {
-  margin-block: 2.5rem 1.5rem;
-}
-
-.nm2-context-flow ol {
-  display: grid;
-  gap: 1rem;
-}
-
-.nm2-context-flow li {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  align-items: center;
-  min-width: 0;
-  text-align: center;
-}
-
-.nm2-context-flow li span {
-  width: 100%;
-  padding: 1rem;
-  border: 1px solid var(--nm2-line);
-  border-radius: var(--nm2-radius-sm);
-  background: var(--nm2-section);
-  font-size: 0.9375rem;
-  color: var(--nm2-text);
-}
-
-.nm2-context-flow li:nth-child(2) span {
-  border-color: var(--nm2-spectrum-teal);
-}
-
-.nm2-context-flow li svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--nm2-structure);
-  transform: rotate(90deg);
-}
-
-.nm2-context-flow li:last-child svg {
-  display: none;
-}
-
-.nm2-context-flow figcaption,
 .nm2-mechanism figcaption {
   margin-block-start: 1.5rem;
   max-width: 72ch;
@@ -247,27 +120,6 @@
   font-size: 0.875rem;
   line-height: 1.65;
 }
-
-.nm2-map-state {
-  margin-block: 1.5rem;
-  font-size: 0.875rem;
-  color: var(--nm2-text);
-}
-
-.nm2-future-arcs {
-  max-width: 20rem;
-  margin-block-end: 1.5rem;
-}
-
-.nm2-future-arcs svg {
-  width: 100%;
-  height: auto;
-  stroke-width: 1.5;
-}
-
-.nm2-future-arcs path:nth-child(1) { stroke: var(--nm2-spectrum-violet); }
-.nm2-future-arcs path:nth-child(2) { stroke: var(--nm2-spectrum-rose); }
-.nm2-future-arcs path:nth-child(3) { stroke: var(--nm2-spectrum-amber); }
 
 .nm2-method-list {
   display: grid;
@@ -285,10 +137,6 @@
 
 .nm2-invitation {
   padding: clamp(1.5rem, 5vw, 4rem);
-}
-
-.nm2-invitation > a {
-  max-width: 100%;
 }
 
 .nm2-question-link {
@@ -388,10 +236,6 @@
    vanish, so the selected cell's tone remaps to a readable mid-silver. */
 .nm2-page .nm2-section--paper .nm2-holon-field {
   --nm2-spectrum-silver: #76879c;
-}
-
-.nm2-product-intro > a {
-  margin-block-end: 1.5rem;
 }
 
 .nm2-product-status {
@@ -930,26 +774,6 @@ html[data-motion="on"] .nm2-orbit-sigil__traveler {
 }
 
 @media (min-width: 40rem) {
-  .nm2-context-flow ol {
-    grid-template-columns: 1fr 1.3fr 1fr;
-    gap: 0.75rem;
-  }
-
-  .nm2-context-flow li {
-    flex-direction: row;
-    gap: 0.5rem;
-  }
-
-  .nm2-context-flow li span {
-    padding: 1rem 0.75rem;
-  }
-
-  .nm2-context-flow li svg {
-    width: 1rem;
-    flex-shrink: 0;
-    transform: none;
-  }
-
   .nm2-facts > div {
     grid-template-columns: minmax(8rem, 1fr) 2fr;
     gap: 1.5rem;
@@ -1034,20 +858,9 @@ html[data-motion="on"] .nm2-orbit-sigil__traveler {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
 
-  .nm2-project-ledger {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) auto;
-    gap: 2rem;
-  }
-
   .nm2-ledger-name {
     align-items: start;
     flex-direction: column;
-  }
-
-  .nm2-capability-composition {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 4rem;
-    align-items: center;
   }
 
   .nm2-swatches {
@@ -1210,5 +1023,5 @@ html[data-motion="on"] .nm2-orbit-sigil__traveler {
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1;
-  color: var(--nm2-ink);
+  color: var(--nm2-text);
 }

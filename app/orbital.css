@@ -227,10 +227,6 @@ html[data-motion="off"] .nm2-site *::after {
 .nm2-section + .nm2-section {
   border-top: 1px solid color-mix(in srgb, var(--nm2-line) 40%, transparent);
 }
-.nm2-section--band {
-  background: var(--nm2-section);
-}
-
 /* SectionHeading */
 .nm2-section-heading {
   max-width: 42rem;
@@ -351,12 +347,18 @@ html[data-motion="off"] .nm2-site *::after {
 .nm2-faq__question::-webkit-details-marker {
   display: none;
 }
+/* Drawn plus, not a text glyph: two 1.5px bars in the scene grammar's
+   structural weight; the open state rotates it into an ×. */
 .nm2-faq__question::after {
-  content: "+";
+  content: "";
   flex: none;
-  font-family: var(--font-mono);
-  font-size: 1.125rem;
+  align-self: center;
+  width: 0.75rem;
+  height: 0.75rem;
   color: var(--nm2-structure);
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
   transition: transform 0.2s ease, color 180ms ease;
 }
 @media (hover: hover) and (pointer: fine) {

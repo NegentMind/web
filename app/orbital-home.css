@@ -13,7 +13,6 @@
 }
 
 .nm2-home .nm2-section--paper {
-  background: var(--nm2-section);
   color: var(--nm2-text);
   position: relative;
   isolation: isolate;
