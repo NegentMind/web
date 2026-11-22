@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ActionLink } from "@/components/nm/v2/action-link";
+import { JsonLd } from "@/components/nm/v2/json-ld";
 import { FieldCanvas } from "@/components/nm/v2/field-canvas";
 import { PageCta } from "@/components/nm/v2/page-cta";
 import { PageHero } from "@/components/nm/v2/page-hero";
@@ -11,7 +12,7 @@ import { VantaStrata } from "@/components/nm/v2/vanta-strata";
 import { getSiteCopy } from "@/lib/content";
 import { isLocale } from "@/lib/i18n";
 import { metadataForPage, type MarketingPageProps } from "@/lib/marketing-metadata";
-import { DISCUSSIONS_URL, VANTADB_DOCS, VANTADB_REPO } from "@/lib/site";
+import { DISCUSSIONS_URL, SITE_URL, VANTADB_DOCS, VANTADB_REPO } from "@/lib/site";
 import { hrefFor } from "@/lib/site-routes";
 
 export function generateMetadata({ params }: MarketingPageProps) {
@@ -26,6 +27,29 @@ export default async function VantadbPage({ params }: MarketingPageProps) {
 
   return (
     <div className="nm2-page">
+      {/* SoftwareApplication structured data; description reuses the page's
+          own meta copy so the two never drift apart. */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "VantaDB",
+          applicationCategory: "DeveloperApplication",
+          description: c.meta.vantadb.description,
+          codeRepository: VANTADB_REPO,
+          license: "https://www.apache.org/licenses/LICENSE-2.0",
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+          },
+          author: {
+            "@type": "Organization",
+            name: "NEGENT MIND",
+            url: SITE_URL,
+          },
+        }}
+      />
       <PageHero title={v.title} description={v.description} variant="memory">
         <ActionLink href={hrefFor(lang, "projects")} variant="text">{c.common.allProjects}</ActionLink>
         <div className="nm2-product-status">

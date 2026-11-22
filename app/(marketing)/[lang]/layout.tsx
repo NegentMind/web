@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { JsonLd } from "@/components/nm/v2/json-ld";
 import { MotionProvider } from "@/components/nm/v2/motion-provider";
 import { SiteHeader } from "@/components/nm/v2/site-header";
 import { SiteFooter } from "@/components/nm/v2/site-footer";
@@ -9,6 +10,7 @@ import { ViewportFade } from "@/components/nm/v2/viewport-fade";
 import { getSiteCopy } from "@/lib/content";
 import { fontVarsV2 } from "@/lib/fonts";
 import { isLocale, LOCALES } from "@/lib/i18n";
+import { ORG_URL, SITE_URL } from "@/lib/site";
 import "@/app/orbital.css";
 
 export function generateStaticParams() {
@@ -46,6 +48,28 @@ export default async function LocaleLayout({
             /fonts/orbital-display.woff2 URL was a wasted fetch), and the
             hero poster preload moved into Hero so it only ships on the
             home route that actually paints it. */}
+        {/* Organization + WebSite structured data for search engines and
+            LLM crawlers; emitted on every marketing route, deduplicated by
+            parsers on @type. */}
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "NEGENT MIND",
+            url: SITE_URL,
+            logo: `${SITE_URL}/icon.svg`,
+            sameAs: [ORG_URL],
+          }}
+        />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "NEGENT MIND",
+            url: SITE_URL,
+            inLanguage: ["en", "es"],
+          }}
+        />
         <MotionProvider>
           <SiteHeader lang={lang} copy={copy.nav} />
           <main id="main-content" tabIndex={-1}>
@@ -56,9 +80,9 @@ export default async function LocaleLayout({
           <PointerFeedback />
           <SmoothScroll />
           {process.env.NODE_ENV === "development" && (
-            <div className="nm2-dev-gallery">
+            <nav className="nm2-dev-gallery" aria-label={copy.common.gallery}>
               <Link href={`/${lang}/design-system`}>{copy.common.gallery}</Link>
-            </div>
+            </nav>
           )}
         </MotionProvider>
       </body>

@@ -1,0 +1,26 @@
+# NEGENT MIND
+
+> An independent open-source engineering lab building infrastructure around AI models. Its flagship project is VantaDB: embedded persistent memory and hybrid retrieval for AI agents, with a Rust core and Python and TypeScript bindings under Apache-2.0.
+
+## Site (English)
+
+- [Home](https://negentmind.com/en)
+- [Projects](https://negentmind.com/en/projects)
+- [VantaDB](https://negentmind.com/en/projects/vantadb)
+- [The lab](https://negentmind.com/en/about)
+- [Contribute](https://negentmind.com/en/contribute)
+
+## Sitio (español)
+
+- [Inicio](https://negentmind.com/es)
+- [Proyectos](https://negentmind.com/es/projects)
+- [VantaDB](https://negentmind.com/es/projects/vantadb)
+- [El laboratorio](https://negentmind.com/es/about)
+- [Contribuir](https://negentmind.com/es/contribute)
+
+## GitHub
+
+- [NEGENT MIND organization](https://github.com/NegentMind)
+- [VantaDB repository](https://github.com/ness-e/Vantadb)
+- [GitHub Discussions](https://github.com/NegentMind/.github/discussions)
+- [Security policy (SECURITY.md)](https://github.com/NegentMind/.github/blob/main/SECURITY.md)
