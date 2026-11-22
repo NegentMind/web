@@ -117,6 +117,7 @@ export function CoreOrb({
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const time = useRef(0);
+  const failed = useRef(false);
   const active = useSceneActivity(root);
   // Mirror of the pinned spectrum index: ref feeds the draw loop, state feeds
   // aria-pressed. A null value means the point cycles the spectrum.
@@ -143,7 +144,7 @@ export function CoreOrb({
   useEffect(() => {
     const element = root.current;
     const surface = canvas.current;
-    if (!element || !surface || !active) return;
+    if (!element || !surface || !active || failed.current) return;
 
     let disposed = false;
     let raf = 0;
@@ -156,82 +157,118 @@ export function CoreOrb({
     let boostTarget = 1;
     const pointer = { x: 0, y: 0, present: false };
     let resizeObserver: ResizeObserver | null = null;
+
+    const dispose = () => {
+      disposed = true;
+      cancelAnimationFrame(raf);
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", resize);
+      element.removeEventListener("pointermove", onPointerMove);
+      element.removeEventListener("pointerleave", resetPointer);
+      element.removeEventListener("pointercancel", resetPointer);
+      element.removeEventListener("click", onClick);
+      surface.removeEventListener("contextlost", onContextLost);
+      drawRef.current = null;
+      delete element.dataset.rendered;
+      surface.hidden = true;
+      // Release the backing store while the SVG remains immediately available.
+      surface.width = 0;
+      surface.height = 0;
+    };
+    const fail = (error: unknown) => {
+      if (disposed) return;
+      failed.current = true;
+      dispose();
+      console.warn(
+        "Orbital CoreOrb: Canvas 2D unavailable; static SVG retained. Check canvas support/context errors before remounting the scene.",
+        error,
+      );
+    };
+    function onContextLost() {
+      fail(new Error("Canvas 2D context lost"));
+    }
+
     const context = surface.getContext("2d", { alpha: true });
     if (!context) return;
+    surface.addEventListener("contextlost", onContextLost);
 
     const draw = () => {
       if (disposed || width <= 0 || height <= 0) return;
-      const cx = width / 2;
-      const cy = height / 2;
-      const radius = Math.min(width, height) * 0.39;
-      boost += (boostTarget - boost) * 0.06;
-      const rotation = time.current * (TAU / ROTATION_PERIOD) * boost;
-      const points = projectPoints(rotation);
-      context.clearRect(0, 0, width, height);
+      try {
+        const cx = width / 2;
+        const cy = height / 2;
+        const radius = Math.min(width, height) * 0.39;
+        boost += (boostTarget - boost) * 0.06;
+        const rotation = time.current * (TAU / ROTATION_PERIOD) * boost;
+        const points = projectPoints(rotation);
+        context.clearRect(0, 0, width, height);
 
-      // Meridian frame in the section line color; the shared 0.65 ambient
-      // weight matches FieldCanvas filaments.
-      context.strokeStyle = color;
-      context.lineWidth = 0.65;
-      context.globalAlpha = 0.5;
-      context.beginPath();
-      context.arc(cx, cy, radius, 0, TAU);
-      context.stroke();
-      context.globalAlpha = 0.3;
-      for (const offset of [0, Math.PI / 3]) {
+        // Meridian frame in the section line color; the shared 0.65 ambient
+        // weight matches FieldCanvas filaments.
+        context.strokeStyle = color;
+        context.lineWidth = 0.65;
+        context.globalAlpha = 0.5;
         context.beginPath();
-        context.ellipse(
-          cx, cy,
-          Math.abs(Math.cos(rotation + offset)) * radius,
-          radius,
-          0, 0, TAU,
-        );
+        context.arc(cx, cy, radius, 0, TAU);
         context.stroke();
-      }
-      context.beginPath();
-      context.ellipse(cx, cy, radius, Math.abs(Math.sin(TILT)) * radius, 0, 0, TAU);
-      context.stroke();
-
-      // Sphere dots; pointer presence repels and accelerates.
-      const reach = radius * (1 + REPEL_RADIUS);
-      context.fillStyle = color;
-      for (const p of points) {
-        let px = cx + p.x * radius;
-        let py = cy + p.y * radius;
-        if (pointer.present) {
-          const dx = px - pointer.x;
-          const dy = py - pointer.y;
-          const d = Math.hypot(dx, dy);
-          if (d < reach && d > 0.001) {
-            const push = (1 - d / reach) * radius * 0.16;
-            px += (dx / d) * push;
-            py += (dy / d) * push;
-          }
+        context.globalAlpha = 0.3;
+        for (const offset of [0, Math.PI / 3]) {
+          context.beginPath();
+          context.ellipse(
+            cx, cy,
+            Math.abs(Math.cos(rotation + offset)) * radius,
+            radius,
+            0, 0, TAU,
+          );
+          context.stroke();
         }
-        const depth = (p.z + 1) / 2;
-        context.globalAlpha = 0.22 + depth * 0.66;
         context.beginPath();
-        context.arc(px, py, 0.9 + depth * 1.5, 0, TAU);
-        context.fill();
-      }
+        context.ellipse(cx, cy, radius, Math.abs(Math.sin(TILT)) * radius, 0, 0, TAU);
+        context.stroke();
 
-      // The single colored point — spectrum cycle or pinned hue.
-      const dotColor = colorAt(
-        time.current,
-        pinnedRef.current !== null ? pinnedRef.current % SPECTRUM.length : null,
-      );
-      context.globalAlpha = 0.5;
-      context.fillStyle = dotColor;
-      context.beginPath();
-      context.arc(cx, cy, 13, 0, TAU);
-      context.fill();
-      context.globalAlpha = 1;
-      context.beginPath();
-      context.arc(cx, cy, 8, 0, TAU);
-      context.fill();
-      context.globalAlpha = 1;
-      surface.hidden = false;
-      element.dataset.rendered = "true";
+        // Sphere dots; pointer presence repels and accelerates.
+        const reach = radius * (1 + REPEL_RADIUS);
+        context.fillStyle = color;
+        for (const p of points) {
+          let px = cx + p.x * radius;
+          let py = cy + p.y * radius;
+          if (pointer.present) {
+            const dx = px - pointer.x;
+            const dy = py - pointer.y;
+            const d = Math.hypot(dx, dy);
+            if (d < reach && d > 0.001) {
+              const push = (1 - d / reach) * radius * 0.16;
+              px += (dx / d) * push;
+              py += (dy / d) * push;
+            }
+          }
+          const depth = (p.z + 1) / 2;
+          context.globalAlpha = 0.22 + depth * 0.66;
+          context.beginPath();
+          context.arc(px, py, 0.9 + depth * 1.5, 0, TAU);
+          context.fill();
+        }
+
+        // The single colored point — spectrum cycle or pinned hue.
+        const dotColor = colorAt(
+          time.current,
+          pinnedRef.current !== null ? pinnedRef.current % SPECTRUM.length : null,
+        );
+        context.globalAlpha = 0.5;
+        context.fillStyle = dotColor;
+        context.beginPath();
+        context.arc(cx, cy, 13, 0, TAU);
+        context.fill();
+        context.globalAlpha = 1;
+        context.beginPath();
+        context.arc(cx, cy, 8, 0, TAU);
+        context.fill();
+        context.globalAlpha = 1;
+        surface.hidden = false;
+        element.dataset.rendered = "true";
+      } catch (error: unknown) {
+        fail(error);
+      }
     };
     drawRef.current = draw;
 
@@ -244,20 +281,24 @@ export function CoreOrb({
         lastPaint = now - ((now - lastPaint) % FRAME_INTERVAL);
         draw();
       }
-      raf = requestAnimationFrame(tick);
+      if (!disposed) raf = requestAnimationFrame(tick);
     };
 
     const resize = () => {
       if (disposed) return;
-      const rect = element.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      surface.width = Math.max(1, Math.round(width * dpr));
-      surface.height = Math.max(1, Math.round(height * dpr));
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      color = getComputedStyle(element).color;
-      draw();
+      try {
+        const rect = element.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        surface.width = Math.max(1, Math.round(width * dpr));
+        surface.height = Math.max(1, Math.round(height * dpr));
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        color = getComputedStyle(element).color;
+        draw();
+      } catch (error: unknown) {
+        fail(error);
+      }
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -291,21 +332,7 @@ export function CoreOrb({
     element.addEventListener("click", onClick);
     raf = requestAnimationFrame(tick);
 
-    return () => {
-      disposed = true;
-      cancelAnimationFrame(raf);
-      resizeObserver?.disconnect();
-      window.removeEventListener("resize", resize);
-      element.removeEventListener("pointermove", onPointerMove);
-      element.removeEventListener("pointerleave", resetPointer);
-      element.removeEventListener("pointercancel", resetPointer);
-      element.removeEventListener("click", onClick);
-      drawRef.current = null;
-      delete element.dataset.rendered;
-      surface.hidden = true;
-      surface.width = 0;
-      surface.height = 0;
-    };
+    return dispose;
   }, [active, togglePin]);
 
   return (

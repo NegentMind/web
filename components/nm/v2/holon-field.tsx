@@ -221,6 +221,7 @@ export function HolonField({
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const time = useRef(0);
+  const failed = useRef(false);
   const selectedRef = useRef(selected);
   const hoveredRef = useRef(hovered);
   selectedRef.current = selected;
@@ -230,7 +231,7 @@ export function HolonField({
   useEffect(() => {
     const element = root.current;
     const surface = canvas.current;
-    if (!element || !surface || !active) return;
+    if (!element || !surface || !active || failed.current) return;
 
     let disposed = false;
     let raf = 0;
@@ -243,8 +244,35 @@ export function HolonField({
     let carbon = "";
     let hues: string[] = [];
     let resizeObserver: ResizeObserver | null = null;
+
+    const dispose = () => {
+      disposed = true;
+      cancelAnimationFrame(raf);
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", resize);
+      surface.removeEventListener("contextlost", onContextLost);
+      delete element.dataset.rendered;
+      surface.hidden = true;
+      // Release the backing store while the SVG remains immediately available.
+      surface.width = 0;
+      surface.height = 0;
+    };
+    const fail = (error: unknown) => {
+      if (disposed) return;
+      failed.current = true;
+      dispose();
+      console.warn(
+        "Orbital HolonField: Canvas 2D unavailable; static SVG retained. Check canvas support/context errors before remounting the scene.",
+        error,
+      );
+    };
+    function onContextLost() {
+      fail(new Error("Canvas 2D context lost"));
+    }
+
     const context = surface.getContext("2d", { alpha: true });
     if (!context) return;
+    surface.addEventListener("contextlost", onContextLost);
 
     /** Perturbed closed loop: cells and the mother membrane are organic
      *  blobs, not perfect ellipses. */
@@ -274,211 +302,215 @@ export function HolonField({
 
     const draw = () => {
       if (disposed || width <= 0 || height <= 0) return;
-      const t = time.current;
-      const cx = width * CENTER;
-      const cy = height * CENTER;
-      const sel = selectedRef.current;
-      const hov = hoveredRef.current;
-      context.clearRect(0, 0, width, height);
+      try {
+        const t = time.current;
+        const cx = width * CENTER;
+        const cy = height * CENTER;
+        const sel = selectedRef.current;
+        const hov = hoveredRef.current;
+        context.clearRect(0, 0, width, height);
 
-      // Channels first: membrane strokes cross above the spokes.
-      context.setLineDash([]);
-      context.lineWidth = 0.65;
-      for (let index = 0; index < HOLON_LAYOUT.length; index += 1) {
-        const cell = HOLON_LAYOUT[index];
-        context.globalAlpha = sel === index ? 0.55 : 0.32;
-        context.strokeStyle = sel === index ? hues[index] ?? ink : line;
-        context.beginPath();
-        context.moveTo(cx, cy);
-        context.lineTo(cell.x * width, cell.y * height);
+        // Channels first: membrane strokes cross above the spokes.
+        context.setLineDash([]);
+        context.lineWidth = 0.65;
+        for (let index = 0; index < HOLON_LAYOUT.length; index += 1) {
+          const cell = HOLON_LAYOUT[index];
+          context.globalAlpha = sel === index ? 0.55 : 0.32;
+          context.strokeStyle = sel === index ? hues[index] ?? ink : line;
+          context.beginPath();
+          context.moveTo(cx, cy);
+          context.lineTo(cell.x * width, cell.y * height);
+          context.stroke();
+        }
+
+        // Mother membrane: permeable dashed blob, slow breath.
+        const breathe = 1 + 0.009 * Math.sin(t * 0.45);
+        context.setLineDash([6, 4.5]);
+        context.lineWidth = 1.5;
+        context.strokeStyle = ink;
+        context.globalAlpha = 0.42;
+        traceBlob(
+          cx,
+          cy,
+          MOTHER.rx * width * breathe,
+          MOTHER.ry * height * breathe,
+          0.016,
+          t * 0.22,
+        );
         context.stroke();
-      }
 
-      // Mother membrane: permeable dashed blob, slow breath.
-      const breathe = 1 + 0.009 * Math.sin(t * 0.45);
-      context.setLineDash([6, 4.5]);
-      context.lineWidth = 1.5;
-      context.strokeStyle = ink;
-      context.globalAlpha = 0.42;
-      traceBlob(
-        cx,
-        cy,
-        MOTHER.rx * width * breathe,
-        MOTHER.ry * height * breathe,
-        0.016,
-        t * 0.22,
-      );
-      context.stroke();
-
-      // Ambient exchange: sparse particles crossing the mother membrane —
-      // the whole is itself a holon, open to a larger context.
-      context.setLineDash([]);
-      context.fillStyle = ink;
-      for (let k = 0; k < 8; k += 1) {
-        const angle = k * (TAU / 8) + 0.45;
-        const outward = k % 2 === 0;
-        const u = (t * 0.055 + k * 0.37) % 1;
-        const dNorm = 0.3 + (outward ? u : 1 - u) * 0.3;
-        const px = cx + Math.cos(angle) * dNorm * width;
-        const py = cy + Math.sin(angle) * dNorm * height;
-        const edge =
-          (MOTHER.rx * MOTHER.ry) /
-          Math.hypot(
-            MOTHER.ry * Math.cos(angle),
-            MOTHER.rx * Math.sin(angle),
-          );
-        const proximity = 1 - Math.abs(dNorm - edge) / 0.075;
-        if (proximity <= 0) continue;
-        context.globalAlpha = proximity * 0.5;
-        context.beginPath();
-        context.arc(px, py, 1.4, 0, TAU);
-        context.fill();
-      }
-
-      // Cells: permeable dashed membranes, each breathing on its own
-      // phase — except VantaDB, the built piece, whose membrane is a
-      // continuous closed boundary. The selected cell fills with the
-      // hero's current grammar: a carbon base crossed by drifting
-      // monochrome bands where the holon's own tone dominates.
-      context.lineWidth = 1.5;
-      for (let index = 0; index < HOLON_LAYOUT.length; index += 1) {
-        const cell = HOLON_LAYOUT[index];
-        const breath = 1 + 0.035 * Math.sin(t * 0.7 + index * 2.3);
-        const rx = cell.r * width * breath;
-        const ry = cell.r * height * breath;
-        const isSel = sel === index;
-        const isHov = hov === index;
-        const isBuilt = index === VANTA_INDEX;
-        const ccx = cell.x * width;
-        const ccy = cell.y * height;
-        const hue = hues[index] ?? ink;
-        traceBlob(ccx, ccy, rx, ry, 0.028, index * 1.9 + t * 0.5);
-        if (isSel) {
-          // The clip path survives save/restore, so the same blob is
-          // stroked afterwards without tracing it twice.
-          context.save();
-          context.clip();
-          const reach = Math.max(rx, ry) * 1.5;
-          context.fillStyle = withAlpha(carbon || "#0e1013", 0.85);
-          context.fillRect(ccx - reach, ccy - reach, reach * 2, reach * 2);
-          for (const band of FLOW_BANDS) {
-            const angle =
-              FLOW_ANGLE + Math.sin(t * band.drift + band.phase) * 0.35;
-            const slide = 0.5 + 0.34 * Math.sin(t * band.speed + band.phase);
-            const dx = Math.cos(angle);
-            const dy = Math.sin(angle);
-            const gradient = context.createLinearGradient(
-              ccx - dx * reach,
-              ccy - dy * reach,
-              ccx + dx * reach,
-              ccy + dy * reach,
+        // Ambient exchange: sparse particles crossing the mother membrane —
+        // the whole is itself a holon, open to a larger context.
+        context.setLineDash([]);
+        context.fillStyle = ink;
+        for (let k = 0; k < 8; k += 1) {
+          const angle = k * (TAU / 8) + 0.45;
+          const outward = k % 2 === 0;
+          const u = (t * 0.055 + k * 0.37) % 1;
+          const dNorm = 0.3 + (outward ? u : 1 - u) * 0.3;
+          const px = cx + Math.cos(angle) * dNorm * width;
+          const py = cy + Math.sin(angle) * dNorm * height;
+          const edge =
+            (MOTHER.rx * MOTHER.ry) /
+            Math.hypot(
+              MOTHER.ry * Math.cos(angle),
+              MOTHER.rx * Math.sin(angle),
             );
-            const color = band.hue ? hue : ink;
-            const from = Math.max(0, slide - band.width);
-            const to = Math.min(1, slide + band.width);
-            gradient.addColorStop(0, withAlpha(color, 0));
-            if (from > 0) gradient.addColorStop(from, withAlpha(color, 0));
-            gradient.addColorStop(slide, withAlpha(color, band.peak));
-            if (to < 1) gradient.addColorStop(to, withAlpha(color, 0));
-            gradient.addColorStop(1, withAlpha(color, 0));
-            context.fillStyle = gradient;
-            context.fillRect(ccx - reach, ccy - reach, reach * 2, reach * 2);
-          }
-          context.restore();
-        } else {
-          context.fillStyle = ink;
-          context.globalAlpha = 0.035;
+          const proximity = 1 - Math.abs(dNorm - edge) / 0.075;
+          if (proximity <= 0) continue;
+          context.globalAlpha = proximity * 0.5;
+          context.beginPath();
+          context.arc(px, py, 1.4, 0, TAU);
           context.fill();
         }
-        context.setLineDash(isBuilt ? [] : [4, 3]);
-        context.strokeStyle = isSel ? hue : ink;
-        context.globalAlpha = isSel ? 0.95 : isHov ? 0.8 : isBuilt ? 0.66 : 0.55;
-        context.stroke();
-      }
 
-      // Janus rings on the selected holon: two counter-rotating dashed
-      // tracks, outer for integration into the whole, inner for the
-      // holon's own autonomy. No arrowheads — the two particle lanes
-      // already carry the bidirectionality.
-      if (sel >= 0 && sel < HOLON_LAYOUT.length) {
-        const cell = HOLON_LAYOUT[sel];
-        const hue = hues[sel] ?? ink;
-        const scx = cell.x * width;
-        const scy = cell.y * height;
-        const srx = cell.r * width;
-        const sry = cell.r * height;
-        context.strokeStyle = hue;
+        // Cells: permeable dashed membranes, each breathing on its own
+        // phase — except VantaDB, the built piece, whose membrane is a
+        // continuous closed boundary. The selected cell fills with the
+        // hero's current grammar: a carbon base crossed by drifting
+        // monochrome bands where the holon's own tone dominates.
         context.lineWidth = 1.5;
-
-        context.globalAlpha = 0.85;
-        context.setLineDash([2.5, 5]);
-        context.lineDashOffset = -t * 14;
-        context.beginPath();
-        context.ellipse(scx, scy, srx * JANUS_OUTER, sry * JANUS_OUTER, 0, 0, TAU);
-        context.stroke();
-        context.setLineDash([3, 4]);
-        context.lineDashOffset = t * 14;
-        context.beginPath();
-        context.ellipse(scx, scy, srx * JANUS_INNER, sry * JANUS_INNER, 0, 0, TAU);
-        context.stroke();
-        context.setLineDash([]);
-        context.lineDashOffset = 0;
-      }
-
-      // Signal traffic: two lanes per channel. Inbound (nucleus -> cell)
-      // feeds the holon's autonomy; outbound (cell -> nucleus) carries its
-      // integration into the whole. Particles cross the membrane dashes.
-      context.setLineDash([]);
-      for (let index = 0; index < HOLON_LAYOUT.length; index += 1) {
-        const cell = HOLON_LAYOUT[index];
-        const ccx = cell.x * width;
-        const ccy = cell.y * height;
-        const isSel = sel === index;
-        const boost = isSel ? 0.85 : hov === index ? 0.62 : 0.42;
-        for (let lane = -1; lane <= 1; lane += 2) {
-          for (let k = 0; k < 3; k += 1) {
-            const u = (t * (0.085 + k * 0.014) + k * 0.34 + index * 0.618) % 1;
-            const ux = 0.06 + u * 0.88;
-            // lane > 0: nucleus -> cell; lane < 0: cell -> nucleus.
-            const sx = lane > 0 ? cx : ccx;
-            const sy = lane > 0 ? cy : ccy;
-            const ex = lane > 0 ? ccx : cx;
-            const ey = lane > 0 ? ccy : cy;
-            const px = sx + (ex - sx) * ux;
-            const py = sy + (ey - sy) * ux;
-            // Small perpendicular offset keeps the two lanes legible.
-            const dx = ex - sx;
-            const dy = ey - sy;
-            const len = Math.hypot(dx, dy) || 1;
-            const ox = (-dy / len) * lane * 2.2;
-            const oy = (dx / len) * lane * 2.2;
-            context.globalAlpha = Math.sin(ux * Math.PI) * boost;
-            context.fillStyle = isSel ? hues[index] ?? ink : ink;
-            context.beginPath();
-            context.arc(px + ox, py + oy, isSel ? 1.9 : 1.5, 0, TAU);
+        for (let index = 0; index < HOLON_LAYOUT.length; index += 1) {
+          const cell = HOLON_LAYOUT[index];
+          const breath = 1 + 0.035 * Math.sin(t * 0.7 + index * 2.3);
+          const rx = cell.r * width * breath;
+          const ry = cell.r * height * breath;
+          const isSel = sel === index;
+          const isHov = hov === index;
+          const isBuilt = index === VANTA_INDEX;
+          const ccx = cell.x * width;
+          const ccy = cell.y * height;
+          const hue = hues[index] ?? ink;
+          traceBlob(ccx, ccy, rx, ry, 0.028, index * 1.9 + t * 0.5);
+          if (isSel) {
+            // The clip path survives save/restore, so the same blob is
+            // stroked afterwards without tracing it twice.
+            context.save();
+            context.clip();
+            const reach = Math.max(rx, ry) * 1.5;
+            context.fillStyle = withAlpha(carbon || "#0e1013", 0.85);
+            context.fillRect(ccx - reach, ccy - reach, reach * 2, reach * 2);
+            for (const band of FLOW_BANDS) {
+              const angle =
+                FLOW_ANGLE + Math.sin(t * band.drift + band.phase) * 0.35;
+              const slide = 0.5 + 0.34 * Math.sin(t * band.speed + band.phase);
+              const dx = Math.cos(angle);
+              const dy = Math.sin(angle);
+              const gradient = context.createLinearGradient(
+                ccx - dx * reach,
+                ccy - dy * reach,
+                ccx + dx * reach,
+                ccy + dy * reach,
+              );
+              const color = band.hue ? hue : ink;
+              const from = Math.max(0, slide - band.width);
+              const to = Math.min(1, slide + band.width);
+              gradient.addColorStop(0, withAlpha(color, 0));
+              if (from > 0) gradient.addColorStop(from, withAlpha(color, 0));
+              gradient.addColorStop(slide, withAlpha(color, band.peak));
+              if (to < 1) gradient.addColorStop(to, withAlpha(color, 0));
+              gradient.addColorStop(1, withAlpha(color, 0));
+              context.fillStyle = gradient;
+              context.fillRect(ccx - reach, ccy - reach, reach * 2, reach * 2);
+            }
+            context.restore();
+          } else {
+            context.fillStyle = ink;
+            context.globalAlpha = 0.035;
             context.fill();
           }
+          context.setLineDash(isBuilt ? [] : [4, 3]);
+          context.strokeStyle = isSel ? hue : ink;
+          context.globalAlpha = isSel ? 0.95 : isHov ? 0.8 : isBuilt ? 0.66 : 0.55;
+          context.stroke();
         }
+
+        // Janus rings on the selected holon: two counter-rotating dashed
+        // tracks, outer for integration into the whole, inner for the
+        // holon's own autonomy. No arrowheads — the two particle lanes
+        // already carry the bidirectionality.
+        if (sel >= 0 && sel < HOLON_LAYOUT.length) {
+          const cell = HOLON_LAYOUT[sel];
+          const hue = hues[sel] ?? ink;
+          const scx = cell.x * width;
+          const scy = cell.y * height;
+          const srx = cell.r * width;
+          const sry = cell.r * height;
+          context.strokeStyle = hue;
+          context.lineWidth = 1.5;
+
+          context.globalAlpha = 0.85;
+          context.setLineDash([2.5, 5]);
+          context.lineDashOffset = -t * 14;
+          context.beginPath();
+          context.ellipse(scx, scy, srx * JANUS_OUTER, sry * JANUS_OUTER, 0, 0, TAU);
+          context.stroke();
+          context.setLineDash([3, 4]);
+          context.lineDashOffset = t * 14;
+          context.beginPath();
+          context.ellipse(scx, scy, srx * JANUS_INNER, sry * JANUS_INNER, 0, 0, TAU);
+          context.stroke();
+          context.setLineDash([]);
+          context.lineDashOffset = 0;
+        }
+
+        // Signal traffic: two lanes per channel. Inbound (nucleus -> cell)
+        // feeds the holon's autonomy; outbound (cell -> nucleus) carries its
+        // integration into the whole. Particles cross the membrane dashes.
+        context.setLineDash([]);
+        for (let index = 0; index < HOLON_LAYOUT.length; index += 1) {
+          const cell = HOLON_LAYOUT[index];
+          const ccx = cell.x * width;
+          const ccy = cell.y * height;
+          const isSel = sel === index;
+          const boost = isSel ? 0.85 : hov === index ? 0.62 : 0.42;
+          for (let lane = -1; lane <= 1; lane += 2) {
+            for (let k = 0; k < 3; k += 1) {
+              const u = (t * (0.085 + k * 0.014) + k * 0.34 + index * 0.618) % 1;
+              const ux = 0.06 + u * 0.88;
+              // lane > 0: nucleus -> cell; lane < 0: cell -> nucleus.
+              const sx = lane > 0 ? cx : ccx;
+              const sy = lane > 0 ? cy : ccy;
+              const ex = lane > 0 ? ccx : cx;
+              const ey = lane > 0 ? ccy : cy;
+              const px = sx + (ex - sx) * ux;
+              const py = sy + (ey - sy) * ux;
+              // Small perpendicular offset keeps the two lanes legible.
+              const dx = ex - sx;
+              const dy = ey - sy;
+              const len = Math.hypot(dx, dy) || 1;
+              const ox = (-dy / len) * lane * 2.2;
+              const oy = (dx / len) * lane * 2.2;
+              context.globalAlpha = Math.sin(ux * Math.PI) * boost;
+              context.fillStyle = isSel ? hues[index] ?? ink : ink;
+              context.beginPath();
+              context.arc(px + ox, py + oy, isSel ? 1.9 : 1.5, 0, TAU);
+              context.fill();
+            }
+          }
+        }
+
+        // Nucleus: the whole the nine holons belong to. Sized on the frame
+        // so the canvas matches the poster's nucleus proportions.
+        context.globalAlpha = 0.85;
+        context.fillStyle = ink;
+        context.beginPath();
+        context.arc(cx, cy, width * 0.008, 0, TAU);
+        context.fill();
+        context.setLineDash([3, 3]);
+        context.lineWidth = 1.5;
+        context.globalAlpha = 0.5;
+        context.beginPath();
+        context.arc(cx, cy, width * 0.022, 0, TAU);
+        context.stroke();
+        context.setLineDash([]);
+
+        context.globalAlpha = 1;
+        surface.hidden = false;
+        element.dataset.rendered = "true";
+      } catch (error: unknown) {
+        fail(error);
       }
-
-      // Nucleus: the whole the nine holons belong to. Sized on the frame
-      // so the canvas matches the poster's nucleus proportions.
-      context.globalAlpha = 0.85;
-      context.fillStyle = ink;
-      context.beginPath();
-      context.arc(cx, cy, width * 0.008, 0, TAU);
-      context.fill();
-      context.setLineDash([3, 3]);
-      context.lineWidth = 1.5;
-      context.globalAlpha = 0.5;
-      context.beginPath();
-      context.arc(cx, cy, width * 0.022, 0, TAU);
-      context.stroke();
-      context.setLineDash([]);
-
-      context.globalAlpha = 1;
-      surface.hidden = false;
-      element.dataset.rendered = "true";
     };
 
     const tick = (now: number) => {
@@ -490,27 +522,31 @@ export function HolonField({
         lastPaint = now - ((now - lastPaint) % FRAME_INTERVAL);
         draw();
       }
-      raf = requestAnimationFrame(tick);
+      if (!disposed) raf = requestAnimationFrame(tick);
     };
 
     const resize = () => {
       if (disposed) return;
-      const rect = element.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      surface.width = Math.max(1, Math.round(width * dpr));
-      surface.height = Math.max(1, Math.round(height * dpr));
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const styles = getComputedStyle(element);
-      ink = styles.color;
-      line = styles.getPropertyValue("--nm2-line").trim() || ink;
-      carbon = styles.getPropertyValue("--nm2-surface").trim();
-      hues = HOLON_TONES.map(
-        (tone) =>
-          styles.getPropertyValue(`--nm2-spectrum-${tone}`).trim() || ink,
-      );
-      draw();
+      try {
+        const rect = element.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        surface.width = Math.max(1, Math.round(width * dpr));
+        surface.height = Math.max(1, Math.round(height * dpr));
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const styles = getComputedStyle(element);
+        ink = styles.color;
+        line = styles.getPropertyValue("--nm2-line").trim() || ink;
+        carbon = styles.getPropertyValue("--nm2-surface").trim();
+        hues = HOLON_TONES.map(
+          (tone) =>
+            styles.getPropertyValue(`--nm2-spectrum-${tone}`).trim() || ink,
+        );
+        draw();
+      } catch (error: unknown) {
+        fail(error);
+      }
     };
 
     resize();
@@ -521,16 +557,7 @@ export function HolonField({
     window.addEventListener("resize", resize, { passive: true });
     raf = requestAnimationFrame(tick);
 
-    return () => {
-      disposed = true;
-      cancelAnimationFrame(raf);
-      resizeObserver?.disconnect();
-      window.removeEventListener("resize", resize);
-      delete element.dataset.rendered;
-      surface.hidden = true;
-      surface.width = 0;
-      surface.height = 0;
-    };
+    return dispose;
   }, [active]);
 
   return (
