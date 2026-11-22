@@ -43,7 +43,7 @@ export default async function Home({ params }: MarketingPageProps) {
       <SectionTransition id="org-in" variant="tear" height={360} />
       <Section id="org" className="nm2-statement-section nm2-section--paper">
         <div className="nm2-editorial">
-          <SectionHeading title={h.statement.title} id="org-title" effect="assemble" />
+          <SectionHeading title={h.statement.title} effect="assemble" />
           <div className="nm2-prose">
             <p className="nm2-lead">{h.statement.body}</p>
             <p>{h.statement.aside}</p>
@@ -58,9 +58,9 @@ export default async function Home({ params }: MarketingPageProps) {
         className="nm2-vanta-section"
         backdrop={<FieldCanvas variant="memory" className="nm2-backdrop-field nm2-backdrop-field--memory" />}
       >
-        <span id="status" className="nm2-anchor" aria-hidden="true" />
-        <span id="engine" className="nm2-anchor" aria-hidden="true" />
-        <span id="modules" className="nm2-anchor" aria-hidden="true" />
+        <span id="status" className="nm2-anchor" tabIndex={-1} />
+        <span id="engine" className="nm2-anchor" tabIndex={-1} />
+        <span id="modules" className="nm2-anchor" tabIndex={-1} />
         <SectionHeading title={h.work.title} description={h.work.description} effect="trace" />
         <VantaShowcase
           copy={h.work.vanta}
@@ -69,7 +69,7 @@ export default async function Home({ params }: MarketingPageProps) {
           links={{ product: hrefFor(lang, "vantadb"), repo: VANTADB_REPO }}
           labels={{ product: c.common.exploreVantadb, repo: displayUrl(VANTADB_REPO) }}
         />
-        <div id="scopegrain" className="nm2-anchor nm2-home-scope" data-scroll-reveal="">
+        <div id="scopegrain" className="nm2-anchor nm2-home-scope" data-scroll-reveal="" tabIndex={-1}>
           <div className="nm2-ledger-name">
             <h3>{h.work.scopegrainName}</h3>
             <StatusBadge status="incubation" label={c.common.incubation} />
@@ -94,7 +94,7 @@ export default async function Home({ params }: MarketingPageProps) {
       </Section>
       <SectionTransition id="proof-in" variant="tear" height={360} />
       <Section id="proof" className="nm2-section--paper nm2-home-evidence">
-        <span id="oss" className="nm2-anchor" aria-hidden="true" />
+        <span id="oss" className="nm2-anchor" tabIndex={-1} />
         <SectionHeading title={h.method.title} description={h.method.description} effect="trace" />
         <EvidencePath
           copy={h.method}

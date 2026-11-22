@@ -28,6 +28,18 @@ export function SmoothScroll() {
       raf = requestAnimationFrame(frame);
     };
 
+    // Shared "#id" resolution for anchor clicks and history traversal so
+    // both paths agree on decoding and missing targets.
+    const anchorTarget = (hash: string) => {
+      let id = hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        // Malformed escape sequences keep the raw id.
+      }
+      return document.getElementById(id);
+    };
+
     const onClick = (event: MouseEvent) => {
       if (
         event.defaultPrevented
@@ -47,13 +59,7 @@ export function SmoothScroll() {
       if (!anchor) return;
       const href = anchor.getAttribute("href");
       if (!href || href === "#") return;
-      let id = href.slice(1);
-      try {
-        id = decodeURIComponent(id);
-      } catch {
-        // Malformed escape sequences keep the raw id.
-      }
-      const target = document.getElementById(id);
+      const target = anchorTarget(href);
       if (!target || !lenis) return;
       event.preventDefault();
       lenis.scrollTo(target);
@@ -64,6 +70,36 @@ export function SmoothScroll() {
         target.focus({ preventScroll: true });
       }
     };
+
+    // Back/forward fires popstate but never restores the scroll Lenis owns;
+    // jump to the entry's anchor (or the top) so the URL and the viewport
+    // stay in sync like a native navigation. pushState does not fire
+    // popstate, so our own anchor clicks cannot re-enter this path.
+    const onPopState = () => {
+      const hash = window.location.hash;
+      if (!hash || hash === "#") {
+        if (lenis) {
+          lenis.scrollTo(0, { immediate: true });
+        } else {
+          window.scrollTo(0, 0);
+        }
+        return;
+      }
+      const target = anchorTarget(hash);
+      if (!target) return;
+      if (lenis) {
+        lenis.scrollTo(target, { immediate: true });
+      } else {
+        target.scrollIntoView();
+      }
+    };
+
+    // Manual restoration keeps the browser's own post-pop jump from racing
+    // the Lenis pass (its saved position predates the smooth scroll and is
+    // applied after popstate handlers); restore the prior mode on teardown.
+    const prevScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    window.addEventListener("popstate", onPopState);
 
     void import("lenis")
       .then(({ default: Lenis }) => {
@@ -105,6 +141,8 @@ export function SmoothScroll() {
       disposed = true;
       cancelAnimationFrame(raf);
       document.removeEventListener("click", onClick);
+      window.removeEventListener("popstate", onPopState);
+      window.history.scrollRestoration = prevScrollRestoration;
       removeGsapHook?.();
       lenis?.destroy();
     };

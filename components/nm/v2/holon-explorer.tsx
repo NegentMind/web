@@ -79,7 +79,7 @@ export function HolonExplorer({ copy, visionLabel, activeLabel, vantaLink, capti
             <div
               ref={groupRef}
               className="nm2-holon-explorer__modules"
-              role="group"
+              role="radiogroup"
               aria-label={copy.controls}
             >
               {copy.items.map((item, index) => (
@@ -89,9 +89,11 @@ export function HolonExplorer({ copy, visionLabel, activeLabel, vantaLink, capti
                 >
                   <motion.button
                     type="button"
+                    role="radio"
                     className="nm2-holon-explorer__module"
-                    aria-pressed={selected === index}
+                    aria-checked={selected === index}
                     aria-controls={`${id}-detail`}
+                    tabIndex={selected === index ? 0 : -1}
                     onClick={() => setSelected(index)}
                     onKeyDown={(event) => onModuleKeyDown(event, index)}
                     onPointerEnter={() => setHovered(index)}
@@ -116,9 +118,11 @@ export function HolonExplorer({ copy, visionLabel, activeLabel, vantaLink, capti
               >
                 <motion.button
                   type="button"
+                  role="radio"
                   className="nm2-holon-explorer__module"
-                  aria-pressed={isVanta}
+                  aria-checked={isVanta}
                   aria-controls={`${id}-detail`}
+                  tabIndex={isVanta ? 0 : -1}
                   onClick={() => setSelected(vantaIndex)}
                   onKeyDown={(event) => onModuleKeyDown(event, vantaIndex)}
                   onPointerEnter={() => setHovered(vantaIndex)}
