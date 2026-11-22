@@ -9,18 +9,25 @@ export const heading = Outfit({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-outfit",
+  // "optional" kills the post-paint swap that caused a 0.886 CLS shift on a
+  // long text block: the face applies only inside the block window (or from
+  // cache), otherwise the metric-matched fallback stays. Trade-off — a very
+  // slow first visit may render fallback instead of the brand face.
+  display: "optional",
 });
 
 export const body = DM_Sans({
   weight: ["400", "500", "700"],
   subsets: ["latin"],
   variable: "--font-dm-sans",
+  display: "optional",
 });
 
 export const code = JetBrains_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
+  display: "optional",
 });
 
 /*

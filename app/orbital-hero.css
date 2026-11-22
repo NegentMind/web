@@ -249,10 +249,9 @@ html[data-headings="orbital"] .nm2-hero__title {
   background: #101c27;
 }
 
-.nm2-hero-art__poster {
-  background-image: url("/brand/orbital-poster.webp");
-  background-size: cover;
-  background-position: center;
+.nm2-hero-art__poster > img {
+  object-fit: cover;
+  object-position: center;
 }
 
 .nm2-hero-art__warp {

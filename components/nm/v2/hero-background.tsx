@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import {
   Component,
   useEffect,
@@ -103,8 +104,18 @@ export function HeroBackground({ className = "" }: { className?: string }) {
       data-art-variant={warp ?? undefined}
       aria-hidden="true"
     >
-      {/* This local poster is also the immediate SSR/no-JS/error surface. */}
-      <div className="nm2-hero-art__poster" />
+      {/* This local poster is also the immediate SSR/no-JS/error surface.
+          next/image + priority emits the responsive preload itself, so the
+          hero pays ~690 KB at full width but far less on mobile. */}
+      <div className="nm2-hero-art__poster">
+        <Image
+          src="/brand/orbital-poster.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+        />
+      </div>
       {started && !reducedMotion && warpPreset && (
         <ArtBoundary>
           <HeroWarp

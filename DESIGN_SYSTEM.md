@@ -252,14 +252,11 @@ Una sola gramática visual gobierna diagramas, campos e historias:
 - Poster local desde SSR y fallback inmediato; canvas progresivo solo si
   permitido y visible. Pausa = `speed: 0`; oculto/fuera de viewport = pausa;
   reduced motion = poster estático y ninguna GPU.
-- El poster del hero (`/brand/orbital-poster.webp`, superficie LCP) es un
-  fondo CSS en `.nm2-hero-art__poster`; `hero.tsx` precarga el webp con
-  `<link rel="preload" as="image" fetchPriority="high">` para adelantar el
-  fetch al del CSS (React eleva el link a `<head>`). Resuelto el coste
-  anterior: la precarga ya no es global al grupo `(marketing)` —solo la
-  home, la ruta que pinta el poster, descarga los ~690 KB—. La mejora
-  profunda pendiente en `hero-background.tsx` (fichero de otro frente)
-  sigue siendo servirlo con `next/image` + `priority`/`fetchPriority`.
+- El poster del hero (`/brand/orbital-poster.webp`, superficie LCP) se sirve
+  con `next/image` (`fill` + `priority` + `sizes="100vw"`) dentro de
+  `.nm2-hero-art__poster` en `hero-background.tsx`: emite su propio preload
+  con `imagesrcset` y variantes responsive —móvil descarga una fracción de
+  los ~690 KB—. Solo la home lo paga porque solo la home lo monta.
 - CSS posee la entrada del hero en primer render. Motion gestiona navegación,
   titulares y controles. GSAP gestiona reveals de sección y decor acotado en
   `ScrollScene` (trazo `top 90%` a `center 55%`, flotación `top bottom` a
