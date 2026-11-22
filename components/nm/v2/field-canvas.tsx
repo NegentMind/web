@@ -271,6 +271,8 @@ export function FieldCanvas({
     let height = 0;
     let lastPaint = 0;
     let lastTick = 0;
+    let lastDpr = 0;
+    let lastCompact = false;
     let field = createField(variant, true);
     let resizeObserver: ResizeObserver | null = null;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -417,15 +419,28 @@ export function FieldCanvas({
       if (!context || disposed) return;
       try {
         const rect = element.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const compact = mobile.matches || rect.width < 480;
+        // ResizeObserver covers box changes; the window listener only earns
+        // a rebuild when the ratio or the compact flag moved without the box
+        // (zoom, monitor swap, breakpoint flip on a fixed-size host). Repeat
+        // callbacks from the overlapping subscriptions stay a cheap no-op.
+        if (
+          rect.width === width && rect.height === height
+          && dpr === lastDpr && compact === lastCompact
+        ) {
+          return;
+        }
         width = rect.width;
         height = rect.height;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        lastDpr = dpr;
+        lastCompact = compact;
         surface.width = Math.max(1, Math.round(width * dpr));
         surface.height = Math.max(1, Math.round(height * dpr));
         context.setTransform(dpr, 0, 0, dpr, 0, 0);
         // Resolved inherited color works on both carbon and inverse surfaces.
         color = getComputedStyle(element).color;
-        field = createField(variant, mobile.matches || width < 480);
+        field = createField(variant, compact);
         draw();
       } catch (error: unknown) {
         fail(error);

@@ -122,17 +122,25 @@ html.lenis body {
   opacity: 1;
 }
 
+/* Text variant inside prose blocks: the underline is permanent, not a
+   hover affordance — color alone cannot carry the link meaning
+   (WCAG 1.4.1, link-in-text-block). The resting indicator reuses the
+   structure hairline mix; hover/focus strengthens it to full ink. */
 .nm2-action[data-variant="text"] {
   background: transparent;
   color: var(--nm2-structure);
   padding-inline: 0;
   height: auto;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--nm2-structure) 55%, transparent);
+  transition: color 180ms ease, text-decoration-color 180ms ease;
 }
 
-.nm2-action[data-variant="text"]:hover {
+.nm2-action[data-variant="text"]:is(:hover, :focus-visible) {
   color: var(--nm2-text);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-color: var(--nm2-text);
 }
 
 /* One fixed header; its transparent resting frame belongs to the hero. */

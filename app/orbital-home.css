@@ -462,6 +462,11 @@
   /* structure = near-black on paper, silver on dark — keeps the sphere
      legible on the paper section where --nm2-line is near-white. */
   color: var(--nm2-structure, #a7b4c7);
+}
+
+/* Affordance follows the live toggle: role="button" only mounts while the
+   scene runs (core-orb.tsx), so an inert orb keeps the default cursor. */
+.nm2-core-orb[role="button"] {
   cursor: pointer;
 }
 

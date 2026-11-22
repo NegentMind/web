@@ -311,14 +311,17 @@ export function CoreOrb({
   return (
     // The orb is an honest toggle (pin/release the accent color), so it is a
     // real keyboard-reachable button — never a click handler on hidden div.
+    // Button semantics mount only while the scene runs: inactive, a pin can
+    // neither repaint the hidden canvas nor reach the pointer listener, so
+    // the orb stays inert for AT, keys and pointer alike.
     <div
       ref={root}
       className={`nm2-core-orb ${className}`}
-      role="button"
-      tabIndex={0}
-      aria-pressed={pinned !== null}
-      aria-label={actionLabel}
-      onKeyDown={onKeyDown}
+      role={active ? "button" : undefined}
+      tabIndex={active ? 0 : undefined}
+      aria-pressed={active ? pinned !== null : undefined}
+      aria-label={active ? actionLabel : undefined}
+      onKeyDown={active ? onKeyDown : undefined}
     >
       <OrbPoster />
       <canvas ref={canvas} className="nm2-core-orb__canvas" hidden />
