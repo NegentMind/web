@@ -84,7 +84,10 @@ html.lenis body {
   border: 1px solid transparent;
   background-origin: border-box;
   background-clip: padding-box, border-box;
-  transition: box-shadow 180ms ease, color 180ms ease;
+  transition:
+    box-shadow 180ms ease,
+    color 180ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .nm2-action[data-variant="primary"] {
@@ -120,6 +123,21 @@ html.lenis body {
 .nm2-action[data-variant="secondary"]:is(:hover, :focus-visible)::after {
   background-position: 0 0;
   opacity: 1;
+}
+
+/* Press feedback: pill CTAs step 1px on hover and compress on :active so a
+   tap or click is always answered. Hover states are gated to real pointing
+   devices — touch would leave the hover stuck after the tap. */
+@media (hover: hover) and (pointer: fine) {
+  .nm2-action[data-variant="primary"]:hover,
+  .nm2-action[data-variant="secondary"]:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.nm2-action[data-variant="primary"]:active,
+.nm2-action[data-variant="secondary"]:active {
+  transform: scale(0.97);
 }
 
 /* Text variant inside prose blocks: the underline is permanent, not a

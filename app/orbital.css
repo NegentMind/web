@@ -357,7 +357,12 @@ html[data-motion="off"] .nm2-site *::after {
   font-family: var(--font-mono);
   font-size: 1.125rem;
   color: var(--nm2-structure);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, color 180ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nm2-faq__question:hover::after {
+    color: var(--nm2-text);
+  }
 }
 .nm2-faq__item[open] .nm2-faq__question::after {
   transform: rotate(45deg);
