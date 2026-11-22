@@ -183,10 +183,11 @@ Patrones repetidos consolidados (2026-11-18):
   de procedencia —antes inline en las seis historias de home. `decorative`
   controla el `aria-hidden` del marco (`false` cuando el arte es
   interactivo: orbe de SystemStory, mapa de HolonExplorer).
-- `StoryControls`/`StoryControl` (`story-controls.tsx`): el grupo
-  `role="group"` y el botón segmentado con contrato `aria-pressed` +
-  `aria-controls` + tap scale condicionado a `canAnimate` (SystemStory,
-  MemoryDemo, ScopeStudy).
+- ~~`StoryControls`/`StoryControl` (`story-controls.tsx`)~~ — retirado: el
+  patrón del grupo `role="group"` + botón segmentado (`aria-pressed` +
+  `aria-controls` + tap scale condicionado a `canAnimate`) nunca llegó a
+  adoptarse; `story-controls.tsx` no existe y ningún componente emite
+  `.nm2-story-controls`.
 - `StoryDetail` (`story-detail.tsx`): la región viva `aria-live="polite"` +
   `aria-atomic` que anuncia la selección (SystemStory, MemoryDemo,
   EvidenceWorkbench, HolonExplorer).

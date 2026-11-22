@@ -352,18 +352,21 @@ export const es: SiteCopy = {
     pathsTitle: "Tres formas de ayudar.",
     paths: [
       {
+        id: "docs",
         title: "Mejorar la documentación",
         body: "Encuentra el párrafo que te frenó. Explica qué esperabas entender y propón un ejemplo o una explicación más precisa.",
         evidence: "Incluye la página, el pasaje confuso y la corrección.",
         action: "Abrir el README de VantaDB",
       },
       {
+        id: "bugs",
         title: "Comunicar un fallo reproducible",
         body: "Reduce el fallo al caso útil más pequeño. Describe qué ocurrió y qué esperabas que ocurriera.",
         evidence: "Incluye el entorno, la versión y los pasos para reproducirlo.",
         action: "Ver las incidencias abiertas",
       },
       {
+        id: "code",
         title: "Aportar código acotado",
         body: "Parte de una incidencia clara o conversa antes sobre el cambio. Centra la pull request, explica las decisiones e incluye las pruebas pertinentes.",
         evidence: "Muestra por qué funciona el cambio, no solo que se generó el código.",

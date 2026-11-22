@@ -351,18 +351,21 @@ export const en = {
     pathsTitle: "Three ways to help.",
     paths: [
       {
+        id: "docs",
         title: "Improve the documentation",
         body: "Find the paragraph that stopped you. Explain what you expected to understand and propose a more precise example or explanation.",
         evidence: "Include the page, the confusing passage and the correction.",
         action: "Open the VantaDB README",
       },
       {
+        id: "bugs",
         title: "Report a reproducible bug",
         body: "Reduce the failure to the smallest useful case. Describe what happened and what you expected instead.",
         evidence: "Include the environment, version and steps needed to reproduce it.",
         action: "Browse the open issues",
       },
       {
+        id: "code",
         title: "Contribute scoped code",
         body: "Start from a clear issue or discuss the change first. Keep the pull request focused, explain the trade-offs and include relevant tests.",
         evidence: "Show why the change works, not just that the code was generated.",

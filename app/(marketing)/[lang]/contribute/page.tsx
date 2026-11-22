@@ -1,4 +1,4 @@
-import { BookOpen, Bug, GitPullRequest } from "lucide-react";
+import { BookOpen, Bug, GitPullRequest, type LucideIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ActionLink } from "@/components/nm/v2/action-link";
 import { Faq } from "@/components/nm/v2/faq";
@@ -27,16 +27,23 @@ export function generateMetadata({ params }: MarketingPageProps) {
   return metadataForPage(params, "contribute");
 }
 
-const PATH_ICONS = [BookOpen, Bug, GitPullRequest];
-/* Each path lands on its own destination: docs → the maintained README,
-   bug reports → the issue tracker, code → the contribution guide. */
-const PATH_LINKS = [VANTADB_DOCS, VANTADB_ISSUES, CONTRIBUTING_URL] as const;
+/* Icons and destinations are coupled to each copy entry by its `id`, not by
+   array position: reordering or growing `contribute.paths` cannot silently
+   misalign them. Each path lands on its own destination: docs → the
+   maintained README, bug reports → the issue tracker, code → the
+   contribution guide. */
+const PATH_META: Partial<Record<string, { icon: LucideIcon; href: string }>> = {
+  docs: { icon: BookOpen, href: VANTADB_DOCS },
+  bugs: { icon: Bug, href: VANTADB_ISSUES },
+  code: { icon: GitPullRequest, href: CONTRIBUTING_URL },
+};
 
 export default async function ContributePage({ params }: MarketingPageProps) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const c = getSiteCopy(lang);
   const p = c.contribute;
+  const bugsPath = p.paths.find((path) => path.id === "bugs");
 
   return (
     <div className="nm2-page">
@@ -57,9 +64,10 @@ export default async function ContributePage({ params }: MarketingPageProps) {
       >
         <SectionHeading title={p.pathsTitle} effect="assemble" />
         <div className="nm2-contribution-paths">
-          {p.paths.map((path, index) => {
-            const Icon = PATH_ICONS[index];
-            const href = PATH_LINKS[index];
+          {p.paths.map((path) => {
+            const meta = PATH_META[path.id];
+            const Icon = meta?.icon;
+            const href = meta?.href;
             return (
               <article key={path.title}>
                 {Icon && <Icon className="nm2-path-icon" aria-hidden="true" />}
@@ -124,14 +132,21 @@ export default async function ContributePage({ params }: MarketingPageProps) {
           description={p.closing.body}
           action={{ href: CONTRIBUTING_URL, label: c.common.contributionGuide, external: true }}
           secondary={{ href: DISCUSSIONS_URL, label: c.common.discussions, external: true }}
-          note={{
-            text: p.closing.note,
-            link: {
-              href: VANTADB_ISSUES,
-              label: p.paths[1].action,
-              external: true,
-            },
-          }}
+          note={
+            /* The footnote borrows the bug path's own label; if that path is
+               ever removed from the copy, the note drops with it instead of
+               pointing at an unrelated entry. */
+            bugsPath
+              ? {
+                  text: p.closing.note,
+                  link: {
+                    href: VANTADB_ISSUES,
+                    label: bugsPath.action,
+                    external: true,
+                  },
+                }
+              : undefined
+          }
           variant="wave"
           effect="assemble"
         />
