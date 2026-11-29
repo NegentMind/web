@@ -32,6 +32,14 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Cloudflare Workers (OpenNext) has no built-in Next image optimizer; enabling
+  // it would require the Cloudflare Images binding, which serves from a different
+  // origin and would break the `img-src 'self'` CSP above. The hero poster is
+  // already a pre-optimized .webp, so serving it unoptimized is the correct call
+  // for now. Revisit only if more <Image> usage needs responsive optimization.
+  images: {
+    unoptimized: true,
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

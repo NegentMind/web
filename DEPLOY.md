@@ -2,11 +2,14 @@
 
 Runbook para el fundador. Ningún paso lo ejecuta un agente.
 
-> **ESTADO: PARCIAL — paso 1 hecho.** Dominio `negentmind.com` comprado en
-> Cloudflare Registrar (2026-11-28): DNS ya vive en Cloudflare. Pendiente todo lo
-> demás: el adaptador `@opennextjs/cloudflare` no está instalado, no existe
-> `wrangler.jsonc` y ningún deploy se ha hecho. Este documento es el plan, no un
-> registro de pasos ya dados. Los `NEXT_PUBLIC_*`
+> **ESTADO: adaptador instalado, build verificado, deploy pendiente de auth.**
+> Dominio `negentmind.com` comprado en Cloudflare Registrar (2026-11-28).
+> El 29-11-2026 se instaló `@opennextjs/cloudflare@1.20.18` + `wrangler`, se crearon
+> `wrangler.jsonc`, `open-next.config.ts` y `public/_headers`, se añadieron los
+> scripts `preview`/`deploy`/`upload`/`cf-typegen`, y `opennextjs-cloudflare build`
+> **pasa (exit 0)**. `next/image` quedó en `unoptimized` (el poster es .webp; la
+> ruta optimizada requeriría Cloudflare Images y rompería la CSP `img-src 'self'`).
+> Pendiente: `wrangler login` (o API token) → `npm run deploy`. Los `NEXT_PUBLIC_*`
 se **incrustan en build**: cambiar un flag exige un nuevo build/deploy.
 
 > **Corrección de premisa:** `@opennextjs/cloudflare` despliega en **Cloudflare
