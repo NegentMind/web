@@ -2,9 +2,11 @@
 
 Runbook para el fundador. Ningún paso lo ejecuta un agente.
 
-> **ESTADO: NO EJECUTADO.** El adaptador `@opennextjs/cloudflare` no está
-> instalado, no existe `wrangler.jsonc` y ningún deploy se ha hecho.
-> Este documento es el plan, no un registro de pasos ya dados. Los `NEXT_PUBLIC_*`
+> **ESTADO: PARCIAL — paso 1 hecho.** Dominio `negentmind.com` comprado en
+> Cloudflare Registrar (2026-11-28): DNS ya vive en Cloudflare. Pendiente todo lo
+> demás: el adaptador `@opennextjs/cloudflare` no está instalado, no existe
+> `wrangler.jsonc` y ningún deploy se ha hecho. Este documento es el plan, no un
+> registro de pasos ya dados. Los `NEXT_PUBLIC_*`
 se **incrustan en build**: cambiar un flag exige un nuevo build/deploy.
 
 > **Corrección de premisa:** `@opennextjs/cloudflare` despliega en **Cloudflare
@@ -23,15 +25,16 @@ se **incrustan en build**: cambiar un flag exige un nuevo build/deploy.
 
 Todos se leen en un único módulo: `lib/site.ts`.
 
-## 1. Comprar el dominio
+## 1. Comprar el dominio — ✅ HECHO (2026-11-28, Cloudflare Registrar)
 
-1. Registrar `negentmind.com` (recomendado: Cloudflare Registrar, deja DNS ya en Cloudflare).
-2. Si se compra fuera: añadir el sitio en Cloudflare y cambiar los nameservers en el registrador.
+1. ~~Registrar `negentmind.com`~~ — comprado en Cloudflare Registrar; DNS ya vive en Cloudflare.
+2. Pendiente asociado (fuera de este runbook): Email Routing para `negent@` y `security@`
+   en el dashboard de Cloudflare, requisito para activar `NEXT_PUBLIC_CONTACT_EMAIL_ENABLED`.
 
 ## 2. Adaptador OpenNext (una vez, en `web/`)
 
 ```powershell
-cd "C:\Users\Eros\Negent Mind\os\web"
+cd "C:\Users\Eros\Negent Mind\web"
 npm install @opennextjs/cloudflare@latest
 npm install --save-dev wrangler@latest
 npx @opennextjs/cloudflare migrate   # crea wrangler.jsonc, open-next.config.ts, scripts
@@ -63,7 +66,8 @@ npm run deploy
 ```
 
 Opción B — Workers Builds (Git): Cloudflare → Workers & Pages → Create → Import a repository →
-`NegentMind/os` (privado; autorizar la GitHub App) → **Root directory: `web`** →
+`NegentMind/web` (repo dedicado desde 2026-11-28; autorizar la GitHub App) → sin Root directory
+(la raíz del repo es la raíz del proyecto) →
 Build command `npx opennextjs-cloudflare build` → Deploy command `npx opennextjs-cloudflare deploy`.
 
 ## 4. Variables de entorno

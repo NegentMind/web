@@ -1,6 +1,6 @@
 # AGENTS.md — web/ (instrucciones operativas para IA)
 
-Válido solo dentro de `web/`. Para el workspace, ver `../../AGENTS.md`.
+Válido solo dentro de `web/`. Para el workspace, ver `../os/AGENTS.md`.
 
 ## Cómo trabajar aquí
 

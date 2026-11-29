@@ -307,7 +307,7 @@ El control global está en el footer; el hero no tiene botón de pausa local.
 El fondo del footer, el fade del viewport y la respuesta del puntero no
 interceptan controles ni sustituyen el cursor nativo.
 
-Assets coordinados en `../brand/orbital/`, copias en `public/brand/`,
+Assets coordinados en `../os/brand/orbital/`, copias en `public/brand/`,
 favicon en `app/icon.svg` y OG en `public/og.png` (1200×630).
 
 **The Immediate Content Rule.** La animación no gatea lectura, acciones ni

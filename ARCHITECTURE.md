@@ -171,9 +171,9 @@ rediseño, fuera del bundle de producción al no tener imports vivos.
 `HalftoneKind` sigue en `lib/marketing-types.ts` como fuente única y
 `_archive/nm-v1/HalftoneCanvas.tsx` lo re-exporta. La regla del proyecto —todo
 elemento vive en la biblioteca interna— está en `components/nm/README.md`.
-Los assets nuevos se coordinan en `../brand/orbital/` y se copian a
+Los assets nuevos se coordinan en `../os/brand/orbital/` y se copian a
 `public/brand/`, `app/icon.svg` y `public/og.png`; ni Remotion ni el perfil
-GitHub congelado cambian por esta migración. `../brand/orbital/font/`
+GitHub congelado cambian por esta migración. `../os/brand/orbital/font/`
 hospeda **Orbital Display v0.3** (A–Z + a–z + puntuación,
 `orbital-display.ttf/.woff2`): se sirve como font-face real
 (`next/font/local` → `--font-orbital-display`, archivo en
@@ -182,4 +182,4 @@ cobertura (acentos, dígitos) caen a Outfit por la pila de `font-family`.
 El mapa SVG de `nm/v2/orbital-glyphs.tsx` queda como biblioteca/fallback.
 El nombre de la organización se escribe NEGENT MIND en mayúsculas.
 
-Este mapa documenta código local. La ronda de navegador de esta iteración está realizada: cinco rutas por idioma en escritorio, home y héroes interiores a 390×844, y hero a 1024×600. Se ejercieron selección de diagramas, menú móvil con Escape y retorno de foco, pausa/reanudación sin perder la selección y preferencia reducida real de Chromium. La consola de una sesión normal nueva no mostró errores ni el aviso espurio de movimiento reducido. Evidencias locales en `../brand/specimens/out/orbital-review-2026-11-17/`, incluida `final/`. Siguen pendientes `npm run typecheck` y `npm run build`, que ejecuta manualmente el usuario. Esta ronda no acredita despliegue, auditoría WCAG completa ni rendimiento medido. Comandos y detalle operativo en `README.md`.
+Este mapa documenta código local. La ronda de navegador de esta iteración está realizada: cinco rutas por idioma en escritorio, home y héroes interiores a 390×844, y hero a 1024×600. Se ejercieron selección de diagramas, menú móvil con Escape y retorno de foco, pausa/reanudación sin perder la selección y preferencia reducida real de Chromium. La consola de una sesión normal nueva no mostró errores ni el aviso espurio de movimiento reducido. Evidencias locales en `../os/brand/specimens/out/orbital-review-2026-11-17/`, incluida `final/`. Siguen pendientes `npm run typecheck` y `npm run build`, que ejecuta manualmente el usuario. Esta ronda no acredita despliegue, auditoría WCAG completa ni rendimiento medido. Comandos y detalle operativo en `README.md`.

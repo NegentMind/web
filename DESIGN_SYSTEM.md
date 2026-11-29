@@ -20,7 +20,7 @@ reutilización y rediseño —no código muerto—; si se adoptan en una
 superficie Orbital hay que retokenizarlos a `--nm2-*`. El tipo
 `HalftoneKind` sigue en `lib/marketing-types.ts` como fuente única y
 `_archive/nm-v1/HalftoneCanvas.tsx` lo re-exporta. **No sincronizar Orbital a
-`../brand/media/remotion/src/tokens.ts` ni al perfil GitHub
+`../os/brand/media/remotion/src/tokens.ts` ni al perfil GitHub
 publicado/congelado.** Void/Bone/Pulse y Chakra Petch/Inter dejan de ser
 autoridad para marketing, no se borran ni se migran sus pipelines en esta
 fase.
@@ -69,7 +69,7 @@ la capa interna, no hex nuevos en el markup.
 
 Orbital nació como **lettering SVG original**; desde 2026-11 existe además
 **Orbital Display v0.3**, una fuente real compilada desde la misma
-geometría (`../brand/orbital/font/`: `orbital-display.ttf/.woff2`,
+geometría (`../os/brand/orbital/font/`: `orbital-display.ttf/.woff2`,
 `build-font.py`, proofs) y **servida en la web como font-face real**
 (`next/font/local` en `lib/fonts.ts` → `--font-orbital-display` en
 `<html>`, alias `--font-orbital` en `@theme`; archivo en
@@ -300,6 +300,6 @@ estado y contenido navegable sin depender del canvas. No usar animación o
 color como única fuente de información. El fondo animado debe mantener
 áreas de lectura controladas y la marca completa en móvil.
 
-La ronda de navegador de esta iteración está realizada: cinco rutas por idioma en escritorio, home y héroes interiores a 390×844, y hero a 1024×600. Se ejercieron selección de diagramas, menú móvil con Escape y retorno de foco, pausa/reanudación sin perder la selección y preferencia reducida real de Chromium. La consola de una sesión normal nueva no mostró errores ni el aviso espurio de movimiento reducido. Evidencias locales en `../brand/specimens/out/orbital-review-2026-11-17/`, incluida `final/`.
+La ronda de navegador de esta iteración está realizada: cinco rutas por idioma en escritorio, home y héroes interiores a 390×844, y hero a 1024×600. Se ejercieron selección de diagramas, menú móvil con Escape y retorno de foco, pausa/reanudación sin perder la selección y preferencia reducida real de Chromium. La consola de una sesión normal nueva no mostró errores ni el aviso espurio de movimiento reducido. Evidencias locales en `../os/brand/specimens/out/orbital-review-2026-11-17/`, incluida `final/`.
 
 Siguen pendientes `npm run typecheck` y `npm run build`, que ejecuta manualmente el usuario. Esta ronda no acredita despliegue, auditoría WCAG completa ni rendimiento medido. Las capturas `redesign-before` son baseline V1; no validan el diseño nuevo. Ver `README.md` para los comandos.

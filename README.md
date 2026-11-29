@@ -47,9 +47,9 @@ nunca se commitea.
 - `lib/content/`: copy EN/ES; `lib/site-routes.ts`: cinco `PageId` y enlaces;
   `lib/marketing-metadata.ts`: metadata por página.
 - `app/robots.ts`, `app/sitemap.ts`, `app/icon.svg`, `public/og.png` (1200×630).
-- `../brand/orbital/`: assets coordinados; copias para web en `public/brand/`.
+- `../os/brand/orbital/`: assets coordinados; copias para web en `public/brand/`.
   El wordmark y el monograma son lettering SVG original; además existe
-  **Orbital Display v0.2** (A–Z + a–z) en `../brand/orbital/font/` para
+  **Orbital Display v0.2** (A–Z + a–z) en `../os/brand/orbital/font/` para
   momentos display (palabra rotativa, eval `data-headings="orbital"`).
 - `lib/i18n/` conserva solo el contrato de locale (`LOCALES`, `isLocale`,
   `Locale`, `Dict` para la biblioteca `_archive/nm-v1`); el copy real vive en
@@ -74,7 +74,7 @@ El ritmo vertical sigue una escala única de tres tokens en `app/orbital.css`: `
 
 ## Comandos manuales
 
-Los ejecuta el usuario desde `os/web`; no son gates ya aprobados.
+Los ejecuta el usuario desde la raíz de este repo; no son gates ya aprobados.
 Para un entorno nuevo, instalar dependencias y copiar `.env.example` a
 `.env.local` sin sobrescribir una configuración existente:
 
@@ -101,14 +101,14 @@ autorización explícita.
 ## Estado local y referencias
 
 Las cinco páginas y la dirección Orbital están aprobadas y escritas localmente.
-La ronda de navegador de esta iteración está realizada: cinco rutas por idioma en escritorio, home y héroes interiores a 390×844, y hero a 1024×600. Se ejercieron selección de diagramas, menú móvil con Escape y retorno de foco, pausa/reanudación sin perder la selección y preferencia reducida real de Chromium. La consola de una sesión normal nueva no mostró errores ni el aviso espurio de movimiento reducido. Evidencias locales en `../brand/specimens/out/orbital-review-2026-11-17/`, incluida `final/`.
+La ronda de navegador de esta iteración está realizada: cinco rutas por idioma en escritorio, home y héroes interiores a 390×844, y hero a 1024×600. Se ejercieron selección de diagramas, menú móvil con Escape y retorno de foco, pausa/reanudación sin perder la selección y preferencia reducida real de Chromium. La consola de una sesión normal nueva no mostró errores ni el aviso espurio de movimiento reducido. Evidencias locales en `../os/brand/specimens/out/orbital-review-2026-11-17/`, incluida `final/`.
 
 Se aplicó después una ronda correctiva de composición y movimiento (marco, entrada del hero, diagramas semánticos, bordes reales y respuesta al puntero); la aceptación visual de esa ronda queda pendiente del usuario.
 
 Ronda de consistencia 2026-11-18: escala de ritmo única (`--nm2-section-gap`/`--nm2-block-gap`/`--nm2-band-space` + adyacencia de bandas), gramática gráfica unificada de escenas (trazos 1.5/0.65, nodos fill+border sin sombra, micro-etiquetas mono), textura monocromática en superficies sosas y ajustes de ritmo a 390px. En paralelo, otra línea de trabajo añade el hero fullbleed por defecto, wordmark sobre el borde, palabra rotativa con tinta espectral, Lenis y `tear` como variante de transición por defecto.
 
 Siguen pendientes `npm run typecheck` y `npm run build`, que ejecuta manualmente el usuario. Esta ronda no acredita despliegue, auditoría WCAG completa ni rendimiento medido. Las fotos de
-`../brand/specimens/out/redesign-before/` son baseline V1, no evidencia de Orbital.
+`../os/brand/specimens/out/redesign-before/` son baseline V1, no evidencia de Orbital.
 
 - Dirección aprobada: [`docs/dev/_archive/site-v2-design.md`](docs/dev/_archive/site-v2-design.md).
 - Plan: [`docs/dev/_archive/plans/2026-11-16-orbital-site-v2.md`](docs/dev/_archive/plans/2026-11-16-orbital-site-v2.md).
