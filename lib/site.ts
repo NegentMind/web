@@ -41,6 +41,10 @@ export const FOUNDER_URL = "https://github.com/ness-e";
 export const HANDBOOK_URL: string | null =
   process.env.NEXT_PUBLIC_HANDBOOK_URL || null;
 
+/** Support / sponsorship (money) entry points. */
+export const KO_FI_URL = "https://ko-fi.com/negentmind";
+export const NOWPAYMENTS_URL = "https://nowpayments.io/donation/negentmind";
+
 /** Canonical public contact inbox. */
 export const CONTACT_EMAIL = "contact@negentmind.com";
 

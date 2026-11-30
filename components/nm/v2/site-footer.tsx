@@ -9,6 +9,8 @@ import {
   CONTACT_EMAIL_ENABLED,
   DISCUSSIONS_URL,
   HANDBOOK_URL,
+  KO_FI_URL,
+  NOWPAYMENTS_URL,
   ORG_URL,
   SECURITY_URL,
   TRADEMARK_URL,
@@ -127,6 +129,12 @@ export function SiteFooter({
                       {copy.handbook}
                     </span>
                   )}
+                </li>
+                <li>
+                  <ExtLink href={KO_FI_URL}>{copy.support}</ExtLink>
+                </li>
+                <li>
+                  <ExtLink href={NOWPAYMENTS_URL}>{copy.crypto}</ExtLink>
                 </li>
               </ul>
             </nav>

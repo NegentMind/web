@@ -19,6 +19,8 @@ export const en = {
     projects: "Projects",
     resources: "Resources",
     discussions: "Discussions",
+    support: "Support us",
+    crypto: "Crypto",
     handbook: "Handbook",
     handbookPending: "In preparation",
     conduct: "Code of conduct",

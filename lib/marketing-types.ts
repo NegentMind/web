@@ -45,6 +45,8 @@ export type FooterCopy = {
   projects: string;
   resources: string;
   discussions: string;
+  support: string;
+  crypto: string;
   handbook: string;
   handbookPending: string;
   conduct: string;

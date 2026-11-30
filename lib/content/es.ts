@@ -19,6 +19,8 @@ export const es: SiteCopy = {
     projects: "Proyectos",
     resources: "Recursos",
     discussions: "Discusiones",
+    support: "Apóyanos",
+    crypto: "Cripto",
     handbook: "Handbook",
     handbookPending: "En preparación",
     conduct: "Código de conducta",
