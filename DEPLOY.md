@@ -2,17 +2,19 @@
 
 Runbook para el fundador. Ningún paso lo ejecuta un agente.
 
-> **ESTADO: smoke deploy HECHO y verificado (2026-11-29).**
+> **ESTADO: web EN VIVO en `negentmind.com` (2026-11-29).**
 > Dominio `negentmind.com` comprado en Cloudflare Registrar (2026-11-28).
 > El 29-11-2026 se instaló `@opennextjs/cloudflare@1.20.18` + `wrangler`, se crearon
 > `wrangler.jsonc`, `open-next.config.ts` y `public/_headers`, se añadieron los
 > scripts `preview`/`deploy`/`upload`/`cf-typegen`, y `opennextjs-cloudflare build`
 > **pasa (exit 0)**. `next/image` quedó en `unoptimized` (el poster es .webp; la
 > ruta optimizada requeriría Cloudflare Images y rompería la CSP `img-src 'self'`).
-> Smoke deploy en vivo: `https://negentmind-web.eros-messy.workers.dev`
-> (version `e5a8f970…`; `/`→307 `/en`, `/en`+`/es` 200, assets y `security.txt` OK).
-> Pendiente: dominio custom `negentmind.com` (paso 5) y Email Routing. Los
-> `NEXT_PUBLIC_*` se **incrustan en build**: cambiar un flag exige nuevo deploy.
+> Smoke deploy en `workers.dev` verificado y luego dominio custom **activo**:
+> `https://negentmind.com` + `https://www.negentmind.com` (custom domains vía API,
+> cert TLS auto-emitido; `/`→307 `/en`, `/en`+`/es` 200). Email Routing configurado
+> por el fundador (MX `route*.mx.cloudflare.net`, SPF `_spf.mx.cloudflare.net`).
+> Pendiente: redirect 301 `www`→apex (Redirect Rule o middleware) y pasarela de
+> pago. Los `NEXT_PUBLIC_*` se **incrustan en build**: cambiar un flag exige nuevo deploy.
 
 > **Corrección de premisa:** `@opennextjs/cloudflare` despliega en **Cloudflare
 > Workers** (con assets estáticos), no en Cloudflare Pages. El reemplazo de
