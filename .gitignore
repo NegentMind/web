@@ -21,3 +21,6 @@ _serve.log
 .impeccable/
 /brand/
 __pycache__/
+
+# archivo local (no publicar en el repo)
+_archive/
