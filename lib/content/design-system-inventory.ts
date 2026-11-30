@@ -105,8 +105,8 @@ export const COMPONENT_INVENTORY: InventoryEntry[] = [
     file: "nm/v2/site-footer.tsx",
     category: "chrome",
     purpose: {
-      es: "Footer compartido: monograma, enlaces, campo, línea base.",
-      en: "Shared footer: monogram, links, field, baseline.",
+      es: "Footer compartido: símbolo «n.», enlaces, campo, línea base.",
+      en: "Shared footer: «n.» symbol, links, field, baseline.",
     },
     usedIn: ["layout"],
   },
@@ -179,8 +179,8 @@ export const COMPONENT_INVENTORY: InventoryEntry[] = [
     file: "nm/v2/brand-mark.tsx",
     category: "content",
     purpose: {
-      es: "Wordmark/monograma con la geometría vectorial Orbital.",
-      en: "Wordmark/monogram drawn with the Orbital vector geometry.",
+      es: "Wordmark Orbital y símbolo «n.» vectoriales.",
+      en: "Orbital wordmark and vector «n.» symbol.",
     },
     usedIn: ["site-header", "site-footer", "hero", "/about", "/design-system"],
   },
@@ -781,33 +781,23 @@ export const BRAND_ASSETS: BrandAsset[] = [
     wide: true,
   },
   {
-    file: "orbital-monogram.svg",
-    src: "/brand/orbital-monogram.svg",
-    dims: "180×120",
+    file: "symbol-n.svg",
+    src: "/brand/symbol-n.svg",
+    dims: "234×226",
     format: "SVG",
     use: {
-      es: "Monograma NM para contextos compactos.",
-      en: "NM monogram for compact contexts.",
+      es: "Símbolo «n.» vectorial para contextos compactos.",
+      en: "Vector «n.» symbol for compact contexts.",
     },
   },
   {
-    file: "orbital-icon.svg",
-    src: "/brand/orbital-icon.svg",
-    dims: "64×64",
-    format: "SVG",
-    use: {
-      es: "Icono cuadrado con monograma sobre carbón.",
-      en: "Square icon with the monogram on carbon.",
-    },
-  },
-  {
-    file: "orbital-avatar.png",
-    src: "/brand/orbital-avatar.png",
-    dims: "512×512",
+    file: "avatar-n.png",
+    src: "/brand/avatar-n.png",
+    dims: "400×400",
     format: "PNG",
     use: {
-      es: "Avatar de perfil para redes y org.",
-      en: "Profile avatar for socials and the org.",
+      es: "Avatar «n.» de perfil para redes y org.",
+      en: "«n.» profile avatar for socials and the org.",
     },
   },
   {
@@ -848,8 +838,8 @@ export const BRAND_ASSETS: BrandAsset[] = [
     dims: "64×64",
     format: "SVG",
     use: {
-      es: "Favicon de la app (app/icon.svg).",
-      en: "App favicon (app/icon.svg).",
+      es: "Favicon de la app con el símbolo «n.» (app/icon.svg).",
+      en: "App favicon with the «n.» symbol (app/icon.svg).",
     },
   },
   {

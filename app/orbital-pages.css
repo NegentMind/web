@@ -423,7 +423,7 @@
   min-width: 0;
 }
 
-/* Orbit sigil — the lab's seal under the founder heading: the NM monogram
+/* Orbit sigil — the lab's seal under the founder heading: the «n.» symbol
    inside a breathing ring. SVG complete from SSR; the only motion lives
    under html[data-motion="on"], so reduced motion, pause and no-JS all
    render the same still plate. */
@@ -474,7 +474,7 @@
 .nm2-orbit-sigil__mark {
   position: absolute;
   inset: 0;
-  width: 44%;
+  width: 34%;
   margin: auto;
   color: var(--nm2-text);
 }
@@ -610,9 +610,9 @@ html[data-motion="on"] .nm2-orbit-sigil__traveler {
   height: auto;
 }
 
-.nm2-gallery-monogram {
-  width: 4rem;
-  height: 4rem;
+.nm2-gallery-symbol {
+  width: 3rem;
+  height: auto;
 }
 
 .nm2-type-specimen {

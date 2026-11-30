@@ -68,6 +68,14 @@ html.lenis body {
   color: var(--nm2-text);
 }
 
+/* BrandMark «n.» spectrum stops. The symbol paths inherit currentColor;
+   only the closing dot carries the expressive material. */
+.nm2-brandmark__stop--teal { stop-color: var(--nm2-spectrum-teal); }
+.nm2-brandmark__stop--blue { stop-color: var(--nm2-spectrum-blue); }
+.nm2-brandmark__stop--violet { stop-color: var(--nm2-spectrum-violet); }
+.nm2-brandmark__stop--rose { stop-color: var(--nm2-spectrum-rose); }
+.nm2-brandmark__stop--amber { stop-color: var(--nm2-spectrum-amber); }
+
 /* Existing shadcn-backed actions: neutral double material edge. */
 .nm2-action {
   position: relative;
@@ -672,7 +680,7 @@ html.lenis body {
 
 .nm2-footer__brand .nm2-brandmark {
   display: block;
-  width: 40px;
+  width: 28px;
   height: auto;
 }
 

@@ -133,7 +133,7 @@ export default async function DesignSystemPage({ params }: MarketingPageProps) {
         <SectionHeading title={g.brand} />
         <Surface className="nm2-gallery-brand">
           <BrandMark variant="wordmark" className="nm2-gallery-wordmark" />
-          <BrandMark variant="monogram" className="nm2-gallery-monogram" />
+          <BrandMark variant="symbol" className="nm2-gallery-symbol" />
         </Surface>
       </Section>
       <Section className="nm2-gallery-section">

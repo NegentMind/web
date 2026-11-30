@@ -38,7 +38,7 @@ Un único root layout vive en `app/(marketing)/[lang]/layout.tsx`: `orbital.css`
 
 ## Brand Commitments
 
-- Orbital / carbón y plata: dirección y cinco páginas aprobadas. La actualización de Notion Marca ya se efectuó y aprobó; no implica publicación de assets ni despliegue. El nombre público se escribe NEGENT MIND en mayúsculas.
+- Orbital / carbón y plata: dirección y cinco páginas aprobadas. La actualización de Notion Marca ya se efectuó y aprobó; no implica publicación de assets ni despliegue. El nombre público se escribe NEGENT MIND en mayúsculas; el símbolo compacto de marca es «n.».
 - Orbital es lettering SVG original y, desde 2026-11, también **Orbital Display v0.2** (A–Z + a–z en `../os/brand/orbital/font/`): fuente de marca solo para momentos display (palabra rotativa, titulares Orbital en evaluación). Outfit para títulos, DM Sans para texto, JetBrains Mono para código y micro-etiquetas técnicas. Radios, contenedores y una escala de ritmo de tres tokens (`--nm2-section-gap`, `--nm2-block-gap`, `--nm2-band-space`) compartidos con composiciones variadas.
 - Marketing toma tokens de `app/orbital.css`: neutrales funcionales y seis tonos `--nm2-spectrum-*` para material expresivo puntual (bandas de transición, palabra rotativa, detalles de estado, arte acotado). Fill, tonos y espacio crean profundidad, sin neón ni botones multicolores; los gráficos de sección comparten una gramática única (trazo 1.5/0.65, nodos fill+border sin sombra, etiquetas mono).
 - Paper Shaders 0.0.82 (Apache-2.0), API vanilla pública `ShaderMount` + `warpFragmentShader` con adaptador React mínimo para `try/catch`/cleanup. No GLSL propio/runtime Framer; no copiar el loop ni atribuir mejoras medidas de rendimiento.

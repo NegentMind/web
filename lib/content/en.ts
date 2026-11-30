@@ -415,7 +415,7 @@ export const en = {
   gallery: {
     title: "The Orbital component room.",
     description: "Development only. Real components, shared tokens and interactive states. This route is excluded from the public sitemap.",
-    brand: "Wordmark and monogram",
+    brand: "Wordmark and symbol",
     type: "Type and reading hierarchy",
     typeSample: "Infrastructure around the model.",
     bodySample: "Outfit carries the headings. DM Sans carries the explanation. Monospace is reserved for actual technical identifiers.",

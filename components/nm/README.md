@@ -55,7 +55,7 @@ Todos los que dibujan respetan `prefers-reduced-motion` en su propio código.
 - `art-figure.tsx` — lámina de arte canónica: `<figure>` con marco + `<figcaption>` de procedencia.
 - `art-mount.tsx` — monta presets de arte (warp Paper o campos) en superficies no-hero.
 - `blueprint-scene.tsx` — diagramas semánticos SVG con etiquetas HTML posicionadas por porcentaje (o sólidos decorativos sin etiquetas).
-- `brand-mark.tsx` — wordmark/monograma con la geometría vectorial Orbital original; nunca `font-family` ni sustitución por texto.
+- `brand-mark.tsx` — wordmark Orbital y símbolo «n.» con geometría vectorial original; nunca `font-family` ni sustitución por texto.
 - `vantadb-showcase.tsx` — bloque flagship de VantaDB en home (identidad, problema→cuerpo→CTAs, lámina de estratos L1–L3). El pipeline de recuperación y la ficha viven en `/projects/vantadb`.
 - `core-orb.tsx` — orbe-instrumento de `#org`: esfera de puntos en Canvas 2D con punto espectral fijable; poster SVG como superficie SSR.
 - `drift-canvas.tsx` — corrientes monocromáticas en Canvas 2D (ramp carbón→plata del preset `HERO_ART_MONO`): cintas ondulantes, partículas y una cresta espectral que viaja con `--nm2-system-progress`; poster CSS como superficie SSR/reduced-motion.
@@ -71,7 +71,7 @@ Todos los que dibujan respetan `prefers-reduced-motion` en su propio código.
 - `motion-preference.tsx` — control global de pausa/reanudación en el footer.
 - `motion-provider.tsx` — estado compartido de movimiento + `html[data-motion]`.
 - `orbital-glyphs.tsx` — mapa de glifos SVG del lettering Orbital. **Fallback/biblioteca**: sin import vivo; la vía principal es la fuente woff2 y queda para glifos que la fuente no cubre (acentos, dígitos) y contextos sin webfont.
-- `orbit-sigil.tsx` — sello del laboratorio en `/about`: monograma NM dentro de un anillo orbital que respira con un punto espectral viajero; SVG+CSS puro, sin JS, animación solo bajo `html[data-motion="on"]` y anillo trazable con `data-draw`. Sustituible por `nm/ext/Orb` si el lead lo decide.
+- `orbit-sigil.tsx` — sello del laboratorio en `/about`: símbolo «n.» dentro de un anillo orbital que respira con un punto espectral viajero; SVG+CSS puro, sin JS, animación solo bajo `html[data-motion="on"]` y anillo trazable con `data-draw`. Sustituible por `nm/ext/Orb` si el lead lo decide.
 - `page-cta.tsx` — cierre con llamada a la acción de páginas interiores.
 - `page-hero.tsx` — composición asimétrica compartida de héroes interiores.
 - `pointer-feedback.tsx` — anillo decorativo de puntero; nunca captura interacción ni sustituye el cursor.
@@ -81,7 +81,7 @@ Todos los que dibujan respetan `prefers-reduced-motion` en su propio código.
 - `scroll-scene.tsx` — escena con trazo y flotación GSAP/ScrollTrigger.
 - `section-heading.tsx` — encabezado de sección (título animado + descripción).
 - `section.tsx` — ritmo de sección (`--nm2-section-gap`, tonos).
-- `site-footer.tsx` — footer compartido: monograma, enlaces, campo, línea base.
+- `site-footer.tsx` — footer compartido: símbolo «n.», enlaces, campo, línea base.
 - `site-header.tsx` — navegación fija/flotante, cambio de idioma, menú móvil Sheet.
 - `smooth-scroll.tsx` — Lenis solo con movimiento permitido; raf en el ticker de GSAP.
 - `spec-list.tsx` — gramática `<dl>` → `<dt>`/`<dd>` compartida. **Biblioteca**: sin import vivo; la monta la galería design-system.

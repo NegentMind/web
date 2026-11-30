@@ -213,7 +213,7 @@ Se compone sobre la base shadcn new-york en `components/ui/`:
   biblioteca; aún sin import vivo).
   Variantes, composición y tokens propios van en `nm/v2`, no en la
   primitiva regenerable.
-- Iconos de UI con `lucide-react`; marca con su geometría SVG original.
+- Iconos de UI con `lucide-react`; wordmark Orbital y símbolo «n.» con geometría SVG original.
 - Header, skip link a `main#main-content` y footer compartidos por las cinco
   páginas. Estados de foco visibles en plata, no Pulse.
 

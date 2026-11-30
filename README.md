@@ -48,7 +48,7 @@ nunca se commitea.
   `lib/marketing-metadata.ts`: metadata por página.
 - `app/robots.ts`, `app/sitemap.ts`, `app/icon.svg`, `public/og.png` (1200×630).
 - `../os/brand/orbital/`: assets coordinados; copias para web en `public/brand/`.
-  El wordmark y el monograma son lettering SVG original; además existe
+  El wordmark es lettering SVG original y el símbolo compacto es «n.»; además existe
   **Orbital Display v0.2** (A–Z + a–z) en `../os/brand/orbital/font/` para
   momentos display (palabra rotativa, eval `data-headings="orbital"`).
 - `lib/i18n/` conserva solo el contrato de locale (`LOCALES`, `isLocale`,
@@ -70,7 +70,7 @@ El ritmo vertical sigue una escala única de tres tokens en `app/orbital.css`: `
 
 `FieldCanvas` ofrece `wave`, `orbit`, `network` y `memory`, con fallback SVG SSR determinista. Canvas 2D solo anima con movimiento permitido, intersección y pestaña visible; no necesita otra librería. El límite es 1.400 puntos desktop o 600 móvil/puntero grueso, DPR máximo 1,5 y objetivo de planificación de 30 fps, no rendimiento medido. `BlueprintScene` ofrece diagramas semánticos con etiquetas HTML e iconos Lucide cuando recibe `labels`, o sólidos SVG decorativos cuando no las recibe. `ScrollScene` posee su trazo y flotación; ya no hay tilt ni bucles de la geometría explicativa.
 
-`PageHero` comparte composición asimétrica entre Proyectos (`network`), VantaDB (`memory`), Laboratorio (`orbit`) y Contribuir (`wave`). La home alterna carbón con papel/plata unidos por bandas `SectionTransition` (cinco variantes en `variants.ts`; `tear` a `height={360}` es la variante por defecto de home) y usa controles accesibles para explorar sistema, memoria, Scopegrain, holones y evidencia. El footer combina monograma, enlaces y campo monocromático, sin repetir el wordmark gigante. `ViewportFade` se oculta mientras el hero cubre su franja; junto con `PointerFeedback` es decorativo, no captura interacción y no sustituye el cursor nativo.
+`PageHero` comparte composición asimétrica entre Proyectos (`network`), VantaDB (`memory`), Laboratorio (`orbit`) y Contribuir (`wave`). La home alterna carbón con papel/plata unidos por bandas `SectionTransition` (cinco variantes en `variants.ts`; `tear` a `height={360}` es la variante por defecto de home) y usa controles accesibles para explorar sistema, memoria, Scopegrain, holones y evidencia. El footer combina el símbolo «n.», enlaces y campo monocromático, sin repetir el wordmark gigante. `ViewportFade` se oculta mientras el hero cubre su franja; junto con `PointerFeedback` es decorativo, no captura interacción y no sustituye el cursor nativo.
 
 ## Comandos manuales
 

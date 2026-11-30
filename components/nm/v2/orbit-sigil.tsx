@@ -1,7 +1,7 @@
 import { BrandMark } from "@/components/nm/v2/brand-mark";
 
 /*
- * OrbitSigil — the lab's seal: the NM monogram held inside a breathing
+ * OrbitSigil — the lab's seal: the «n.» symbol held inside a breathing
  * orbital ring, with one spectrum point traveling the boundary and three
  * quiet nodes already in orbit. Interim stand-in for the registry Orb
  * (components/nm/ext): same brief — an orbital ring that breathes — drawn
@@ -69,7 +69,7 @@ export function OrbitSigil({ className = "" }: { className?: string }) {
         </g>
       </svg>
       <BrandMark
-        variant="monogram"
+        variant="symbol"
         className="nm2-orbit-sigil__mark"
         decorative
       />

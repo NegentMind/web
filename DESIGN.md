@@ -251,7 +251,7 @@ Radios nombrados en frontmatter: **sm** para superficies pequeñas,
 **card** para contenedores, **hero** para el marco expresivo y **pill**
 para navegación, acciones y badges. No redondear cada elemento con un
 selector universal ni imponer una misma silueta a diagramas y texto.
-La marca mantiene sus trazados Orbital originales.
+La marca mantiene el wordmark Orbital original; el símbolo compacto es «n.».
 
 ## Components
 

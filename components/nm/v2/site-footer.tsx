@@ -67,7 +67,7 @@ export function SiteFooter({
               aria-label={`NEGENT MIND — ${nav.home}`}
               className="nm2-footer__brand"
             >
-              <BrandMark variant="monogram" decorative />
+              <BrandMark variant="symbol" decorative />
             </Link>
             <h2 id="footer-statement" className="nm2-footer__statement">{copy.statement}</h2>
             <p className="nm2-footer__independence">{copy.independence}</p>

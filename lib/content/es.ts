@@ -416,7 +416,7 @@ export const es: SiteCopy = {
   gallery: {
     title: "La sala de componentes Orbital.",
     description: "Solo desarrollo. Componentes reales, tokens compartidos y estados interactivos. Esta ruta queda fuera del sitemap público.",
-    brand: "Wordmark y monograma",
+    brand: "Wordmark y símbolo",
     type: "Tipografía y jerarquía de lectura",
     typeSample: "Infraestructura alrededor del modelo.",
     bodySample: "Outfit lleva los títulos. DM Sans lleva las explicaciones. La monoespaciada se reserva para identificadores técnicos reales.",
