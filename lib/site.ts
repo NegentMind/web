@@ -41,8 +41,8 @@ export const FOUNDER_URL = "https://github.com/ness-e";
 export const HANDBOOK_URL: string | null =
   process.env.NEXT_PUBLIC_HANDBOOK_URL || null;
 
-/** Contact inbox. Not deliverable until negentmind.com is registered. */
-export const CONTACT_EMAIL = "negent@negentmind.com";
+/** Canonical public contact inbox. */
+export const CONTACT_EMAIL = "contact@negentmind.com";
 
 /** When false, the email is shown as text (marked pending), never as mailto. */
 export const CONTACT_EMAIL_ENABLED =
