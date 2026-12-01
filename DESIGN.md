@@ -134,12 +134,12 @@ Orbital es lettering vectorial original, no la fuente de la interfaz. Los títul
 - Composiciones variadas con radios y contenedores compartidos.
 - Contenido inmediato y movimiento opcional.
 
-Ámbito: marketing Orbital escrito localmente, con correcciones en curso,
-revisión visual final y typecheck/build del usuario pendientes. Los valores
-proceden de `app/orbital.css` y sus hojas de hero, páginas, escenas, home y shell;
-las fuentes, de `lib/fonts.ts` (`fontVarsV2`). No acredita despliegue.
-V1 se archivó en `web/_archive/nm-v1/` (2026-11-20); `globals.css` se eliminó
-con la superficie de producto. Remotion y el perfil GitHub publicado/congelado
+Ámbito: marketing Orbital en producción (`negentmind.com`, Cloudflare Workers
+vía OpenNext). Los valores proceden de `app/orbital.css` y sus hojas de hero,
+páginas, escenas, home y shell; las fuentes, de `lib/fonts.ts` (`fontVarsV2`).
+El CI ejecuta `typecheck` y `build` en cada push. V1 se archivó en
+`_archive/nm-v1/` (2026-11-20) y se retiró del repo el 2026-11-29;
+`globals.css` se eliminó con la superficie de producto. Remotion y el perfil GitHub publicado/congelado
 no se migran con esta ficha.
 
 ## Colors
@@ -188,8 +188,9 @@ El estado de proyecto siempre tiene etiqueta, no solo un punto de color.
 Outfit y DM Sans aportan curvas abiertas y lectura editorial sin imponer
 la composición del wordmark a cada título. Orbital existe en dos formas: la
 fuente real `orbital-display.woff2` (compilada desde los glifos SVG,
-display-only) que `lib/fonts.ts` sirve como `font-face` para titulares, y
-`components/nm/v2/orbital-glyphs` como fallback SVG.
+display-only) que `lib/fonts.ts` sirve como `font-face` para titulares. El
+fallback SVG (`orbital-glyphs.tsx`) se eliminó: los glifos que la fuente no
+cubre caen a Outfit por la pila CSS.
 
 ### Hierarchy
 
@@ -226,8 +227,8 @@ El header fijo empieza transparente y comparte el marco del hero
 superficie flotante de hasta 64rem. El menú móvil usa Sheet; la navegación
 de escritorio aparece desde 64rem. El footer cambia a dos columnas desde
 48rem. Copy EN/ES y wordmark conservan su flujo natural en móvil y zoom.
-La revisión de navegador de esta iteración se realizó en escritorio y móvil;
-typecheck y build siguen pendientes de ejecución manual por el usuario.
+La revisión de navegador se realizó en escritorio y móvil con Playwright
+sobre el build de producción; `typecheck` y `build` los ejecuta el CI.
 
 `SiteHeader`, `main#main-content` y `SiteFooter` forman el shell compartido
 de las cinco páginas por locale. El skip link llega al contenido principal;

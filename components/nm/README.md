@@ -8,15 +8,15 @@ Tres capas:
 
 | Capa | Estado | Qué es |
 |---|---|---|
-| `_archive/nm-v1/` | Legado archivado | Componentes de la generación anterior (Void/Bone/Pulse). Fuera de `components/` desde 2026-11-20; se conservan como referencia reutilizable. |
+| `_archive/nm-v1/` | Eliminado | Componentes de la generación anterior (Void/Bone/Pulse). Se destrackeó el 2026-11-29 y la carpeta no está en el repo (queda en `.gitignore`). |
 | `nm/v2/` | Activa | Componentes del sitio Orbital actual (carbón/plata). Es lo que el marketing sirve. |
 | `../ui/` | Base | Primitivas shadcn new-york. Nunca se editan a mano: `npx shadcn add <x>`; la personalización vive en `nm/` vía `cva` + tokens. |
 
 El copy que consume la biblioteca v2 vive en `lib/content/{es,en}.ts`.
-`lib/i18n/` aporta el contrato `Locale`/`Dict`; el contenido de sus
-diccionarios está retirado y solo lo tipan los componentes v1 archivados.
+`lib/i18n/` aporta el contrato `Locale` (`LOCALES` + `isLocale`); el tipo `Dict`
+se eliminó con la biblioteca v1.
 
-## `nm/v1/` — biblioteca legado (archivada 2026-11-20 en `_archive/nm-v1/`)
+## `nm/v1/` — biblioteca legado (archivada 2026-11-20, retirada del repo)
 
 Eliminados en `2281bb9` como dead code y restaurados a petición del usuario
 para conservarlos como material reutilizable. Tokens V1 (Bone/Pulse/Fog); si
@@ -29,7 +29,7 @@ Todos los que dibujan respetan `prefers-reduced-motion` en su propio código.
 - `Faq.tsx` — acordeón FAQ con `motion/react`, una respuesta abierta a la vez.
 - `FlipText.tsx` — hover letter-by-letter roll-up (port de webTemplates/mondragon2).
 - `FlowBoard.tsx` — stage board pineado al scroll (port de nice-squash): tabs de etapa, panel de código, grafo de queries y panel de métricas.
-- `HalftoneCanvas.tsx` — motor canvas 2D halftone/línea: seis instrumentos animados (chip scan, esfera, grafo, barras, onda, órbita). Re-exporta `HalftoneKind` desde `lib/marketing-types`.
+- `HalftoneCanvas.tsx` — motor canvas 2D halftone/línea: seis instrumentos animados (chip scan, esfera, grafo, barras, onda, órbita).
 - `HolonGrid.tsx` — grid de capacidades bordeada (port de nice-squash `Platform`): tarjetas técnicas numeradas con instrumento halftone.
 - `Immersive.tsx` — escultura halftone scroll-driven en pista de 400vh (port de nice-squash `Immersive`).
 - `InstrumentCounter.tsx` — contador instrumento con numerales tabulares mono; solo valores medidos o constantes documentadas.
@@ -70,7 +70,6 @@ Todos los que dibujan respetan `prefers-reduced-motion` en su propio código.
 - `holon-explorer.tsx` — explorador interactivo del mapa de holones.
 - `motion-preference.tsx` — control global de pausa/reanudación en el footer.
 - `motion-provider.tsx` — estado compartido de movimiento + `html[data-motion]`.
-- `orbital-glyphs.tsx` — mapa de glifos SVG del lettering Orbital. **Fallback/biblioteca**: sin import vivo; la vía principal es la fuente woff2 y queda para glifos que la fuente no cubre (acentos, dígitos) y contextos sin webfont.
 - `orbit-sigil.tsx` — sello del laboratorio en `/about`: símbolo «n.» dentro de un anillo orbital que respira con un punto espectral viajero; SVG+CSS puro, sin JS, animación solo bajo `html[data-motion="on"]` y anillo trazable con `data-draw`. Sustituible por `nm/ext/Orb` si el lead lo decide.
 - `page-cta.tsx` — cierre con llamada a la acción de páginas interiores.
 - `page-hero.tsx` — composición asimétrica compartida de héroes interiores.

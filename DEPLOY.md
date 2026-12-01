@@ -97,13 +97,27 @@ NEXT_PUBLIC_HANDBOOK_URL=
 NEXT_PUBLIC_CONTACT_EMAIL_ENABLED=false
 ```
 
-## 5. Dominio personalizado — ✅ HECHO
+## 5. Dominio personalizado — ✅ HECHO, con una regla pendiente
 
 Worker → Settings → Domains & Routes → Add → Custom domain → `negentmind.com`
-y `www.negentmind.com`. El 301 `www`→apex **no** usa Redirect Rule: vive en
-`middleware.ts` (matcher global, preserva path y query, commit `4f58e7e`); solo
-se dispara cuando el host es `www.negentmind.com`, así que no depende de una
-regla del dashboard.
+y `www.negentmind.com`.
+
+**El 301 `www`→apex requiere una Redirect Rule de zona.** Antes vivía en
+`middleware.ts`, pero el middleware ahora solo casa `/` y rutas sin locale: si
+volviera a casar todo, cada visita entraría al Worker y el sitio prerenderizado
+no se serviría como estático (`x-nextjs-cache: MISS` en cada request).
+
+Configuración en el dashboard (Cloudflare → Rules → Redirect Rules → Create):
+
+| Campo | Valor |
+|---|---|
+| When incoming requests match | `Hostname equals www.negentmind.com` |
+| Then | Type: **Static** · URL: `https://negentmind.com` · **Preserve query string** |
+| Status code | **301** |
+| Preserve path suffix | **sí** (para que `/en/projects` → `/en/projects`) |
+
+Hasta que exista la regla, `www.negentmind.com` sirve el sitio sin redirigir
+(contenido duplicado para buscadores).
 Verificar: `https://negentmind.com/robots.txt` y `/sitemap.xml` muestran el dominio final.
 
 ## 6. Estado verificado (2026-11-30)
@@ -122,24 +136,33 @@ Comprobado por HTTP/DNS contra producción, no por inspección del dashboard:
 | Un solo origen indexable | `wrangler.jsonc` fija `workers_dev: false` y `preview_urls: false`: el Worker no responde en `*.workers.dev` |
 | Cache por capa | `public/_headers`: `/_next/static/*` inmutable 1 año; `/brand/*` y `/fonts/*` 30 días + `stale-while-revalidate`; `/og.png` 7 días |
 
-### Pendiente de verificación tras el próximo deploy
+### Corregido en el árbol, pendiente de medir en el dominio
 
-Dos cosas que el build desplegado el 2026-11-30 todavía no resuelve:
+Medido sobre `next build` + `next start` (producción local), no en Cloudflare:
 
-1. **Soft 404 en las galerías.** `/[lang]/design-system` y `/art` se
-   prerenderizan con la página 404 (porque `notFound()` corre en el build) y el
-   adaptador entrega ese HTML como asset estático: **estado HTTP 200**. El
-   `noindex` se emite y `robots.txt` las desautoriza como defensa en
-   profundidad, pero el estado sigue siendo incorrecto.
-2. **404 de slugs desconocidos.** El árbol actual añade
-   `[lang]/[...rest]/page.tsx` y cambia el `redirect("/")` del layout por
-   `notFound()`, más `app/global-not-found.tsx`; eso debería devolver 404 real
-   en `/foo` y `/en/no-existe`, pero no se ha medido en producción.
+| Caso | Resultado local |
+|---|---|
+| `/en/design-system` | `404` (el guard ya no corre dentro de un Suspense de `loading.tsx`) |
+| `/foo`, `/EN`, `/blog` | `404` con la página con marca (rewrite del middleware al locale por defecto) |
+| `/en/no-existe` | `404` con la página con marca (catch-all `[lang]/[...rest]`) |
+| `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/manifest.webmanifest` | `200` con su `Content-Type` |
+| `/brand/*`, `/fonts/*` | `200` (`image/avif`, `font/woff2`) |
 
-Verificar tras desplegar:
+Verificar en el dominio tras desplegar:
 
 ```powershell
 curl -s -o /dev/null -w "%{http_code}`n" https://negentmind.com/en/no-existe
 curl -s -o /dev/null -w "%{http_code}`n" https://negentmind.com/foo
 curl -s -o /dev/null -w "%{http_code}`n" https://negentmind.com/en/design-system
+curl -sI https://negentmind.com/og.png | Select-String "nosniff|Content-Security"
+curl -sI https://negentmind.com/manifest.webmanifest | Select-String "Content-Type"
 ```
+
+### Generación de imágenes
+
+`npm run gen:images` produce las variantes del póster del hero en
+`public/brand/orbital-poster-<ancho>.<hash>.{avif,webp}` y el manifiesto
+`lib/generated/poster-variants.json`, que es lo que lee `hero-background.tsx`.
+El hash es de contenido: si cambias `orbital-poster.webp`, vuelve a ejecutar el
+comando y commitea los ficheros nuevos junto al manifiesto. Los antiguos se
+borran solos.
