@@ -1,0 +1,21 @@
+{
+  "widths": [
+    480,
+    960,
+    1440
+  ],
+  "files": {
+    "480": {
+      "avif": "orbital-poster-480.73180af1.avif",
+      "webp": "orbital-poster-480.4ce44c3e.webp"
+    },
+    "960": {
+      "avif": "orbital-poster-960.2f806c7e.avif",
+      "webp": "orbital-poster-960.7aa56a86.webp"
+    },
+    "1440": {
+      "avif": "orbital-poster-1440.0cce0c83.avif",
+      "webp": "orbital-poster-1440.668c8609.webp"
+    }
+  }
+}

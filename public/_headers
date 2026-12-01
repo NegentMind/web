@@ -22,6 +22,15 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Variantes del póster del hero: el nombre lleva hash de contenido
+# (`orbital-poster-<ancho>.<hash>.avif`), así que sí pueden ser inmutables.
+# La regla va antes de /brand/* porque el motor aplica la primera que casa.
+/brand/orbital-poster-*.avif
+  Cache-Control: public, max-age=31536000, immutable
+
+/brand/orbital-poster-*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
 # Assets de marca y fuentes: nombres SIN hash, así que no se marcan `immutable`
 # (un cambio de arte con el mismo nombre quedaría clavado un año en navegadores
 # y CDNs). 30 días + revalidación en segundo plano mantiene el asset fresco sin

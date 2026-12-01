@@ -1,31 +1,34 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isLocale } from "@/lib/i18n";
 
-const APEX = "negentmind.com";
 const DEFAULT_LOCALE = "en";
 
 /*
- * 1. Canonical host: `www.negentmind.com` → `negentmind.com` (301), preserving
- *    path and query. Keeps a single origin for SEO (sitemap/canonical use apex).
- * 2. Locale negotiation for the bare root: `/` → `/es` when the browser's
- *    primary Accept-Language is Spanish, else `/en`.
- * 3. Unknown root segment: `/foo` (no locale) is rewritten to `/en/foo` so the
- *    `[lang]/[...rest]` catch-all answers with the branded 404 inside the
- *    locale shell. Without the rewrite Next matches `[lang]="foo"`, the layout
- *    calls notFound() from the root layout, and the response falls back to
- *    Next's builtin document — unbranded and without `lang`.
- *    Static assets are excluded by requiring a dotless last segment, so
- *    `/brand/*.webp`, `/fonts/*.woff2`, `/robots.txt`, `/llms.txt` and
- *    `/manifest.webmanifest` keep reaching the asset layer.
+ * Matcher scope is deliberately narrow. Every path the middleware matches is a
+ * path that has to enter the Worker, so matching everything defeated the whole
+ * point of a prerendered site: every visit rendered instead of serving static
+ * HTML (`x-nextjs-cache: MISS`).
+ *
+ * Matched:
+ *   - `/`            locale negotiation.
+ *   - unknown roots  `/foo`, `/EN`, `/blog` → rewritten into the default locale
+ *                    so the `[lang]/[...rest]` catch-all answers with the
+ *                    branded 404. Without the rewrite Next matches `[lang]`,
+ *                    the layout calls notFound() from the root layout, and the
+ *                    response falls back to Next's builtin document.
+ *
+ * Not matched (served straight from the prerendered output / asset layer):
+ *   - `/en`, `/es` and every page under them.
+ *   - `/api`, `/_next/*`, `favicon.ico`.
+ *   - anything whose last segment contains a dot (`/robots.txt`, `/og.png`,
+ *     `/manifest.webmanifest`, `/brand/*.avif`, `/fonts/*.woff2`).
+ *
+ * The `www` → apex 301 does NOT live here anymore: it would need to match every
+ * path again. It belongs to a Cloudflare Redirect Rule on the zone
+ * (`www.negentmind.com/*` → `https://negentmind.com/$1`, 301, preserve query).
  */
 export function middleware(req: NextRequest) {
   const url = new URL(req.url);
-  const host = (req.headers.get("host") ?? "").toLowerCase();
-
-  if (host === `www.${APEX}`) {
-    url.host = APEX;
-    return NextResponse.redirect(url, 301);
-  }
 
   if (url.pathname === "/") {
     const primary = (req.headers.get("accept-language") ?? "")
@@ -42,15 +45,19 @@ export function middleware(req: NextRequest) {
 
   const segments = url.pathname.split("/");
   const first = segments[1] ?? "";
-  const last = segments[segments.length - 1] ?? "";
 
-  if (first && !isLocale(first) && !last.includes(".")) {
-    return NextResponse.rewrite(new URL(`/${DEFAULT_LOCALE}${url.pathname}`, req.url));
+  if (first && !isLocale(first)) {
+    return NextResponse.rewrite(
+      new URL(`/${DEFAULT_LOCALE}${url.pathname}`, req.url),
+    );
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: "/((?!api|_next/static|_next/image|favicon.ico).*)",
+  matcher: [
+    "/",
+    "/((?!api|_next/static|_next/image|favicon.ico|en|es|.*\\..*).*)",
+  ],
 };
