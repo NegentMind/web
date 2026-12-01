@@ -10,6 +10,7 @@ export const en = {
     openMenu: "Open navigation",
     closeMenu: "Close navigation",
     language: "Change language",
+    mainNavigation: "Main navigation",
     skipToContent: "Skip to content",
   } satisfies NavCopy,
   footer: {
@@ -43,27 +44,27 @@ export const en = {
   } satisfies HeroCopy,
   meta: {
     home: {
-      title: "NEGENT MIND — Infrastructure around the model",
+      title: "Infrastructure around the model",
       description:
         "An independent lab building open-source infrastructure for AI agents. Explore VantaDB, our persistent-memory flagship, and the work behind it.",
     },
     projects: {
-      title: "Projects — NEGENT MIND",
+      title: "Projects",
       description:
         "VantaDB is active. Scopegrain is in incubation. Explore the projects and understand the boundary between working software and our longer-term vision.",
     },
     vantadb: {
-      title: "VantaDB — Embedded memory for AI agents | NEGENT MIND",
+      title: "VantaDB: embedded memory for AI agents",
       description:
         "Persistent memory and hybrid retrieval for AI agents. A Rust core with Python and TypeScript bindings, local-first operation and an Apache-2.0 core.",
     },
     about: {
-      title: "The lab — NEGENT MIND",
+      title: "The lab",
       description:
         "Why NEGENT MIND exists, how we work, and where we are headed. An independent lab building composable capabilities around AI models.",
     },
     contribute: {
-      title: "Contribute — NEGENT MIND",
+      title: "Contribute",
       description:
         "Help improve documentation, report a reproducible bug or contribute a scoped change. Start with the contribution guide or ask in GitHub Discussions.",
     },

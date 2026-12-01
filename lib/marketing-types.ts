@@ -9,6 +9,8 @@ export type NavCopy = {
   openMenu: string;
   closeMenu: string;
   language: string;
+  /** Landmark name for the primary <nav> (WCAG 1.3.1/2.4.1). */
+  mainNavigation: string;
   skipToContent: string;
 };
 

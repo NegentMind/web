@@ -5,6 +5,8 @@ import { isLocale } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 import { hrefFor, type PageId } from "@/lib/site-routes";
 
+const SITE_NAME = "NEGENT MIND";
+
 export type MarketingPageProps = {
   params: Promise<{ lang: string }>;
 };
@@ -18,10 +20,18 @@ export async function metadataForPage(
   if (!isLocale(lang)) notFound();
   const { title, description } = getSiteCopy(lang).meta[page];
   const path = hrefFor(lang, page);
+  /*
+   * Brand suffix lives here, once. `title.template` is not an option: Next skips
+   * the template of the last layout in the chain, so the home would keep it and
+   * the rest would get it twice. Page copy therefore stays suffix-free.
+   * Open Graph and Twitter keep the bare title — the site name is already in
+   * `siteName`, and social cards truncate long titles.
+   */
+  const documentTitle = `${title} — ${SITE_NAME}`;
 
   return {
     metadataBase: new URL(SITE_URL),
-    title,
+    title: documentTitle,
     description,
     alternates: {
       canonical: path,

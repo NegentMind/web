@@ -47,6 +47,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getSiteCopy } from "@/lib/content";
+import { VANTA_INDEX } from "@/lib/content/holon-layout";
 import { MotionPreview } from "@/lib/content/design-system-preview";
 import {
   BRAND_ASSETS,
@@ -310,10 +311,8 @@ export default async function DesignSystemPage({ params }: MarketingPageProps) {
               </figure>
               <figure className="nm2-demo">
                 <div className="nm2-demo__mount nm2-demo__mount--plate">
-                  {/* VantaDB occupies the tenth seat of HOLON_LAYOUT (exported as
-                      VANTA_INDEX from the client module — a client reference can't
-                      be imported here, so the seat is pinned by index). */}
-                  <HolonField selected={9} hovered={null} />
+                  {/* VantaDB occupies the last seat of HOLON_LAYOUT. */}
+                  <HolonField selected={VANTA_INDEX} hovered={null} />
                 </div>
                 <figcaption className="nm2-demo__label">
                   <code>HolonField</code>

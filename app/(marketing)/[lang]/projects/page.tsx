@@ -11,6 +11,7 @@ import { SectionHeading } from "@/components/nm/v2/section-heading";
 import { SectionTransition } from "@/components/nm/v2/section-transition/section-transition";
 import { StatusBadge } from "@/components/nm/v2/status-badge";
 import { getSiteCopy } from "@/lib/content";
+import { VANTA_INDEX } from "@/lib/content/holon-layout";
 import { isLocale } from "@/lib/i18n";
 import { metadataForPage, type MarketingPageProps } from "@/lib/marketing-metadata";
 import { DISCUSSIONS_URL, VANTADB_REPO } from "@/lib/site";
@@ -89,10 +90,8 @@ export default async function ProjectsPage({ params }: MarketingPageProps) {
               className="nm2-boundary-map"
               frameClassName="nm2-boundary-map__frame"
             >
-              {/* VantaDB occupies the tenth seat of HOLON_LAYOUT (exported as
-                  VANTA_INDEX from the client module — a client reference can't
-                  be imported here, so the seat is pinned by index). */}
-              <HolonField selected={9} hovered={null} />
+              {/* VantaDB occupies the last seat of HOLON_LAYOUT. */}
+              <HolonField selected={VANTA_INDEX} hovered={null} />
             </ArtFigure>
             <ol className="nm2-boundary-map__legend">
               {c.home.holons.items.map((item, index) => (

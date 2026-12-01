@@ -10,6 +10,7 @@ export const es: SiteCopy = {
     openMenu: "Abrir navegación",
     closeMenu: "Cerrar navegación",
     language: "Cambiar idioma",
+    mainNavigation: "Navegación principal",
     skipToContent: "Saltar al contenido",
   },
   footer: {
@@ -43,27 +44,27 @@ export const es: SiteCopy = {
   },
   meta: {
     home: {
-      title: "NEGENT MIND — Infraestructura alrededor del modelo",
+      title: "Infraestructura alrededor del modelo",
       description:
         "Un laboratorio independiente de infraestructura open source para agentes de IA. Conoce VantaDB, nuestro proyecto principal de memoria persistente.",
     },
     projects: {
-      title: "Proyectos — NEGENT MIND",
+      title: "Proyectos",
       description:
         "VantaDB está activo. Scopegrain está en incubación. Conoce los proyectos y la diferencia entre software disponible y nuestra visión de largo plazo.",
     },
     vantadb: {
-      title: "VantaDB — Memoria embebida para agentes de IA | NEGENT MIND",
+      title: "VantaDB: memoria embebida para agentes de IA",
       description:
         "Memoria persistente y recuperación híbrida para agentes de IA. Núcleo Rust, bindings Python y TypeScript, operación local-first y núcleo Apache-2.0.",
     },
     about: {
-      title: "El laboratorio — NEGENT MIND",
+      title: "El laboratorio",
       description:
         "Por qué existe NEGENT MIND, cómo trabajamos y hacia dónde vamos. Un laboratorio independiente que construye capacidades componibles alrededor de modelos de IA.",
     },
     contribute: {
-      title: "Contribuir — NEGENT MIND",
+      title: "Contribuir",
       description:
         "Mejora la documentación, comunica un fallo reproducible o aporta un cambio acotado. Consulta la guía de contribución o pregunta en GitHub Discussions.",
     },
