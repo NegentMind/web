@@ -40,7 +40,7 @@ export default async function Home({ params }: MarketingPageProps) {
       <div id="top">
         <Hero lang={lang} copy={c.hero} />
       </div>
-      <SectionTransition id="org-in" variant="tear" />
+      <SectionTransition id="org-in" variant="tear" height={360} />
       <Section id="org" className="nm2-statement-section nm2-section--paper">
         <div className="nm2-editorial">
           <SectionHeading title={h.statement.title} effect="assemble" />
@@ -52,7 +52,7 @@ export default async function Home({ params }: MarketingPageProps) {
         </div>
         <SystemStory copy={h.statement.system} caption={c.common.conceptual} />
       </Section>
-      <SectionTransition id="org-out" variant="tear" from="light" to="dark" />
+      <SectionTransition id="org-out" variant="tear" height={360} from="light" to="dark" />
       <Section
         id="work"
         className="nm2-vanta-section"
@@ -92,7 +92,7 @@ export default async function Home({ params }: MarketingPageProps) {
           caption={c.common.conceptual}
         />
       </Section>
-      <SectionTransition id="proof-in" variant="tear" />
+      <SectionTransition id="proof-in" variant="tear" height={360} />
       <Section id="proof" className="nm2-section--paper nm2-home-evidence">
         <span id="oss" className="nm2-anchor" tabIndex={-1} />
         <SectionHeading title={h.method.title} description={h.method.description} effect="trace" />
@@ -103,7 +103,7 @@ export default async function Home({ params }: MarketingPageProps) {
         />
         <ActionLink href={hrefFor(lang, "about")} variant="text">{h.method.methodAction}</ActionLink>
       </Section>
-      <SectionTransition id="proof-out" variant="tear" from="light" to="dark" />
+      <SectionTransition id="proof-out" variant="tear" height={360} from="light" to="dark" />
       <Section id="principles" className="nm2-principles-section">
         <div className="nm2-editorial">
           <SectionHeading title={h.principles.title} description={h.principles.description} effect="assemble" />
