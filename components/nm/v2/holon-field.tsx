@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useSceneActivity } from "@/components/nm/v2/field-canvas";
 
 /*
@@ -19,8 +19,9 @@ import { useSceneActivity } from "@/components/nm/v2/field-canvas";
  *
  * Cell seats for the interactive label buttons live in orbital-home.css
  * (`.nm2-holon-explorer__module-seat--N`) — keep them in sync with
- * HOLON_LAYOUT below. The explorer appends VantaDB as seat
- * `copy.items.length`, which must equal VANTA_INDEX.
+ * HOLON_LAYOUT below. The explorer appends VantaDB as seat VANTA_INDEX
+ * (`copy.items.length` must equal it); `resolveSeat` clamps and reports any
+ * request that falls outside the layout instead of painting the wrong holon.
  */
 
 const TAU = Math.PI * 2;
@@ -65,6 +66,31 @@ export const HOLON_LAYOUT = [
 /** The built piece sits last in the layout — its seat index in the
  *  explorer is `copy.items.length` (the nine vision holons come first). */
 export const VANTA_INDEX = HOLON_LAYOUT.length - 1;
+
+export type HolonTone = (typeof HOLON_TONES)[number];
+
+/** Seat lookup that can never return an out-of-range index. The explorer's
+ *  seats are `copy.items.length + 1` and must equal HOLON_LAYOUT.length; that
+ *  coupling used to live only in a comment, so a divergence silently painted a
+ *  different holon than the one `aria-checked` announced (undefined tone,
+ *  wrong art, no error). Out-of-range requests clamp to the nearest valid seat
+ *  and are reported: the frame stays coherent, the bug does not stay silent. */
+export function resolveSeat(requested: number): number {
+  if (
+    Number.isInteger(requested) &&
+    requested >= 0 &&
+    requested < HOLON_LAYOUT.length
+  ) {
+    return requested;
+  }
+  const clamped = Number.isFinite(requested)
+    ? Math.min(VANTA_INDEX, Math.max(0, Math.trunc(requested)))
+    : VANTA_INDEX;
+  console.error(
+    `Orbital HolonField: holon seat ${String(requested)} is outside HOLON_LAYOUT (0–${VANTA_INDEX}); clamped to ${clamped}. Keep home.holons.items (${VANTA_INDEX} items), HOLON_LAYOUT and the .nm2-holon-explorer__module-seat--N rules in orbital-home.css in sync.`,
+  );
+  return clamped;
+}
 
 /** The poster's selection gradient — a static stand-in for the canvas
  *  flow. Stops are styled in orbital-home.css; `data-tone` on the
@@ -115,7 +141,8 @@ function HolonPoster({
   selected: number;
   hovered: number | null;
 }) {
-  const active = HOLON_LAYOUT[selected] ?? HOLON_LAYOUT[0];
+  const active = HOLON_LAYOUT[selected] ?? HOLON_LAYOUT[VANTA_INDEX];
+  const tone: HolonTone = HOLON_TONES[selected] ?? HOLON_TONES[VANTA_INDEX];
   const outerR = { x: active.r * 100 * JANUS_OUTER, y: active.r * 100 * JANUS_OUTER };
   const innerR = { x: active.r * 100 * JANUS_INNER, y: active.r * 100 * JANUS_INNER };
   return (
@@ -137,7 +164,7 @@ function HolonPoster({
           y1="0"
           x2="1"
           y2="1"
-          data-tone={HOLON_TONES[selected]}
+          data-tone={tone}
         >
           <stop className="nm2-holon-field__flow-base" offset="0" />
           <stop className="nm2-holon-field__flow-silver" offset="0.3" />
@@ -177,13 +204,13 @@ function HolonPoster({
               ? { fill: `url(#${FLOW_GRADIENT_ID})` }
               : undefined
           }
-          data-tone={HOLON_TONES[index]}
+          data-tone={HOLON_TONES[index] ?? tone}
           data-active={selected === index || undefined}
           data-hover={hovered === index || undefined}
           data-solid={index === VANTA_INDEX || undefined}
         />
       ))}
-      <g data-tone={HOLON_TONES[selected]} key={`janus-${selected}`}>
+      <g data-tone={tone} key={`janus-${selected}`}>
         <ellipse
           className="nm2-holon-field__janus nm2-holon-field__janus--outer"
           cx={active.x * 100}
@@ -222,10 +249,17 @@ export function HolonField({
   const canvas = useRef<HTMLCanvasElement>(null);
   const time = useRef(0);
   const failed = useRef(false);
-  const selectedRef = useRef(selected);
-  const hoveredRef = useRef(hovered);
-  selectedRef.current = selected;
-  hoveredRef.current = hovered;
+  // Resolved once per change: the draw loop and the poster read seats that are
+  // guaranteed to exist, so `HOLON_TONES`/`HOLON_LAYOUT` can never go undefined.
+  const seat = useMemo(() => resolveSeat(selected), [selected]);
+  const hoverSeat = useMemo(
+    () => (hovered === null ? null : resolveSeat(hovered)),
+    [hovered],
+  );
+  const selectedRef = useRef(seat);
+  const hoveredRef = useRef(hoverSeat);
+  selectedRef.current = seat;
+  hoveredRef.current = hoverSeat;
   const active = useSceneActivity(root);
 
   useEffect(() => {
@@ -515,8 +549,11 @@ export function HolonField({
 
     const tick = (now: number) => {
       raf = 0;
-      if (disposed || document.hidden) return;
-      if (now - lastPaint >= FRAME_INTERVAL) {
+      if (disposed) return;
+      // Hidden tabs skip the paint but keep the chain alive: returning here
+      // without re-scheduling used to end the loop for good whenever a
+      // `visibilitychange` was missed, freezing the scene on return.
+      if (!document.hidden && now - lastPaint >= FRAME_INTERVAL) {
         if (lastTick !== 0) time.current += Math.min((now - lastTick) / 1000, 0.1);
         lastTick = now;
         lastPaint = now - ((now - lastPaint) % FRAME_INTERVAL);
@@ -562,7 +599,7 @@ export function HolonField({
 
   return (
     <div ref={root} className="nm2-holon-field" aria-hidden="true">
-      <HolonPoster selected={selected} hovered={hovered} />
+      <HolonPoster selected={seat} hovered={hoverSeat} />
       <canvas ref={canvas} className="nm2-holon-field__canvas" hidden />
     </div>
   );

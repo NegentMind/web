@@ -13,7 +13,7 @@ import { Faq } from "@/components/nm/v2/faq";
 import { FieldCanvas } from "@/components/nm/v2/field-canvas";
 import { HeroBackground } from "@/components/nm/v2/hero-background";
 import { HERO_ART_SECTION } from "@/components/nm/v2/hero-preset";
-import { HolonField, VANTA_INDEX } from "@/components/nm/v2/holon-field";
+import { HolonField } from "@/components/nm/v2/holon-field";
 import { PrincipleRules } from "@/components/nm/v2/principle-rules";
 import { ProjectCard } from "@/components/nm/v2/project-card";
 import { RotatingWord } from "@/components/nm/v2/rotating-word";
@@ -117,7 +117,6 @@ export default async function DesignSystemPage({ params }: MarketingPageProps) {
     chrome: g.catChrome,
     content: g.catContent,
     scenes: g.catScenes,
-    legacy: g.catLegacy,
     ui: g.catUi,
   };
 
@@ -311,7 +310,10 @@ export default async function DesignSystemPage({ params }: MarketingPageProps) {
               </figure>
               <figure className="nm2-demo">
                 <div className="nm2-demo__mount nm2-demo__mount--plate">
-                  <HolonField selected={VANTA_INDEX} hovered={null} />
+                  {/* VantaDB occupies the tenth seat of HOLON_LAYOUT (exported as
+                      VANTA_INDEX from the client module — a client reference can't
+                      be imported here, so the seat is pinned by index). */}
+                  <HolonField selected={9} hovered={null} />
                 </div>
                 <figcaption className="nm2-demo__label">
                   <code>HolonField</code>

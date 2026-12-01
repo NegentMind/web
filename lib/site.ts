@@ -8,7 +8,7 @@
 
 /** Canonical origin. Used by metadataBase, robots.txt and sitemap.xml. */
 export const SITE_URL: string =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://negentmind.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://negentmind.com";
 
 /** GitHub organization. */
 export const ORG_URL = "https://github.com/NegentMind";

@@ -125,7 +125,10 @@
 }
 
 /* Ring labels ride the same grammar as blueprint/memory-stack labels:
-   mono index + sans name, bare on the plate, never hit targets. */
+   mono index + sans name, bare on the plate, never hit targets. The plate
+   is a fixed-ratio drawing, so the labels must wrap instead of overflowing:
+   `nowrap` lost content when the text was resized or its spacing overridden
+   (WCAG 1.4.4/1.4.12). They cap at 92% of the plate and break inside it. */
 .nm2-vanta-strata__labels {
   position: absolute;
   inset: 0;
@@ -140,12 +143,17 @@
   left: 50%;
   display: inline-flex;
   align-items: baseline;
+  justify-content: center;
   gap: 0.4rem;
+  max-width: 92%;
   transform: translate(-50%, -50%);
   font-size: 0.8125rem;
   line-height: 1.3;
   color: var(--nm2-muted);
-  white-space: nowrap;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .nm2-vanta-strata__label--l1 { top: 17.5%; }

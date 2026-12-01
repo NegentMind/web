@@ -22,6 +22,7 @@ export function SmoothScroll() {
     let raf = 0;
     let disposed = false;
     let removeGsapHook: (() => void) | undefined;
+    let restoreScrollRestoration: (() => void) | undefined;
 
     const frame = (time: number) => {
       lenis?.raf(time);
@@ -94,17 +95,22 @@ export function SmoothScroll() {
       }
     };
 
-    // Manual restoration keeps the browser's own post-pop jump from racing
-    // the Lenis pass (its saved position predates the smooth scroll and is
-    // applied after popstate handlers); restore the prior mode on teardown.
-    const prevScrollRestoration = window.history.scrollRestoration;
-    window.history.scrollRestoration = "manual";
     window.addEventListener("popstate", onPopState);
 
     void import("lenis")
       .then(({ default: Lenis }) => {
         if (disposed) return;
         lenis = new Lenis({ stopInertiaOnNavigate: true });
+        // Manual restoration keeps the browser's own post-pop jump from racing
+        // the Lenis pass (its saved position predates the smooth scroll and is
+        // applied after popstate handlers). Only taken once Lenis actually
+        // owns the scroll: if the chunk never loads, native restoration is
+        // left untouched instead of being disabled for the whole session.
+        const prevScrollRestoration = window.history.scrollRestoration;
+        window.history.scrollRestoration = "manual";
+        restoreScrollRestoration = () => {
+          window.history.scrollRestoration = prevScrollRestoration;
+        };
         document.addEventListener("click", onClick);
 
         // GSAP drives the raf loop when it is available so ScrollTrigger
@@ -142,7 +148,7 @@ export function SmoothScroll() {
       cancelAnimationFrame(raf);
       document.removeEventListener("click", onClick);
       window.removeEventListener("popstate", onPopState);
-      window.history.scrollRestoration = prevScrollRestoration;
+      restoreScrollRestoration?.();
       removeGsapHook?.();
       lenis?.destroy();
     };

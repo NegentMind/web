@@ -1,6 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
+
+import "./transition-lab.css";
 import {
   createContext,
   useCallback,
@@ -29,8 +31,8 @@ import type { HeadingEffect } from "@/components/nm/v2/animated-heading";
  *
  * The panel UI lives in `transition-lab-panel.tsx` behind a
  * `next/dynamic({ ssr: false })` boundary: it is only fetched when the lab
- * is actually enabled (development or `?transitions=1`), so the lab's
- * markup never reaches the public bundle of regular visitors.
+ * is actually enabled (development only), so the lab's markup never reaches
+ * the public bundle of regular visitors.
  */
 
 export type BandConfig = {
@@ -217,9 +219,13 @@ export function TransitionLabProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    const flag = new URLSearchParams(window.location.search).get("transitions") === "1";
-    const active = process.env.NODE_ENV === "development" || flag;
-    if (!active) return;
+    // Dev-only, sin escape hatch por query string. `process.env.NODE_ENV` se
+    // inlinea en build ("production"), así que en el sitio desplegado este
+    // efecto sale antes de leer localStorage: `enabled` nunca pasa a true y el
+    // panel nunca se pide. El gate anterior (`NODE_ENV === "development" ||
+    // flag`) permitía abrir el panel de calibración interno en producción con
+    // `?transitions=1`.
+    if (process.env.NODE_ENV !== "development") return;
     const stored = readStored();
     if (stored) {
       setOverrides(stored.overrides);
@@ -382,10 +388,13 @@ const TransitionLabPanel = dynamic(
 
 /*
  * Stub boundary: the panel chunk is only requested once the lab is actually
- * enabled, so production visitors never download the dev UI.
+ * enabled, so production visitors never download the dev UI. The extra
+ * `NODE_ENV` guard is the second line of defence: even if the context ever
+ * arrived with `enabled`, the panel is not mounted outside development.
  */
 export function TransitionLab() {
   const ctx = useLabContext();
+  if (process.env.NODE_ENV !== "development") return null;
   if (!ctx?.enabled) return null;
   return <TransitionLabPanel />;
 }

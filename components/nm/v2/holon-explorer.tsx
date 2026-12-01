@@ -1,10 +1,10 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { motion } from "motion/react";
 import { ActionLink } from "@/components/nm/v2/action-link";
 import { ArtFigure } from "@/components/nm/v2/art-figure";
-import { HolonField } from "@/components/nm/v2/holon-field";
+import { HOLON_LAYOUT, HolonField, VANTA_INDEX } from "@/components/nm/v2/holon-field";
 import { ScrollScene } from "@/components/nm/v2/scroll-scene";
 import { StatusBadge } from "@/components/nm/v2/status-badge";
 import { StoryDetail } from "@/components/nm/v2/story-detail";
@@ -23,9 +23,20 @@ export function HolonExplorer({ copy, visionLabel, activeLabel, vantaLink, capti
   const { canAnimate } = useSiteMotion();
   const id = useId();
   const groupRef = useRef<HTMLDivElement>(null);
-  // VantaDB seats after the nine vision holons; its cell is the solid
-  // membrane, last in HOLON_LAYOUT (holon-field.tsx) — keep them in sync.
-  const vantaIndex = copy.items.length;
+  // VantaDB seats after the vision holons; its cell is the solid membrane,
+  // last in HOLON_LAYOUT (holon-field.tsx). The seat comes from the layout
+  // module, not from the copy, so the control and the art cannot disagree.
+  const vantaIndex = VANTA_INDEX;
+  const seatCount = copy.items.length + 1;
+  // The invariant used to live only in that comment: with a diverging copy the
+  // radio group announced one holon while the canvas painted another. Report
+  // it explicitly — the art clamps, so the UI stays coherent either way.
+  useEffect(() => {
+    if (seatCount === HOLON_LAYOUT.length) return;
+    console.error(
+      `Orbital HolonExplorer: ${copy.items.length} holon items + VantaDB = ${seatCount} seats, but HOLON_LAYOUT has ${HOLON_LAYOUT.length}. Fix home.holons.items, HOLON_LAYOUT and the .nm2-holon-explorer__module-seat--N rules in orbital-home.css together.`,
+    );
+  }, [copy.items.length, seatCount]);
   const isVanta = selected === vantaIndex;
   const current = isVanta
     ? { name: copy.vanta.name, role: copy.vanta.tagline, body: copy.vanta.body }

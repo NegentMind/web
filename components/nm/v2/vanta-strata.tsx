@@ -415,20 +415,26 @@ export function VantaStrata({
   }, [active]);
 
   return (
+    // Only the drawing is decorative: the poster SVG and the canvas carry
+    // their own aria-hidden, so the label list below stays in the a11y tree.
+    // It is the sole explanation of the three strata (WCAG 1.3.1).
     <div
       ref={root}
       className="nm2-vanta-strata"
       data-float=""
       data-active={active ? "true" : "false"}
-      aria-hidden="true"
     >
       <StrataPoster />
-      <canvas ref={canvas} className="nm2-vanta-strata__canvas" hidden />
+      <canvas ref={canvas} className="nm2-vanta-strata__canvas" aria-hidden="true" hidden />
       <ol className="nm2-vanta-strata__labels">
         {layers.map((layer, index) => (
           <li
             key={layer}
             className={`nm2-vanta-strata__label nm2-vanta-strata__label--l${index + 1}`}
+            /* Explicit name: the index and the name are two flex children
+               with no text node between them, so the computed name would
+               otherwise depend on whether the AT inserts a space. */
+            aria-label={`L${index + 1}, ${layer}`}
           >
             <span className="nm2-vanta-strata__index">{`L${index + 1}`}</span>
             {layer}

@@ -26,6 +26,22 @@ const ITEMS: { page: PageId; key: "home" | "projects" | "about" | "contribute" }
   { page: "contribute", key: "contribute" },
 ];
 
+/* Endonyms, not UI copy: a language is always named in its own language, so
+   this table stays out of the translation pipeline. The pill keeps showing
+   the short code; the accessible name gets the full language (WCAG 3.1.2
+   plus a non-ambiguous link name). */
+const LOCALE_NAME: Record<Locale, string> = { en: "English", es: "Español" };
+
+/* Landmark name for the primary navigation. The header is the only surface
+   with two <nav> elements (main + locale), so both need distinct names
+   (WCAG 1.3.1/2.4.1). `NavCopy` has no field for this yet — lib/marketing-
+   types.ts is outside this change — so it lives here until
+   `NavCopy.mainNavigation` exists. */
+const MAIN_NAV_LABEL: Record<Locale, string> = {
+  en: "Main navigation",
+  es: "Navegación principal",
+};
+
 function pageFromPath(pathname: string): PageId {
   if (pathname.includes("/projects/vantadb")) return "vantadb";
   if (pathname.includes("/projects")) return "projects";
@@ -49,6 +65,8 @@ function LangSwitch({ lang, copy }: { lang: Locale; copy: NavCopy }) {
           key={l}
           href={hrefForLocale(l)}
           hrefLang={l}
+          lang={l}
+          aria-label={LOCALE_NAME[l]}
           className="nm2-header__lang-link"
           data-current={l === lang || undefined}
           aria-current={l === lang ? "page" : undefined}
@@ -153,7 +171,9 @@ export function SiteHeader({ lang, copy }: { lang: Locale; copy: NavCopy }) {
               <BrandMark variant="wordmark" decorative />
             </Link>
 
-            <nav className="nm2-header__nav">{links}</nav>
+            <nav className="nm2-header__nav" aria-label={MAIN_NAV_LABEL[lang]}>
+              {links}
+            </nav>
 
             <div className="nm2-header__right">
               <LangSwitch lang={lang} copy={copy} />
@@ -183,7 +203,7 @@ export function SiteHeader({ lang, copy }: { lang: Locale; copy: NavCopy }) {
                   showCloseButton={false}
                   aria-describedby={undefined}
                 >
-                  <SheetTitle className="sr-only">{copy.openMenu}</SheetTitle>
+                  <SheetTitle className="sr-only">{MAIN_NAV_LABEL[lang]}</SheetTitle>
                   <div className="nm2-menu__list">
                     {ITEMS.map(({ page, key }) => (
                       <SheetClose asChild key={page}>

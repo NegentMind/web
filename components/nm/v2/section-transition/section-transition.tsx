@@ -15,6 +15,9 @@ type Tone = "dark" | "light";
 type Rgb = [number, number, number];
 
 const FRAME_INTERVAL = 1000 / 30;
+/** Idle delay before geometry is re-measured after a scroll or resize settles.
+ *  The band is measured in `measure` only; the paint loop never touches layout. */
+const MEASURE_SETTLE = 160;
 const STATIC_TIME = 2.4;
 const POINTER_LERP = 0.12;
 const POINTER_REACH = 120;
@@ -99,6 +102,7 @@ export function SectionTransition({
   const container = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const paintRef = useRef<(() => void) | null>(null);
+  const remeasureRef = useRef<(() => void) | null>(null);
   const { canAnimate } = useSiteMotion();
   const override = useTransitionOverride(id, variant, height);
   const effective: Effective = override ?? {
@@ -128,6 +132,9 @@ export function SectionTransition({
   }, [effective.height]);
 
   useEffect(() => {
+    // The variant selects the buffer resolution (`smooth`), so a live change has
+    // to re-measure before it repaints; the paint loop no longer does that.
+    remeasureRef.current?.();
     paintRef.current?.();
   }, [effective.variant, effective.params]);
 
@@ -150,6 +157,19 @@ export function SectionTransition({
     let pointerTarget: number | null = null;
     let listening = false;
     let colors: { dark: Rgb; light: Rgb } | null = null;
+    // Geometry cache: written only by `measure` (ResizeObserver / resize /
+    // settled scroll), read by the paint loop. `docTop` is document-space, so
+    // the viewport-relative top is `docTop - scrollY` with no layout read.
+    let geometry: {
+      width: number;
+      height: number;
+      docTop: number;
+      docLeft: number;
+      viewport: number;
+    } | null = null;
+    let background = "";
+    let ready = false;
+    let measureTimer = 0;
 
     const readColors = () => {
       const style = getComputedStyle(element);
@@ -159,8 +179,17 @@ export function SectionTransition({
       };
     };
 
-    const resize = () => {
+    // The only layout read in this effect. Assigning canvas width/height resets
+    // the backing store, so it is guarded by an actual size change.
+    const measure = () => {
       const rect = element.getBoundingClientRect();
+      geometry = {
+        width: rect.width,
+        height: rect.height,
+        docTop: rect.top + window.scrollY,
+        docLeft: rect.left + window.scrollX,
+        viewport: window.innerHeight || 1,
+      };
       if (rect.width <= 0 || rect.height <= 0) return false;
       const compact = rect.width < 768;
       const smooth =
@@ -178,8 +207,10 @@ export function SectionTransition({
         ),
       );
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      surface.width = Math.max(1, Math.round(rect.width * dpr));
-      surface.height = Math.max(1, Math.round(rect.height * dpr));
+      const pixelWidth = Math.max(1, Math.round(rect.width * dpr));
+      const pixelHeight = Math.max(1, Math.round(rect.height * dpr));
+      if (surface.width !== pixelWidth) surface.width = pixelWidth;
+      if (surface.height !== pixelHeight) surface.height = pixelHeight;
       if (buffer.width !== renderWidth || buffer.height !== renderHeight) {
         buffer.width = renderWidth;
         buffer.height = renderHeight;
@@ -189,15 +220,18 @@ export function SectionTransition({
       return true;
     };
 
+    // Draw only. Never measures: the band's box, the document offset and the
+    // viewport all come from `geometry`.
     const paint = () => {
-      if (!resize() || !image) return;
+      if (!geometry || !image) return;
+      const { width, height, docTop, viewport } = geometry;
+      if (width <= 0 || height <= 0) return;
       if (!colors) readColors();
       if (!colors) return;
-      const rect = element.getBoundingClientRect();
-      const viewport = window.innerHeight || 1;
+      const top = docTop - window.scrollY;
       const progress = Math.min(
         1,
-        Math.max(0, (viewport - rect.top) / (viewport + rect.height)),
+        Math.max(0, (viewport - top) / (viewport + height)),
       );
       const current = config.current;
       const swatch = { dark: colors.dark, light: colors.light };
@@ -217,21 +251,44 @@ export function SectionTransition({
       const smooth = VARIANTS.find((v) => v.id === current.variant)?.smooth ?? false;
       context.imageSmoothingEnabled = smooth;
       context.drawImage(buffer, 0, 0, surface.width, surface.height);
-      // Cheap every paint; keeps the band's base color correct when the lab
-      // flips from/to on a live band.
+      // Written only when the destination tone changes: a per-frame style
+      // write would dirty the element and force a recalc on the next read.
       const [r, g, b] = swatch[toTone];
-      element.style.background = `rgb(${r} ${g} ${b})`;
-      element.dataset.ready = "true";
+      const nextBackground = `rgb(${r} ${g} ${b})`;
+      if (nextBackground !== background) {
+        background = nextBackground;
+        element.style.background = nextBackground;
+      }
+      if (!ready) {
+        ready = true;
+        element.dataset.ready = "true";
+      }
     };
     paintRef.current = paint;
+    remeasureRef.current = measure;
+
+    /** Coalesced re-measure for the events that move or resize the band
+     *  without resizing its own box (URL bar, fonts, content above). */
+    const scheduleMeasure = () => {
+      window.clearTimeout(measureTimer);
+      measureTimer = window.setTimeout(() => {
+        measureTimer = 0;
+        measure();
+        paint();
+      }, MEASURE_SETTLE);
+    };
 
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      const rect = element.getBoundingClientRect();
-      const inside = event.clientY >= rect.top - POINTER_REACH
-        && event.clientY <= rect.bottom + POINTER_REACH;
-      pointerTarget = inside && rect.width > 0
-        ? Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width))
+      if (event.pointerType === "touch" || !geometry) return;
+      // Cached document-space box: a high-frequency handler must not force a
+      // layout read while the page is scrolling.
+      const top = geometry.docTop - window.scrollY;
+      const bottom = top + geometry.height;
+      const left = geometry.docLeft - window.scrollX;
+      const inside = event.clientY >= top - POINTER_REACH
+        && event.clientY <= bottom + POINTER_REACH;
+      pointerTarget = inside && geometry.width > 0
+        ? Math.min(1, Math.max(0, (event.clientX - left) / geometry.width))
         : null;
       if (pointerTarget === null) pointer = null;
     };
@@ -277,10 +334,13 @@ export function SectionTransition({
     };
 
     const resizeObserver = new ResizeObserver(() => {
-      image = null;
+      measure();
       paint();
     });
     resizeObserver.observe(element);
+    window.addEventListener("scroll", scheduleMeasure, { passive: true });
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
+    measure();
     paint();
 
     let intersection: IntersectionObserver | undefined;
@@ -296,10 +356,14 @@ export function SectionTransition({
 
     return () => {
       paintRef.current = null;
+      remeasureRef.current = null;
+      window.clearTimeout(measureTimer);
       resizeObserver.disconnect();
       intersection?.disconnect();
       document.removeEventListener("visibilitychange", sync);
       fine.removeEventListener("change", sync);
+      window.removeEventListener("scroll", scheduleMeasure);
+      window.removeEventListener("resize", scheduleMeasure);
       window.removeEventListener("pointermove", onPointerMove);
       if (raf) cancelAnimationFrame(raf);
     };

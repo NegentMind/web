@@ -23,10 +23,18 @@ export function Hero({ lang, copy }: { lang: Locale; copy: HeroCopy }) {
       <HeroBackground />
       <HeroEntrance>
         <div className="nm2-hero__intro">
-          <h1 id="hero-heading" className="nm2-hero__title" data-hero-reveal>
-            {copy.title}
+          {/* One canonical name: the static line plus the spectrum words,
+              properly separated. The rotor is aria-hidden, so without an
+              explicit name the heading would expose "…model:MEMORY" glued
+              together and a duplicate sr-only copy (WCAG 1.3.1/2.4.6). */}
+          <h1
+            id="hero-heading"
+            className="nm2-hero__title"
+            data-hero-reveal
+            aria-label={`${copy.title} ${copy.titleWords.join(", ")}`}
+          >
+            {copy.title}{" "}
             <RotatingWord words={copy.titleWords} />
-            <span className="sr-only">{copy.titleWords.join(", ")}</span>
           </h1>
           {/* DOM order matters: actions before lede so both share the grid's
               second row and baseline-align on desktop. */}

@@ -112,7 +112,22 @@ export type HeroWarpId = (typeof HERO_WARP_IDS)[number];
 /**
  * The spectrum hues that read as ink on the hero's dark art — the two
  * `#101C27` bookends of the palette are the base, not a text color.
+ *
+ * These are TEXT inks, not the art palette: they are declared explicitly
+ * instead of slicing `HERO_ART.params.colors`, because the shader palette
+ * is tuned for pigment while the rotor prints them at heading size on
+ * `#101C27`. Blue and violet had to be lifted to clear WCAG 1.4.3 (4.5:1)
+ * on that base — `#465DCF` reached only 3.06:1 and `#965CCB` 3.85:1 — while
+ * keeping their hue. The art keeps the darker originals.
+ *
+ * Contrast against `#101C27` (relative luminance, sRGB): teal 6.51, blue
+ * 4.94, violet 4.89, rose 4.93, amber 7.74, ice 10.45.
  */
-export const HERO_SPECTRUM_TEXT: readonly string[] = Object.freeze(
-  HERO_ART.params.colors.slice(1, -1),
-);
+export const HERO_SPECTRUM_TEXT: readonly string[] = Object.freeze([
+  "#5BADA0", // teal
+  "#6D82E8", // blue (art: #465DCF)
+  "#A671D6", // violet (art: #965CCB)
+  "#DC5E89", // rose
+  "#D9A45E", // amber
+  "#B7CDD7", // ice
+]);

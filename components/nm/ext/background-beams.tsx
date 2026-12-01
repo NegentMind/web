@@ -16,6 +16,34 @@ import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { useSiteMotion } from "@/components/nm/v2/motion-provider";
 
+type BeamSeed = { y2: string; duration: number; delay: number };
+
+/**
+ * Per-beam animation parameters, resolved once per index and cached.
+ * `Math.random()` used to run in the render body, so every re-render (and the
+ * strict-mode double render) restarted all 50 infinite gradients with new
+ * values. The seed is derived from the index instead: deterministic between
+ * server and client, and the object identity is stable across renders.
+ */
+const BEAM_SEEDS: BeamSeed[] = [];
+
+function beamSeed(index: number): BeamSeed {
+  const cached = BEAM_SEEDS[index];
+  if (cached) return cached;
+  let state = (Math.imul(index + 1, 2654435761) >>> 0) || 1;
+  const next = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+  const seed: BeamSeed = {
+    y2: `${93 + next() * 8}%`,
+    duration: next() * 10 + 10,
+    delay: next() * 10,
+  };
+  BEAM_SEEDS[index] = seed;
+  return seed;
+}
+
 export const BackgroundBeams = React.memo(
   ({ className }: { className?: string }) => {
     const { canAnimate } = useSiteMotion();
@@ -103,8 +131,26 @@ export const BackgroundBeams = React.memo(
             ></motion.path>
           ))}
           <defs>
-            {paths.map((path, index) =>
-              canAnimate ? (
+            {paths.map((path, index) => {
+              if (!canAnimate) {
+                return (
+                  <linearGradient
+                    id={`linearGradient-${index}`}
+                    key={`gradient-${index}`}
+                    x1="0%"
+                    y1="0%"
+                    x2="95%"
+                    y2="95%"
+                  >
+                    <stop stopColor="var(--nm2-spectrum-ice)" stopOpacity="0"></stop>
+                    <stop stopColor="var(--nm2-spectrum-ice)"></stop>
+                    <stop offset="32.5%" stopColor="var(--nm2-spectrum-blue)"></stop>
+                    <stop offset="100%" stopColor="var(--nm2-spectrum-violet)" stopOpacity="0"></stop>
+                  </linearGradient>
+                );
+              }
+              const seed = beamSeed(index);
+              return (
                 <motion.linearGradient
                   id={`linearGradient-${index}`}
                   key={`gradient-${index}`}
@@ -118,13 +164,13 @@ export const BackgroundBeams = React.memo(
                     x1: ["0%", "100%"],
                     x2: ["0%", "95%"],
                     y1: ["0%", "100%"],
-                    y2: ["0%", `${93 + Math.random() * 8}%`],
+                    y2: ["0%", seed.y2],
                   }}
                   transition={{
-                    duration: Math.random() * 10 + 10,
+                    duration: seed.duration,
                     ease: "easeInOut",
                     repeat: Infinity,
-                    delay: Math.random() * 10,
+                    delay: seed.delay,
                   }}
                 >
                   <stop stopColor="var(--nm2-spectrum-ice)" stopOpacity="0"></stop>
@@ -132,22 +178,8 @@ export const BackgroundBeams = React.memo(
                   <stop offset="32.5%" stopColor="var(--nm2-spectrum-blue)"></stop>
                   <stop offset="100%" stopColor="var(--nm2-spectrum-violet)" stopOpacity="0"></stop>
                 </motion.linearGradient>
-              ) : (
-                <linearGradient
-                  id={`linearGradient-${index}`}
-                  key={`gradient-${index}`}
-                  x1="0%"
-                  y1="0%"
-                  x2="95%"
-                  y2="95%"
-                >
-                  <stop stopColor="var(--nm2-spectrum-ice)" stopOpacity="0"></stop>
-                  <stop stopColor="var(--nm2-spectrum-ice)"></stop>
-                  <stop offset="32.5%" stopColor="var(--nm2-spectrum-blue)"></stop>
-                  <stop offset="100%" stopColor="var(--nm2-spectrum-violet)" stopOpacity="0"></stop>
-                </linearGradient>
-              ),
-            )}
+              );
+            })}
 
             <radialGradient
               id="paint0_radial_242_278"

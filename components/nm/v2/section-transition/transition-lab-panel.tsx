@@ -24,6 +24,10 @@ import {
  * (`next/dynamic`, `ssr: false`). Mounted by the `TransitionLab` stub and
  * only when the lab is enabled; reads state through the internal
  * `useLabContext`/`useCurrentBand` hooks — no logic is duplicated here.
+ *
+ * Development only: the panel is internal calibration tooling and must never
+ * render on the public site, so it re-checks `NODE_ENV` locally instead of
+ * trusting its single caller.
  */
 
 function Slider({
@@ -94,6 +98,9 @@ export function TransitionLabPanel() {
     );
   }, [target, bands]);
 
+  // Dev-only. `NODE_ENV` se inlinea en build: en producción esta rama es
+  // constante y el panel jamás pinta markup, aunque alguien lo monte directo.
+  if (process.env.NODE_ENV !== "development") return null;
   if (!ctx || !ctx.enabled || !current) return null;
   const { setOpen, setTarget, update, setVariant, reset, hero, setHero,
     composition, setComposition } = ctx;

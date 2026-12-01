@@ -153,6 +153,7 @@ export function CoreOrb({
     let width = 0;
     let height = 0;
     let color = "";
+    let ring = "#f1f3f5";
     let boost = 1;
     let boostTarget = 1;
     const pointer = { x: 0, y: 0, present: false };
@@ -263,6 +264,16 @@ export function CoreOrb({
         context.beginPath();
         context.arc(cx, cy, 8, 0, TAU);
         context.fill();
+        // Pinned state is a closed ring, not a hue: colour alone must never
+        // be the only carrier of the state (WCAG 1.4.1). The ring uses the
+        // neutral text ink so it reads against every spectrum hue.
+        if (pinnedRef.current !== null) {
+          context.strokeStyle = ring;
+          context.lineWidth = 2;
+          context.beginPath();
+          context.arc(cx, cy, 19, 0, TAU);
+          context.stroke();
+        }
         context.globalAlpha = 1;
         surface.hidden = false;
         element.dataset.rendered = "true";
@@ -295,6 +306,10 @@ export function CoreOrb({
         surface.height = Math.max(1, Math.round(height * dpr));
         context.setTransform(dpr, 0, 0, dpr, 0, 0);
         color = getComputedStyle(element).color;
+        // Neutral ink for the pinned ring; falls back to the silver text token.
+        ring =
+          getComputedStyle(element).getPropertyValue("--nm2-text").trim() ||
+          "#f1f3f5";
         draw();
       } catch (error: unknown) {
         fail(error);
@@ -341,6 +356,10 @@ export function CoreOrb({
     // Button semantics mount only while the scene runs: inactive, a pin can
     // neither repaint the hidden canvas nor reach the pointer listener, so
     // the orb stays inert for AT, keys and pointer alike.
+    // The label is rendered, not only announced: the control's purpose is
+    // visible (WCAG 2.4.6) and its pinned state is a ring plus this text,
+    // never the hue alone (1.4.1). aria-label keeps the name identical to
+    // the visible string (2.5.3).
     <div
       ref={root}
       className={`nm2-core-orb ${className}`}
@@ -348,10 +367,16 @@ export function CoreOrb({
       tabIndex={active ? 0 : undefined}
       aria-pressed={active ? pinned !== null : undefined}
       aria-label={active ? actionLabel : undefined}
+      data-pinned={active && pinned !== null ? "true" : undefined}
       onKeyDown={active ? onKeyDown : undefined}
     >
       <OrbPoster />
-      <canvas ref={canvas} className="nm2-core-orb__canvas" hidden />
+      <canvas ref={canvas} className="nm2-core-orb__canvas" aria-hidden="true" hidden />
+      {active ? (
+        <span className="nm2-core-orb__label" aria-hidden="true">
+          {actionLabel}
+        </span>
+      ) : null}
     </div>
   );
 }

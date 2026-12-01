@@ -1,12 +1,14 @@
 import { notFound } from "next/navigation";
 import { ActionLink } from "@/components/nm/v2/action-link";
 import { FieldCanvas } from "@/components/nm/v2/field-canvas";
+import { founderNode, graph, JsonLd, organizationNode } from "@/components/nm/v2/json-ld";
 import { OrbitSigil } from "@/components/nm/v2/orbit-sigil";
 import { PageCta } from "@/components/nm/v2/page-cta";
 import { PageHero } from "@/components/nm/v2/page-hero";
 import { Section } from "@/components/nm/v2/section";
 import { SectionHeading } from "@/components/nm/v2/section-heading";
 import { SectionTransition } from "@/components/nm/v2/section-transition/section-transition";
+import { SpecList } from "@/components/nm/v2/spec-list";
 import { StatusBadge } from "@/components/nm/v2/status-badge";
 import { Surface } from "@/components/nm/v2/surface";
 import { getSiteCopy } from "@/lib/content";
@@ -33,6 +35,14 @@ export default async function AboutPage({ params }: MarketingPageProps) {
 
   return (
     <div className="nm2-page">
+      {/* Person for the maintainer: name and role come from the page copy
+          (about.founder), so the node can never drift from what is rendered. */}
+      <JsonLd
+        data={graph(
+          organizationNode(),
+          founderNode({ name: a.founder.name, jobTitle: a.founder.role }),
+        )}
+      />
       <PageHero title={a.title} description={a.description} variant="orbit">
         <div className="nm2-actions">
           <ActionLink href={hrefFor(lang, "projects")} variant="secondary">
@@ -51,14 +61,10 @@ export default async function AboutPage({ params }: MarketingPageProps) {
       </Section>
       <Section id="principles" className="nm2-principles-section">
         <SectionHeading title={a.principles.title} effect="focus" />
-        <dl className="nm2-principles">
-          {a.principles.items.map((item) => (
-            <div key={item.title}>
-              <dt>{item.title}</dt>
-              <dd>{item.body}</dd>
-            </div>
-          ))}
-        </dl>
+        <SpecList
+          className="nm2-principles"
+          rows={a.principles.items.map((item) => ({ term: item.title, detail: item.body }))}
+        />
       </Section>
       <Section
         id="vision"

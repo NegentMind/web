@@ -1,12 +1,19 @@
 import { notFound } from "next/navigation";
 import { ActionLink } from "@/components/nm/v2/action-link";
-import { JsonLd } from "@/components/nm/v2/json-ld";
+import {
+  breadcrumbList,
+  graph,
+  JsonLd,
+  organizationNode,
+  ORG_NODE_ID,
+} from "@/components/nm/v2/json-ld";
 import { FieldCanvas } from "@/components/nm/v2/field-canvas";
 import { PageCta } from "@/components/nm/v2/page-cta";
 import { PageHero } from "@/components/nm/v2/page-hero";
 import { Section } from "@/components/nm/v2/section";
 import { SectionHeading } from "@/components/nm/v2/section-heading";
 import { SectionTransition } from "@/components/nm/v2/section-transition/section-transition";
+import { SpecList } from "@/components/nm/v2/spec-list";
 import { StatusBadge } from "@/components/nm/v2/status-badge";
 import { VantaStrata } from "@/components/nm/v2/vanta-strata";
 import { getSiteCopy } from "@/lib/content";
@@ -27,28 +34,33 @@ export default async function VantadbPage({ params }: MarketingPageProps) {
 
   return (
     <div className="nm2-page">
-      {/* SoftwareApplication structured data; description reuses the page's
-          own meta copy so the two never drift apart. */}
+      {/* SoftwareApplication + BreadcrumbList in one graph: `author` is a
+          reference to the Organization node defined in the same block, never an
+          inline copy. Description reuses the page meta copy. */}
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: "VantaDB",
-          applicationCategory: "DeveloperApplication",
-          description: c.meta.vantadb.description,
-          codeRepository: VANTADB_REPO,
-          license: "https://www.apache.org/licenses/LICENSE-2.0",
-          offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
+        data={graph(
+          organizationNode(),
+          {
+            "@type": "SoftwareApplication",
+            "@id": `${SITE_URL}/#vantadb`,
+            name: "VantaDB",
+            applicationCategory: "DeveloperApplication",
+            description: c.meta.vantadb.description,
+            codeRepository: VANTADB_REPO,
+            license: "https://www.apache.org/licenses/LICENSE-2.0",
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "USD",
+            },
+            author: { "@id": ORG_NODE_ID },
+            publisher: { "@id": ORG_NODE_ID },
           },
-          author: {
-            "@type": "Organization",
-            name: "NEGENT MIND",
-            url: SITE_URL,
-          },
-        }}
+          breadcrumbList([
+            { name: c.nav.projects, href: hrefFor(lang, "projects") },
+            { name: "VantaDB", href: hrefFor(lang, "vantadb") },
+          ]),
+        )}
       />
       <PageHero title={v.title} description={v.description} variant="memory">
         <ActionLink href={hrefFor(lang, "projects")} variant="text">{c.common.allProjects}</ActionLink>
@@ -114,14 +126,7 @@ export default async function VantadbPage({ params }: MarketingPageProps) {
             <SectionHeading title={v.facts.title} effect="decode" />
             <p className="nm2-facts-boundary">{v.facts.boundary}</p>
           </div>
-          <dl className="nm2-facts">
-            {v.facts.rows.map((row) => (
-              <div key={row.term}>
-                <dt>{row.term}</dt>
-                <dd>{row.detail}</dd>
-              </div>
-            ))}
-          </dl>
+          <SpecList className="nm2-facts" rows={v.facts.rows} />
         </div>
         <PageCta
           title={v.start.title}

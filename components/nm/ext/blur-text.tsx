@@ -11,8 +11,18 @@
  * Registry dep `motion` is already installed (v14).
  */
 import { motion, MotionConfig, type Easing, type MotionStyle, type Transition } from 'motion/react';
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode
+} from 'react';
 import { useSiteMotion } from '@/components/nm/v2/motion-provider';
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 type Snapshot = Record<string, string | number>;
 type Keyframes = Record<string, Array<string | number>>;
@@ -249,7 +259,9 @@ const BlurText = ({
   const { canAnimate } = useSiteMotion();
   const ref = useRef<HTMLParagraphElement>(null);
   const [phase, setPhase] = useState<Phase>(() => startPhase(trigger));
-  const firstPhase = useRef(phase).current;
+  // The animated branch is armed only after the viewport has been measured, so
+  // its first commit can already paint the right state (see the effect below).
+  const [armed, setArmed] = useState(false);
   const [focusWord, setFocusWord] = useState(-1);
   const settledRef = useRef(phase === 'rest');
   const completeRef = useRef(onAnimationComplete);
@@ -303,7 +315,32 @@ const BlurText = ({
   const inTotal = (totalDuration * (custom ? 1 : Math.max(1, fx.settle * 2.2)) + maxRank * stagger) * 1000;
   const outTotal = (exitDuration + maxRank * exitStagger) * 1000;
 
+  // SSR (and the first client render) emits the finished text, so the first
+  // commit of the animated branch has to paint those same pixels. The starting
+  // phase is therefore resolved against the viewport *before* that commit, in a
+  // layout effect: copy already on screen starts at rest — animating it in from
+  // the `from` snapshot would blank text the user can already read, which is
+  // the flash this replaces — while offscreen copy keeps its `from` state and
+  // animates when it enters view.
+  useIsomorphicLayoutEffect(() => {
+    if (!canAnimate) {
+      setArmed(false);
+      return;
+    }
+    if (armed) return;
+    const element = ref.current;
+    const viewport = window.innerHeight || document.documentElement.clientHeight || 0;
+    const rect = element?.getBoundingClientRect();
+    const onScreen =
+      rect !== undefined && rect.height > 0 && rect.bottom > 0 && rect.top < viewport;
+    if (onScreen) setPhase(current => (current === 'rest' ? current : 'rest'));
+    setArmed(true);
+  }, [canAnimate, armed]);
+
   useEffect(() => {
+    // `armed` false: the static branch is still on screen and its starting
+    // phase has not been measured yet — observing now would resolve it early.
+    if (!armed) return undefined;
     if (phase !== 'from') return undefined;
     if (trigger === 'load') {
       setPhase('in');
@@ -328,7 +365,7 @@ const BlurText = ({
     return () => observer.disconnect();
     // canAnimate flips the render branch (static <p> -> MotionConfig tree) and
     // the DOM node is replaced; re-observe it or 'from' never resolves.
-  }, [phase, trigger, threshold, rootMargin, canAnimate]);
+  }, [armed, phase, trigger, threshold, rootMargin, canAnimate]);
 
   useEffect(() => {
     let timer = 0;
@@ -372,8 +409,9 @@ const BlurText = ({
 
   // Site motion gate (OS reduced-motion or footer pause): render the final
   // state statically instead of animating. SSR emits this branch too, so the
-  // copy is never hidden behind a 'from' snapshot before hydration.
-  if (!canAnimate) {
+  // copy is never hidden behind a 'from' snapshot before hydration; `armed`
+  // holds it until the starting phase has been measured (see above).
+  if (!canAnimate || !armed) {
     return (
       <p ref={ref} className={`blur-text flex flex-wrap ${className}`}>
         <span className="sr-only select-none">{text}</span>
@@ -416,7 +454,7 @@ const BlurText = ({
         key={piece.key}
         className="inline-block"
         style={style}
-        initial={firstPhase === 'rest' ? false : fromSnapshot}
+        initial={phase === 'rest' ? false : fromSnapshot}
         animate={target}
         transition={transition}
       >

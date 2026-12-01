@@ -278,7 +278,17 @@ const TextType = ({
       blinkResume.current = gsap.delayedCall(0.12, () => timeline.restart());
     };
     placeCursor.current(false);
-  });
+    // Only the values the closure reads: a dependency-less layout effect
+    // re-created the callback (and restarted the caret's delayedCall) on every
+    // keystroke.
+  }, [cursorGlide, glideTime, motionOff]);
+
+  // Reposition after each committed text change. The callback above is stable,
+  // so this moves the caret without rebuilding it; `placeCursor` returns early
+  // when the position has not moved, which also leaves the blink cycle alone.
+  useIsomorphicLayoutEffect(() => {
+    placeCursor.current(false);
+  }, [shown, typo, selected, index, motionOff]);
 
   useEffect(() => {
     const node = containerRef.current;

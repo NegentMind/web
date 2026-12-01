@@ -53,6 +53,7 @@ export function VantaShowcase({
         caption={caption}
         className="nm2-vanta__figure"
         frameClassName="nm2-vanta__art"
+        decorative={false}
       >
         <VantaStrata layers={copy.art.layers} core={copy.art.core} />
       </ArtFigure>

@@ -23,7 +23,11 @@ export default function Error({
     <section className="nm2-page nm2-editorial" data-page="error">
       <div className="nm2-container">
         <p className="nm2-nf-code">500</p>
+        {/* The boundary replaces the page's own h1, so it must own one
+            (WCAG 1.3.1/2.4.6: every page has a top-level heading). */}
         <SectionHeading
+          as="h1"
+          id="error-heading"
           title="Something failed while rendering. / Algo falló al renderizar."
           description="Try again — if it persists, report it on GitHub. / Inténtalo de nuevo — si persiste, repórtalo en GitHub."
         />

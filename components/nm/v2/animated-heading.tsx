@@ -163,17 +163,20 @@ export function AnimatedHeading({
   // same word split rendered in the real Orbital Display face
   // (nm2-animated-heading--orbital), so the entrance effects apply to
   // actual text. The lab toggle ("Titulares sans") restores Outfit.
-  // Accessibility: Orbital mode exposes the words as real text — no
-  // sr-only duplicate would be needed; sans mode keeps the split
-  // aria-hidden with the sr-only copy (its pre-font contract). The
-  // decode effect briefly scrambles the visible text in both modes.
+  // Accessibility: Orbital mode exposes the words as real text, EXCEPT under
+  // the decode effect — that one rewrites the glyphs of the real node for
+  // ~1.1 s, so the animated span is hidden and an sr-only copy carries the
+  // stable name (WCAG 1.3.1/4.1.2: the accessible text must not mutate).
+  // Sans mode keeps its original sr-only contract.
   const orbitalHeadings = lab?.orbitalHeadings ?? true;
+  const scramblesText = effective === "decode";
+  const hidesVisualText = !orbitalHeadings || scramblesText;
   return (
     <>
-      {!orbitalHeadings && <span className="sr-only">{text}</span>}
+      {hidesVisualText && <span className="sr-only">{text}</span>}
       <span
         ref={scope}
-        aria-hidden={orbitalHeadings ? undefined : true}
+        aria-hidden={hidesVisualText ? true : undefined}
         className={[
           "nm2-animated-heading",
           `nm2-animated-heading--${effective}`,

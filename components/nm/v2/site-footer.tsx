@@ -141,7 +141,25 @@ export function SiteFooter({
           </div>
         </div>
         <div className="nm2-footer__base">
-          <p className="nm2-footer__legal">© {year} NEGENT MIND · {copy.builtOpen}</p>
+          <p className="nm2-footer__legal">
+            {/* Every marketing route is prerendered, so `new Date()` freezes at
+                build time: in 2027 the notice would still read 2026. A 118-byte
+                inline script rewrites it in place while the parser walks the
+                footer — before the notice paints, with no client component, no
+                bundle and no hydration work. `suppressHydrationWarning` keeps
+                React from reconciling the span back to the build year. With JS
+                off the build year stays, which is exactly the status quo. */}
+            ©{" "}
+            <span id="nm2-footer-year" suppressHydrationWarning>{year}</span>{" "}
+            NEGENT MIND · {copy.builtOpen}
+          </p>
+          <script
+            // Runs in place, immediately after the span above.
+            dangerouslySetInnerHTML={{
+              __html:
+                'document.getElementById("nm2-footer-year").textContent=String(new Date().getFullYear())',
+            }}
+          />
           <ul className="nm2-footer__policies">
             {POLICIES.map(({ href, key }) => (
               <li key={key}>

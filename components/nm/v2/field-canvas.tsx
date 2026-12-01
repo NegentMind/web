@@ -201,40 +201,83 @@ const POSTERS = Object.fromEntries(
   }),
 ) as Record<FieldVariant, Field>;
 
-function FieldPoster({ variant }: { variant: FieldVariant }) {
+const POSTER_BOX = "0 0 960 540";
+
+/**
+ * The poster is the static surface of a field: SSR, no-JS, reduced motion and
+ * every Canvas 2D failure land on it.
+ *
+ * It used to be inline SVG, which is ~32.8 KB of markup per instance (336
+ * `<circle>` + 38 `<polyline>` for `network`). Interior pages mount four
+ * fields — hero, section backdrop, CTA, footer — so /en/projects shipped 131 KB
+ * of identical geometry and ~1.3k DOM nodes that hydration immediately threw
+ * away.
+ *
+ * The geometry is now serialized once per *variant* into a CSS mask and each
+ * instance is an empty layer. React hoists and de-duplicates
+ * `<style href precedence>` (verified against react-dom 19), so a page pays one
+ * copy per variant instead of one per instance, and no DOM nodes at all.
+ * `background-color: currentColor` reproduces the old `fill="currentColor"`
+ * ink contract, and the serialized SVG keeps the old viewBox,
+ * `preserveAspectRatio="none"` (backdrops stretch the box to 78% height), the
+ * 0.65 stroke and the per-dot radius/opacity verbatim, so the art is
+ * unchanged. White ink because a mask only reads the alpha channel (and white
+ * also stays correct if a browser resolves the mask as luminance).
+ */
+function posterMarkup(variant: FieldVariant): string {
   const field = POSTERS[variant];
+  const filaments = field.filaments
+    .map((indices) => `<polyline points="${indices.map((index) => {
+      const point = field.points[index];
+      return `${point.x.toFixed(2)},${point.y.toFixed(2)}`;
+    }).join(" ")}"/>`)
+    .join("");
+  const dots = field.points
+    .map((point) =>
+      `<circle cx="${point.x.toFixed(2)}" cy="${point.y.toFixed(2)}" r="${point.radius.toFixed(2)}" opacity="${point.alpha.toFixed(3)}"/>`)
+    .join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${POSTER_BOX}" preserveAspectRatio="none" fill="#fff"><g fill="none" stroke="#fff" stroke-width="0.65" opacity="0.075">${filaments}</g>${dots}</svg>`;
+}
+
+const POSTER_URLS = new Map<FieldVariant, string>();
+
+function posterUrl(variant: FieldVariant): string {
+  const cached = POSTER_URLS.get(variant);
+  if (cached) return cached;
+  // Escape only what would break a CSS url() string or a data URI; everything
+  // else stays literal so the payload still compresses over the wire.
+  const url = `data:image/svg+xml,${posterMarkup(variant)
+    .replace(/%/g, "%25")
+    .replace(/</g, "%3C")
+    .replace(/>/g, "%3E")
+    .replace(/#/g, "%23")
+    .replace(/"/g, "'")}`;
+  POSTER_URLS.set(variant, url);
+  return url;
+}
+
+function posterCss(variant: FieldVariant): string {
+  const rule = `.nm2-field__poster--${variant}`;
+  return [
+    `${rule}{--nm2-poster-image:url("${posterUrl(variant)}")}`,
+    // Without a mask the layer would paint one solid ink rectangle, so the
+    // declarations are gated: a browser that cannot mask shows no poster
+    // instead of a block over the art.
+    `@supports ((-webkit-mask-image:url("nm2")) or (mask-image:url("nm2"))){`,
+    `${rule}{background-color:currentColor;`,
+    `-webkit-mask-image:var(--nm2-poster-image);-webkit-mask-repeat:no-repeat;-webkit-mask-size:100% 100%;`,
+    `mask-image:var(--nm2-poster-image);mask-repeat:no-repeat;mask-size:100% 100%;mask-mode:alpha}}`,
+  ].join("");
+}
+
+function FieldPoster({ variant }: { variant: FieldVariant }) {
   return (
-    <svg
-      className="nm2-field__poster"
-      viewBox="0 0 960 540"
-      width="960"
-      height="540"
-      preserveAspectRatio="none"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <g fill="none" stroke="currentColor" strokeWidth="0.65" opacity="0.075">
-        {field.filaments.map((indices, index) => (
-          <polyline
-            key={index}
-            points={indices.map((i) => {
-              const point = field.points[i];
-              return `${point.x.toFixed(2)},${point.y.toFixed(2)}`;
-            }).join(" ")}
-          />
-        ))}
-      </g>
-      {field.points.map((point, index) => (
-        <circle
-          key={index}
-          cx={point.x.toFixed(2)}
-          cy={point.y.toFixed(2)}
-          r={point.radius.toFixed(2)}
-          opacity={point.alpha.toFixed(3)}
-        />
-      ))}
-    </svg>
+    <>
+      <style href={`nm2-field-poster-${variant}`} precedence="nm2-field">
+        {posterCss(variant)}
+      </style>
+      <div className={`nm2-field__poster nm2-field__poster--${variant}`} />
+    </>
   );
 }
 
