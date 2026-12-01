@@ -13,10 +13,11 @@ Los contratos vivos son de contenido:
 - `lib/content/{en,es}.ts` — copy bilingüe; `SiteCopy = typeof en` fuerza la
   paridad de forma ES↔EN en typecheck.
 - `lib/marketing-types.ts` — contratos compartidos (`NavCopy`,
-  `ProjectState`, `HalftoneKind` para la biblioteca archivada `_archive/nm-v1`, etc.).
+  `ProjectState`, etc.); `HalftoneKind` ya no existe (la biblioteca V1 a la
+  que tipaba no está en el repo).
 - `lib/site-routes.ts` — `PageId`, `PUBLIC_PAGES`, `hrefFor(lang, page)`.
-- `lib/i18n/` — `LOCALES`, `isLocale`, `Locale`; `Dict` solo como tipo de la
-  biblioteca `_archive/nm-v1` (su contenido está retirado).
+- `lib/i18n/` — solo `LOCALES`, `isLocale`, `Locale`; el tipo `Dict` se retiró
+  en `db8a867` y la biblioteca V1 a la que tipaba ya no está en el repo.
 
 ## Reglas
 

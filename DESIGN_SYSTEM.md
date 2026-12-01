@@ -1,26 +1,29 @@
 # DESIGN_SYSTEM.md — tokens, UI y reglas visuales
 
-Actualizado: 2026-11-18.
+Actualizado: 2026-11-30.
 
 ## Autoridad y límite V1
 
 Para **marketing Orbital**, los valores ejecutables viven en `app/orbital.css`,
 que importa, en orden, `orbital-hero.css`, `orbital-pages.css`,
-`orbital-scenes.css`, `orbital-home.css` y `orbital-shell.css`. `DESIGN.md` es la ficha
-visual extraída; la dirección aprobada está en `docs/dev/site-v2-design.md`.
+`orbital-scenes.css`, `orbital-home.css`, `orbital-vanta.css` y
+`orbital-shell.css`. `DESIGN.md` es la ficha
+visual extraída; la dirección aprobada está en
+`docs/dev/_archive/site-v2-design.md`.
 Este contrato describe código local con la ronda de navegador ya realizada y
-typecheck/build manuales pendientes, no un despliegue ni una auditoría de
+el gate `typecheck`/`build` en el CI, no una auditoría de
 accesibilidad aprobada.
 
-`app/globals.css`, `lib/i18n/Dict` y las fuentes V1 se conservan para la
-compatibilidad del contexto de producto. Los componentes V1, eliminados en
-`2281bb9`, fueron **restaurados como biblioteca legado reutilizable en
-`_archive/nm-v1/`** (archivada 2026-11-20): fuera de producción, conservada para
-reutilización y rediseño —no código muerto—; si se adoptan en una
-superficie Orbital hay que retokenizarlos a `--nm2-*`. El tipo
-`HalftoneKind` sigue en `lib/marketing-types.ts` como fuente única y
-`_archive/nm-v1/HalftoneCanvas.tsx` lo re-exporta. **No sincronizar Orbital a
-`../os/brand/media/remotion/src/tokens.ts` ni al perfil GitHub
+`lib/i18n/Dict` se retiró en `db8a867` (solo queda `LOCALES`/`isLocale`/
+`Locale`) y `app/globals.css` no existe: la entrada real es `app/orbital.css`
+(la clave `tailwind.css` de `components.json` ya apunta a ella).
+La biblioteca V1 eliminada en `2281bb9` se restauró como archivo local
+`_archive/nm-v1/` (2026-11-20) y **ya no está en el repo** (`_archive/` en
+`.gitignore`, destrackeado en `397f7a4`): no queda código V1 vivo ni tipos
+que lo importen; reutilizarlo exige recuperar antes ese archivo local.
+`HalftoneKind` ya no existe en `lib/marketing-types.ts`. **No sincronizar
+Orbital a
+`../media/remotion/src/tokens.ts` ni al perfil GitHub
 publicado/congelado.** Void/Bone/Pulse y Chakra Petch/Inter dejan de ser
 autoridad para marketing, no se borran ni se migran sus pipelines en esta
 fase.
@@ -35,7 +38,8 @@ fase.
 | `--nm2-raised` | `#1C2026` | Superficie elevada/seleccionada |
 | `--nm2-text` | `#F1F3F5` | Texto principal |
 | `--nm2-muted` | `#ADB5C0` | Texto secundario |
-| `--nm2-line` | `#343B46` | Bordes y separadores |
+| `--nm2-line` | `#343B46` | Bordes y separadores (hairline decorativa, 1,86:1) |
+| `--nm2-line-control` | `#5B6472` | Contorno de controles: 3,51:1 sobre carbón (WCAG 1.4.11); pareja en papel `--nm2-paper-line-control` `#8B95A3` (3,03:1) |
 | `--nm2-structure` | `#A7B4C7` | Estructura, enlaces y detalles |
 | `--nm2-action` | `#E7EDF5` | Acción primaria y foco |
 | `--nm2-on-action` | `#000000` | Texto sobre acción primaria |
@@ -57,7 +61,11 @@ Una sola identidad, sin selector de tema. `.nm2-section--paper` cambia juntos fo
 Los aliases `--nm2-art-*` apuntan a `--nm2-spectrum-*`: no definen otra
 paleta. El hero usa además `#101C27` como sombreado de material expresivo,
 no como token de UI. El espectro se comparte entre shader, ilustraciones y
-detalles acotados; no colorea cada botón ni el texto de lectura. Los estados
+detalles acotados; no colorea cada botón ni el texto de lectura. La palabra
+rotativa es la excepción medida: usa tintas de texto propias
+(`HERO_SPECTRUM_TEXT` en `hero-preset.ts`, inyectadas como
+`--nm2-rotor-ink`), con azul y violeta aclarados hasta 4,5:1 sobre `#101C27`;
+el arte conserva los valores originales. Los estados
 de proyecto tienen etiqueta explícita, nunca dependen solo del color.
 
 Los aliases `@theme inline` conectan los neutrales con shadcn/Tailwind:
@@ -68,12 +76,13 @@ la capa interna, no hex nuevos en el markup.
 ## Tipografía y geometría
 
 Orbital nació como **lettering SVG original**; desde 2026-11 existe además
-**Orbital Display v0.3**, una fuente real compilada desde la misma
-geometría (`../os/brand/orbital/font/`: `orbital-display.ttf/.woff2`,
+**Orbital Display v0.4.1**, una fuente real compilada desde la misma
+geometría (`../os/brand/assets/orbital/font/`: `orbital-display.ttf/.woff2`,
 `build-font.py`, proofs) y **servida en la web como font-face real**
 (`next/font/local` en `lib/fonts.ts` → `--font-orbital-display` en
 `<html>`, alias `--font-orbital` en `@theme`; archivo en
-`public/fonts/orbital-display.woff2`). Es material de marca para momentos
+`public/fonts/orbital-display.woff2`, byte a byte el export v0.4.1). Es
+material de marca para momentos
 display —los titulares de sección por defecto
 (`nm2-animated-heading--orbital`, efectos de entrada aplicados al texto),
 la palabra rotativa del hero y el toggle `orbitalHeadings` del
@@ -82,12 +91,12 @@ Outfit)—, no fuente de interfaz: párrafos, navegación y controles siguen
 en Outfit/DM Sans. `lib/fonts.ts` exporta `fontVarsV2` para el root
 layout de marketing.
 
-Cobertura de la fuente (75 glifos): A–Z, a–z, espacio y 20 signos de
-puntuación —**sin acentos ni dígitos**. Los caracteres no cubiertos caen a
-Outfit por la pila de `font-family` (varias líneas de titulares en ES
-contienen á/é/í/ó/ú; verificar al ampliar el set). El mapa SVG de
-`nm/v2/orbital-glyphs.tsx` queda como biblioteca/fallback para glifos sin
-fuente y contextos sin webfont.
+Cobertura de la fuente (93 glifos, leídos del `cmap` del woff2 servido):
+A–Z, a–z, espacio, 20 signos de puntuación y los 18 diacríticos ES
+(`Á É Í Ó Ú Ý Ñ Ü Ç` + minúsculas) —**sin dígitos**. Los dígitos caen a
+Outfit por la pila de `font-family`. El antiguo mapa SVG de glifos
+(`nm/v2/orbital-glyphs.tsx`) se retiró: la fuente es la única vía para los
+glifos que cubre.
 
 Regla de nombre: la organización se escribe **NEGENT MIND en mayúsculas**
 en copy y documentación pública; el wordmark SVG ya la dibuja así.
@@ -114,6 +123,7 @@ Las medidas adaptativas concretas están extraídas en `DESIGN.md`.
 | `--nm2-container` | `72rem` |
 | `--nm2-gutter` | `clamp(1.25rem, 4vw, 3rem)` |
 | `--nm2-frame-gap` | `12px` (`8px` < 768px) |
+| `--nm2-header-h` | `72px` — huella de la barra; `scroll-padding-block-start` de `html` deriva de ella para que foco y anclas no queden bajo el header |
 
 ### Escala de ritmo única (2026-11-18)
 
@@ -167,7 +177,8 @@ parcial de roles.
 ## Librería interna y primitivas
 
 La biblioteca interna está documentada pieza a pieza en
-`components/nm/README.md`: `nm/v1/` → `_archive/nm-v1/` (legado archivado), `nm/v2/`
+`components/nm/README.md`: `nm/v1/` (retirado; su archivo local `_archive/nm-v1/`
+está en `.gitignore` desde `397f7a4` y no forma parte del repo), `nm/v2/`
 (activa) y `components/ui/` (shadcn). Regla vigente: todo elemento de la
 página vive en la biblioteca para reutilizarse.
 
@@ -209,8 +220,8 @@ Se compone sobre la base shadcn new-york en `components/ui/`:
   comportamientos de foco, cierre y teclado.
 - FAQ con **`details/summary` nativo**; no requiere otra dependencia.
 - Conservar `button`, `card`, `input`, `label` y `sheet` sin
-  personalización manual en `components/ui/*` (`card` se restauró con la
-  biblioteca; aún sin import vivo).
+  personalización manual en `components/ui/*` (`card` tiene un import vivo en
+  la galería: `design-system/page.tsx`).
   Variantes, composición y tokens propios van en `nm/v2`, no en la
   primitiva regenerable.
 - Iconos de UI con `lucide-react`; wordmark Orbital y símbolo «n.» con geometría SVG original.
@@ -220,8 +231,10 @@ Se compone sobre la base shadcn new-york en `components/ui/`:
 `ActionLink` conserva Button de shadcn. Las acciones primarias y secundarias usan un borde material de dos capas neutras y un reflejo de hover/foco, nunca un botón multicolor. El rol de acción se invierte junto con el papel. La biblioteca real vive en `components/nm/v2/`; las muestras HTML estáticas son ilustrativas.
 
 Las galerías `/[lang]/design-system` y `/[lang]/design-system/art` son de
-development, `noindex`, fuera del sitemap y 404 fuera de development;
-no una sexta página pública.
+development, `noindex`, fuera del sitemap y desautorizadas en `robots.txt`;
+fuera de development responden con la página 404 vía `notFound()` (estado del
+build desplegado: ver «Estado verificado» en `DEPLOY.md`). No son una sexta
+página pública.
 
 ## Gramática gráfica de escenas (2026-11-18)
 
@@ -252,11 +265,17 @@ Una sola gramática visual gobierna diagramas, campos e historias:
 - Poster local desde SSR y fallback inmediato; canvas progresivo solo si
   permitido y visible. Pausa = `speed: 0`; oculto/fuera de viewport = pausa;
   reduced motion = poster estático y ninguna GPU.
-- El poster del hero (`/brand/orbital-poster.webp`, superficie LCP) se sirve
-  con `next/image` (`fill` + `priority` + `sizes="100vw"`) dentro de
-  `.nm2-hero-art__poster` en `hero-background.tsx`: emite su propio preload
-  con `imagesrcset` y variantes responsive —móvil descarga una fracción de
-  los ~690 KB—. Solo la home lo paga porque solo la home lo monta.
+- El poster del hero (superficie LCP) se sirve con un `<picture>` escrito a
+  mano dentro de `.nm2-hero-art__poster` en `hero-background.tsx`:
+  variantes AVIF/WebP de 480/960/1440 px generadas por `npm run gen:images`
+  (`scripts/generate-hero-variants.mjs`), `sizes="100vw"` y un
+  `<link rel="preload">` con `imageSrcSet`/`imageSizes`. No se usa
+  `next/image` a propósito: `images.unoptimized` (fijado para no romper
+  `img-src 'self'`) le impide emitir `srcset`, y con él cada viewport
+  descargaba el marco completo de 676 KB; ahora el móvil resuelve a ~8,5 KB
+  AVIF (20,7 / 41,1 KB en los otros dos cortes). El `.webp` base de 1920×1080
+  queda como `<img>` de respaldo. Solo la home lo paga porque solo la home lo
+  monta.
 - CSS posee la entrada del hero en primer render. Motion gestiona navegación,
   titulares y controles. GSAP gestiona reveals de sección y decor acotado en
   `ScrollScene` (trazo `top 90%` a `center 55%`, flotación `top bottom` a
@@ -291,7 +310,7 @@ El núcleo puro está en `variants.ts` (`renderVariant`). Cinco variantes, con s
 
 El scroll desplaza la frontera (±0,12·`intensity`) y el puntero fino la abomba con una gaussiana; el grano es un hash determinista, no `Math.random`. Home usa `tear` en las cuatro bandas (`org-in`, `org-out`, `proof-in`, `proof-out`) con `height={360}` — la altura es una prop opcional de `SectionTransition` que fija `--nm2-transition-h`; el lab sigue pudiendo sobreescribirla por banda. Las secciones adyacentes conservan solo `--nm2-band-space` de aire (ver la escala de ritmo).
 
-`TransitionLab` es una herramienta de desarrollo: solo aparece con `NODE_ENV=development` o `?transitions=1`, permite cambiar variante, parámetros y altura en vivo, invertir `from`/`to` por banda, reenmarcar el hero (`fullbleed: false` recupera la variante enmarcada para comparación; fullbleed es el default publicado), alternar el arte de `#org` (orbe ↔ blueprint), forzar un efecto de titulares y evaluar titulares en la fuente Orbital Display real (`data-headings="orbital"` ⇄ `"sans"` = Outfit); guarda la configuración en `localStorage` (`nm2-transition-lab`). No forma parte del diseño publicado ni del bundle público: `transition-lab.tsx` conserva solo contexto, provider, storage y los hooks que leen los componentes vivos; la UI del panel vive en `transition-lab-panel.tsx` tras un límite `next/dynamic` (`ssr: false`) que solo se descarga cuando el lab está activo.
+`TransitionLab` es una herramienta de desarrollo: permite cambiar variante, parámetros y altura en vivo, invertir `from`/`to` por banda, reenmarcar el hero (`fullbleed: false` recupera la variante enmarcada para comparación; fullbleed es el default publicado), alternar el arte de `#org` (orbe ↔ blueprint), forzar un efecto de titulares y evaluar titulares en la fuente Orbital Display real (`data-headings="orbital"` ⇄ `"sans"` = Outfit); guarda la configuración en `localStorage` (`nm2-transition-lab`). **Nunca está activo en producción** (solo `NODE_ENV=development` lo enciende). Ojo: el provider y su CSS sí se sirven siempre — `transition-lab.tsx` (contexto, provider, storage y los hooks que leen los componentes vivos) va en el bundle y las reglas `.nm2-transition-lab*` viven en `orbital-home.css`; lo que nunca se descarga es la UI del panel, que vive en `transition-lab-panel.tsx` tras un límite `next/dynamic` (`ssr: false`) y solo se pide cuando el lab está activo.
 
 ## Accesibilidad y revisión pendiente
 
@@ -300,6 +319,6 @@ estado y contenido navegable sin depender del canvas. No usar animación o
 color como única fuente de información. El fondo animado debe mantener
 áreas de lectura controladas y la marca completa en móvil.
 
-La ronda de navegador de esta iteración está realizada: cinco rutas por idioma en escritorio, home y héroes interiores a 390×844, y hero a 1024×600. Se ejercieron selección de diagramas, menú móvil con Escape y retorno de foco, pausa/reanudación sin perder la selección y preferencia reducida real de Chromium. La consola de una sesión normal nueva no mostró errores ni el aviso espurio de movimiento reducido. Evidencias locales en `../os/brand/specimens/out/orbital-review-2026-11-17/`, incluida `final/`.
+La ronda de navegador de esta iteración está realizada: cinco rutas por idioma en escritorio, home y héroes interiores a 390×844, y hero a 1024×600. Se ejercieron selección de diagramas, menú móvil con Escape y retorno de foco, pausa/reanudación sin perder la selección y preferencia reducida real de Chromium. La consola de una sesión normal nueva no mostró errores ni el aviso espurio de movimiento reducido. Las capturas de esa ronda (`orbital-review-2026-11-17`) no están en el árbol actual de `../os/brand/specimens/out/`.
 
-Siguen pendientes `npm run typecheck` y `npm run build`, que ejecuta manualmente el usuario. Esta ronda no acredita despliegue, auditoría WCAG completa ni rendimiento medido. Las capturas `redesign-before` son baseline V1; no validan el diseño nuevo. Ver `README.md` para los comandos.
+`typecheck` y `build` los ejecuta el CI en cada push (verde en el último run, 2026-11-30); ver `README.md` para los comandos. Esta ronda no acredita auditoría WCAG completa ni rendimiento medido. Las capturas `redesign-before` son baseline V1; no validan el diseño nuevo y tampoco están presentes en el árbol actual.

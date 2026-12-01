@@ -8,13 +8,18 @@ Runbook para el fundador. Ningún paso lo ejecuta un agente.
 > `wrangler.jsonc`, `open-next.config.ts` y `public/_headers`, se añadieron los
 > scripts `preview`/`deploy`/`upload`/`cf-typegen`, y `opennextjs-cloudflare build`
 > **pasa (exit 0)**. `next/image` quedó en `unoptimized` (el poster es .webp; la
-> ruta optimizada requeriría Cloudflare Images y rompería la CSP `img-src 'self'`).
-> Smoke deploy en `workers.dev` verificado y luego dominio custom **activo**:
+> ruta optimizada requeriría Cloudflare Images y rompería la CSP `img-src 'self'`);
+> el poster del hero ya no depende de él: se sirve con `<picture>` + variantes
+> AVIF/WebP propias (`npm run gen:images`, ver `DESIGN_SYSTEM.md`).
+> Smoke deploy en `workers.dev` verificado (histórico: `wrangler.jsonc` fija hoy
+> `workers_dev: false` y `preview_urls: false`) y luego dominio custom **activo**:
 > `https://negentmind.com` + `https://www.negentmind.com` (custom domains vía API,
-> cert TLS auto-emitido; `/`→307 `/en`, `/en`+`/es` 200). Email Routing configurado
-> por el fundador (MX `route*.mx.cloudflare.net`, SPF `_spf.mx.cloudflare.net`).
-> Pendiente: redirect 301 `www`→apex (Redirect Rule o middleware) y pasarela de
-> pago. Los `NEXT_PUBLIC_*` se **incrustan en build**: cambiar un flag exige nuevo deploy.
+> cert TLS auto-emitido; `/`→307 `/en`, `/en`+`/es` 200). Email Routing activo
+> (MX `route*.mx.cloudflare.net`, SPF `_spf.mx.cloudflare.net`). El 301
+> `www`→apex está implementado en `middleware.ts` (commit `4f58e7e`) y verificado
+> en producción. Pendiente: pasarela de pago. Los `NEXT_PUBLIC_*` se **incrustan
+> en build**: cambiar un flag exige nuevo deploy.
+> Hechos comprobables y fecha de verificación: ver «Estado verificado» al final.
 
 > **Corrección de premisa:** `@opennextjs/cloudflare` despliega en **Cloudflare
 > Workers** (con assets estáticos), no en Cloudflare Pages. El reemplazo de
@@ -27,16 +32,19 @@ Runbook para el fundador. Ningún paso lo ejecuta un agente.
 | Flag | Valor inicial | Efecto |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://negentmind.com` | `metadataBase`, canonical, `robots.txt`, `sitemap.xml` |
-| `NEXT_PUBLIC_HANDBOOK_URL` | vacío | Footer muestra "Handbook — publishing December 2026" sin enlace |
-| `NEXT_PUBLIC_CONTACT_EMAIL_ENABLED` | `false` | Email como texto "(available once negentmind.com is live)" + enlace a GitHub; sin `mailto` |
+| `NEXT_PUBLIC_HANDBOOK_URL` | vacío | Footer muestra «Handbook» con la marca `In preparation` / «En preparación» (`lib/content/*.ts` → `handbookPending`), sin enlace |
+| `NEXT_PUBLIC_CONTACT_EMAIL_ENABLED` | `false` | Email como texto «Email not yet available. Find us on GitHub.» / «Correo aún no disponible…», sin `mailto`; buzón canónico en `CONTACT_EMAIL` (`contact@negentmind.com`) |
 
 Todos se leen en un único módulo: `lib/site.ts`.
 
 ## 1. Comprar el dominio — ✅ HECHO (2026-11-28, Cloudflare Registrar)
 
 1. ~~Registrar `negentmind.com`~~ — comprado en Cloudflare Registrar; DNS ya vive en Cloudflare.
-2. Pendiente asociado (fuera de este runbook): Email Routing para `negent@` y `security@`
-   en el dashboard de Cloudflare, requisito para activar `NEXT_PUBLIC_CONTACT_EMAIL_ENABLED`.
+2. Email Routing — ✅ activo (verificado 2026-11-30: MX `route1/2/3.mx.cloudflare.net`,
+   SPF `v=spf1 include:_spf.mx.cloudflare.net ~all`). El buzón canónico del código es
+   `contact@negentmind.com` (`CONTACT_EMAIL` en `lib/site.ts`). El flag
+   `NEXT_PUBLIC_CONTACT_EMAIL_ENABLED` sigue en `false`: activarlo es una decisión de
+   copy, no un bloqueo técnico.
 
 ## 2. Adaptador OpenNext (una vez, en `web/`)
 
@@ -89,8 +97,49 @@ NEXT_PUBLIC_HANDBOOK_URL=
 NEXT_PUBLIC_CONTACT_EMAIL_ENABLED=false
 ```
 
-## 5. Dominio personalizado
+## 5. Dominio personalizado — ✅ HECHO
 
 Worker → Settings → Domains & Routes → Add → Custom domain → `negentmind.com`
-(y `www.negentmind.com` con redirección 301 a apex, vía Redirect Rule).
+y `www.negentmind.com`. El 301 `www`→apex **no** usa Redirect Rule: vive en
+`middleware.ts` (matcher global, preserva path y query, commit `4f58e7e`); solo
+se dispara cuando el host es `www.negentmind.com`, así que no depende de una
+regla del dashboard.
 Verificar: `https://negentmind.com/robots.txt` y `/sitemap.xml` muestran el dominio final.
+
+## 6. Estado verificado (2026-11-30)
+
+Comprobado por HTTP/DNS contra producción, no por inspección del dashboard:
+
+| Hecho | Evidencia |
+|---|---|
+| Apex en vivo | `GET https://negentmind.com/` → `307` a `https://negentmind.com/en` |
+| `www` redirige a apex | `GET https://www.negentmind.com/` → `301` a `https://negentmind.com/` |
+| Páginas bilingües sirven | `GET /en` → `200`; sitemap enumera 10 URLs (5 páginas × 2 locales) |
+| Deploy en Cloudflare Workers vía OpenNext | respuesta con `x-opennext: 1`, `Server: cloudflare`, CSP y HSTS de `next.config.ts` |
+| Comando de deploy real | `npm run deploy` (`opennextjs-cloudflare build && opennextjs-cloudflare deploy`) |
+| Email Routing activo | MX `route1/2/3.mx.cloudflare.net`; TXT `v=spf1 include:_spf.mx.cloudflare.net ~all` |
+| Gate de CI | `npm run typecheck` + `npm run build` en `.github/workflows/ci.yml`, último run verde (`db8a867`, 2026-11-30) |
+| Un solo origen indexable | `wrangler.jsonc` fija `workers_dev: false` y `preview_urls: false`: el Worker no responde en `*.workers.dev` |
+| Cache por capa | `public/_headers`: `/_next/static/*` inmutable 1 año; `/brand/*` y `/fonts/*` 30 días + `stale-while-revalidate`; `/og.png` 7 días |
+
+### Pendiente de verificación tras el próximo deploy
+
+Dos cosas que el build desplegado el 2026-11-30 todavía no resuelve:
+
+1. **Soft 404 en las galerías.** `/[lang]/design-system` y `/art` se
+   prerenderizan con la página 404 (porque `notFound()` corre en el build) y el
+   adaptador entrega ese HTML como asset estático: **estado HTTP 200**. El
+   `noindex` se emite y `robots.txt` las desautoriza como defensa en
+   profundidad, pero el estado sigue siendo incorrecto.
+2. **404 de slugs desconocidos.** El árbol actual añade
+   `[lang]/[...rest]/page.tsx` y cambia el `redirect("/")` del layout por
+   `notFound()`, más `app/global-not-found.tsx`; eso debería devolver 404 real
+   en `/foo` y `/en/no-existe`, pero no se ha medido en producción.
+
+Verificar tras desplegar:
+
+```powershell
+curl -s -o /dev/null -w "%{http_code}`n" https://negentmind.com/en/no-existe
+curl -s -o /dev/null -w "%{http_code}`n" https://negentmind.com/foo
+curl -s -o /dev/null -w "%{http_code}`n" https://negentmind.com/en/design-system
+```
