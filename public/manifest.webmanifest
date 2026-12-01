@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "NEGENT MIND",
+  "short_name": "Negent Mind",
+  "description": "An independent lab building open-source infrastructure for AI agents. Explore VantaDB, our persistent-memory flagship, and the work behind it.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/avatar-n.png",
+      "type": "image/png",
+      "sizes": "400x400",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180",
+      "purpose": "any"
+    }
+  ]
+}

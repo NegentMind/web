@@ -12,6 +12,11 @@ dist/
 .env
 .env.local
 .env*.local
+# build de producción (puede llevar valores reales por entorno)
+.env.production
+# secretos locales de `wrangler dev` (CACHE_PURGE_API_TOKEN, etc.)
+.dev.vars
+.dev.vars.*
 
 # sistema y herramientas
 .DS_Store

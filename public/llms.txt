@@ -22,5 +22,12 @@
 
 - [NEGENT MIND organization](https://github.com/NegentMind)
 - [VantaDB repository](https://github.com/ness-e/Vantadb)
+- [Contribution guide (CONTRIBUTING.md)](https://github.com/NegentMind/.github/blob/main/CONTRIBUTING.md)
 - [GitHub Discussions](https://github.com/NegentMind/.github/discussions)
 - [Security policy (SECURITY.md)](https://github.com/NegentMind/.github/blob/main/SECURITY.md)
+
+## Projects
+
+- **VantaDB** (active, Apache-2.0 core): embedded persistent memory and hybrid retrieval for AI agents. Rust core with Python and TypeScript bindings; local-first, one file, no daemon.
+- **Scopegrain** (in incubation, not yet published): coordination meta-harness for agent-assisted engineering workflows.
+- Research artifacts: prototypes that close their lifecycle as `research-complete` and are archived.

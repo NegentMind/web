@@ -1,2 +1,44 @@
+# Cloudflare Workers · cabeceras de los assets estáticos (public/ → .open-next/assets).
+#
+# Semántica del motor de reglas (workers-shared/asset-worker): se aplican TODAS
+# las rutas que casan y cada cabecera se fija (set) la primera vez que aparece;
+# si otra regla posterior repite el mismo nombre, se concatena (append). Por eso
+# aquí cada cabecera se declara una única vez: seguridad en `/*`, cache en las
+# rutas concretas. Repetir la CSP en otra regla produciría dos políticas.
+#
+# El HTML no lo sirve esta capa: lo emite el Worker y recibe sus cabeceras
+# (incluido HSTS) desde next.config.ts. HSTS es una directiva de respuesta de
+# documento y no se duplica aquí a propósito.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+
+# Chunks de Next: nombres con hash de contenido → inmutable.
 /_next/static/*
-  Cache-Control: public,max-age=31536000,immutable
+  Cache-Control: public, max-age=31536000, immutable
+
+# Assets de marca y fuentes: nombres SIN hash, así que no se marcan `immutable`
+# (un cambio de arte con el mismo nombre quedaría clavado un año en navegadores
+# y CDNs). 30 días + revalidación en segundo plano mantiene el asset fresco sin
+# el `max-age=0, must-revalidate` que trae por defecto la capa de assets.
+/brand/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/fonts/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+# og.png lo referencian metadata y los scrapers sociales; 7 días es suficiente
+# cache larga y deja corregir la tarjeta sin renombrar el fichero.
+/og.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=604800
+
+# El manifest es JSON con extensión propia: si la capa de assets no mapea
+# .webmanifest, se sirve como octet-stream y algunos navegadores lo ignoran.
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+

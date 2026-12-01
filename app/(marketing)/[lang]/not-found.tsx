@@ -13,6 +13,7 @@ export default function NotFound() {
       <div className="nm2-container">
         <p className="nm2-nf-code">404</p>
         <SectionHeading
+          as="h1"
           title="This page does not exist. / Esta página no existe."
           description="The link may be stale or the route was never published. / El enlace puede estar desfasado o la ruta nunca se publicó."
         />
