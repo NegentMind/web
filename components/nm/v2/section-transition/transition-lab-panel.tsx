@@ -103,7 +103,14 @@ export function TransitionLabPanel() {
   if (process.env.NODE_ENV !== "development") return null;
   if (!ctx || !ctx.enabled || !current) return null;
   const { setOpen, setTarget, update, setVariant, reset, hero, setHero,
-    composition, setComposition } = ctx;
+    composition, setComposition, overrides } = ctx;
+  /*
+   * An override persists in localStorage and wins over the `variant` prop, so
+   * in development the page can render something the code does not say — and
+   * production (where the lab is off) renders the prop. That mismatch is
+   * invisible unless it is announced: the pill carries the count.
+   */
+  const overrideCount = Object.keys(overrides).length;
   const { variant, params, height } = current;
   const showCell = variant === "dither" || variant === "blocks";
   const showSpectrum = variant === "chromatic" || variant === "iridescent";
@@ -145,8 +152,18 @@ export function TransitionLabPanel() {
           className="nm2-transition-lab__pill"
           aria-expanded="false"
           onClick={() => setOpen(true)}
+          title={
+            overrideCount > 0
+              ? `${overrideCount} banda(s) con override guardado en localStorage. Producción ignora estos overrides.`
+              : "Sin overrides guardados"
+          }
         >
           Transiciones
+          {overrideCount > 0 && (
+            <span className="nm2-transition-lab__count" aria-hidden="true">
+              {overrideCount}
+            </span>
+          )}
         </button>
       </div>
     );
