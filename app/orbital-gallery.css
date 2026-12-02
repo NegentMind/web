@@ -806,3 +806,112 @@
   letter-spacing: 0.04em;
   color: var(--nm2-muted);
 }
+
+/* ---- animated hero surfaces (dev only) ------------------------------- */
+
+.nm2-hl__shade--soft {
+  background:
+    linear-gradient(0deg, rgb(3 4 5 / 84%) 0%, transparent 54%),
+    linear-gradient(100deg, rgb(3 4 5 / 92%) 0%, rgb(3 4 5 / 64%) 42%, rgb(3 4 5 / 16%) 100%);
+}
+
+.nm2-lattice-field {
+  position: absolute;
+  inset: 0;
+}
+
+.nm2-lattice-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nm2-orbit-field {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+}
+
+.nm2-orbit-field__plate {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  width: min(96vh, 860px);
+  aspect-ratio: 1;
+  transform: rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nm2-orbit-field__ring,
+.nm2-orbit-field__ticks,
+.nm2-orbit-field__path {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.nm2-orbit-field__ring {
+  background-image: var(--nm2-spectrum-conic);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 2.6px), #000 calc(100% - 1px));
+  -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - 2.6px), #000 calc(100% - 1px));
+  animation: nm2-orbit-turn 200s linear infinite;
+}
+
+.nm2-orbit-field__ring--a { opacity: 0.95; }
+.nm2-orbit-field__ring--b { inset: 16%; opacity: 0.7; animation-duration: 140s; animation-direction: reverse; }
+.nm2-orbit-field__ring--c { inset: 33%; opacity: 0.5; animation-duration: 100s; }
+
+.nm2-orbit-field__ticks {
+  inset: 8%;
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    var(--nm2-measure-tick) 0 0.35deg,
+    transparent 0.35deg 2.6deg
+  );
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+  -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+  animation: nm2-orbit-turn 300s linear infinite reverse;
+  opacity: 0.7;
+}
+
+.nm2-orbit-field__path {
+  animation: nm2-orbit-turn 26s linear infinite;
+}
+
+.nm2-orbit-field__path--b {
+  inset: 16%;
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+
+.nm2-orbit-field__node {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--nm2-spectrum-teal);
+}
+
+.nm2-orbit-field__node--small {
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  background: var(--nm2-spectrum-rose);
+}
+
+.nm2-orbit-field__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background-image: var(--nm2-spectrum-conic);
+}
