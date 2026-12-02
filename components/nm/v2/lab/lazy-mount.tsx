@@ -3,10 +3,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /*
- * Mounts children only while the frame is within about one viewport of the
- * screen. Browsers cap live WebGL contexts (~16), so every heavy surface in
- * the explore gallery goes through this and is unmounted on the way out.
+ * Mounts children only while the frame is close to the viewport. Browsers cap
+ * live WebGL contexts (~16), so every heavy surface in the explore gallery
+ * goes through this: it unmounts on the way out and never keeps more than
+ * MAX_LIVE frames alive at once (the oldest one is released first).
  */
+
+const MAX_LIVE = 3;
+const live: (() => void)[] = [];
+
 export function LazyMount({
   children,
   className,
@@ -20,12 +25,29 @@ export function LazyMount({
   useEffect(() => {
     const element = host.current;
     if (!element) return;
+    const release = () => setActive(false);
+    const forget = () => {
+      const index = live.indexOf(release);
+      if (index >= 0) live.splice(index, 1);
+    };
     const observer = new IntersectionObserver(
-      ([entry]) => setActive(entry.isIntersecting),
-      { rootMargin: "100% 0px 100% 0px" },
+      ([entry]) => {
+        forget();
+        if (entry.isIntersecting) {
+          setActive(true);
+          live.push(release);
+          while (live.length > MAX_LIVE) live.shift()?.();
+        } else {
+          setActive(false);
+        }
+      },
+      { rootMargin: "25% 0px 25% 0px" },
     );
     observer.observe(element);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      forget();
+    };
   }, []);
 
   return (

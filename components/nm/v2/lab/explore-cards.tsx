@@ -28,7 +28,7 @@ export function MarkCard({ entry, status }: { entry: LabEntry; status?: string }
       <div className="xp-mark__sizes">
         {MARK_SIZES.map((size) => (
           <figure className="xp-mark__size" key={size} data-size={size}>
-            <Component />
+            <Component idSuffix={`s${size}`} />
             <figcaption className="nm2-label">{size} px</figcaption>
           </figure>
         ))}
@@ -36,19 +36,19 @@ export function MarkCard({ entry, status }: { entry: LabEntry; status?: string }
       <div className="xp-mark__contexts">
         <figure className="xp-mark__context">
           <span className="xp-mark__avatar">
-            <Component />
+            <Component idSuffix="circle" />
           </span>
           <figcaption className="nm2-label">Círculo · 96</figcaption>
         </figure>
         <figure className="xp-mark__context">
           <span className="xp-mark__paper">
-            <Component />
+            <Component idSuffix="paper" />
           </span>
           <figcaption className="nm2-label">Papel</figcaption>
         </figure>
         <figure className="xp-mark__context">
           <span className="xp-mark__mono">
-            <Component mono />
+            <Component mono idSuffix="mono" />
           </span>
           <figcaption className="nm2-label">Monocromo</figcaption>
         </figure>
@@ -64,15 +64,15 @@ export function WordmarkCard({ entry, status }: { entry: LabEntry; status?: stri
       <CardMeta entry={entry} status={status} />
       <div className="xp-wm__row">
         <figure className="xp-wm__cell xp-wm__cell--carbon" data-width="320">
-          <Component />
+          <Component idSuffix="w320" />
           <figcaption className="nm2-label">320 px · carbón</figcaption>
         </figure>
         <figure className="xp-wm__cell xp-wm__cell--carbon" data-width="140">
-          <Component />
+          <Component idSuffix="w140" />
           <figcaption className="nm2-label">140 px · nav</figcaption>
         </figure>
         <figure className="xp-wm__cell xp-wm__cell--paper" data-width="320">
-          <Component />
+          <Component idSuffix="paper" />
           <figcaption className="nm2-label">320 px · papel</figcaption>
         </figure>
       </div>
@@ -95,9 +95,12 @@ export function HeroCard({
   return (
     <article className="xp-card xp-hero" id={entry.id}>
       <CardMeta entry={entry} status={status} />
-      <div className="xp-hero__frame">
+      <div
+        className={entry.surface === "paper" ? "xp-hero__frame xp-hero__frame--paper" : "xp-hero__frame"}
+        data-hero-frame
+      >
         <LazyMount className="xp-hero__art">
-          <Component />
+          <Component words={hero.titleWords} />
         </LazyMount>
         <div className="nm2-hl__shade nm2-hl__shade--soft xp-hero__shade" />
         <div className="nm2-hl__body xp-hero__body">

@@ -31,10 +31,6 @@ const SECTIONS = [
   { id: "archivo", index: "06", title: "Archivo" },
 ] as const;
 
-function Pending() {
-  return <p className="xp-pending">Pendiente</p>;
-}
-
 export default async function ExplorePage({
   params,
 }: {
@@ -68,7 +64,6 @@ export default async function ExplorePage({
         <h2 className="xp__heading">
           <span>01</span> Isotipos
         </h2>
-        {MARKS.length === 0 ? <Pending /> : null}
         <div className="xp__list">
           {MARKS.map((entry) => (
             <MarkCard key={entry.id} entry={entry} />
@@ -80,7 +75,6 @@ export default async function ExplorePage({
         <h2 className="xp__heading">
           <span>02</span> Wordmarks
         </h2>
-        {WORDMARKS.length === 0 ? <Pending /> : null}
         <div className="xp__list">
           {WORDMARKS.map((entry) => (
             <WordmarkCard key={entry.id} entry={entry} />
@@ -92,7 +86,6 @@ export default async function ExplorePage({
         <h2 className="xp__heading">
           <span>03</span> Lockups
         </h2>
-        {LOCKUPS.length === 0 ? <Pending /> : null}
         <div className="xp__list">
           {LOCKUPS.map((entry) => (
             <WordmarkCard key={entry.id} entry={entry} />
@@ -104,7 +97,6 @@ export default async function ExplorePage({
         <h2 className="xp__heading">
           <span>04</span> Heroes
         </h2>
-        {HEROES.length === 0 ? <Pending /> : null}
         <div className="xp__list">
           {HEROES.map((entry) => (
             <HeroCard key={entry.id} entry={entry} lang={lang} hero={hero} />

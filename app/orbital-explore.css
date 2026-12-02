@@ -2,6 +2,7 @@
 
 .xp {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--nm2-section-gap);
   width: min(100% - (2 * var(--nm2-gutter)), 80rem);
   margin-inline: auto;
@@ -51,6 +52,7 @@
 
 .xp__section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   scroll-margin-top: calc(var(--nm2-header-h) + 4rem);
 }
@@ -74,8 +76,7 @@
   font-size: 1.125rem;
 }
 
-.xp__note,
-.xp-pending {
+.xp__note {
   margin: 0;
   color: var(--nm2-muted);
 }
@@ -89,11 +90,13 @@
 
 .xp__list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
 .xp-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   padding: 1.25rem;
   border: 1px solid var(--nm2-rule);
@@ -172,6 +175,7 @@
 .xp-mark__avatar {
   border-radius: 50%;
   background: var(--nm2-bg);
+  outline: 1px solid var(--nm2-rule);
 }
 
 .xp-mark__paper {
@@ -348,3 +352,114 @@
 .xp-tag[data-git="tracked"] { color: var(--nm2-spectrum-teal); }
 .xp-tag[data-git="untracked"] { color: var(--nm2-spectrum-amber); }
 .xp-tag[data-outside] { color: var(--nm2-spectrum-rose); }
+
+/* ---- hero surfaces -------------------------------------------------- */
+
+.xp-surface,
+.xp-vendor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.xp-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.xp-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: color;
+}
+
+.xp-tint--x {
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+  background: linear-gradient(
+    90deg,
+    var(--nm2-spectrum-teal),
+    var(--nm2-spectrum-blue),
+    var(--nm2-spectrum-violet),
+    var(--nm2-spectrum-rose),
+    var(--nm2-spectrum-amber)
+  );
+}
+
+.xp-tint--top {
+  opacity: 0.6;
+  background: linear-gradient(
+    180deg,
+    var(--nm2-spectrum-violet),
+    var(--nm2-spectrum-teal) 38%,
+    transparent 62%
+  );
+}
+
+.xp-hero__frame--paper {
+  --nm2-text: var(--nm2-paper-ink);
+  --nm2-muted: var(--nm2-paper-muted);
+  --nm2-bg: var(--nm2-paper-bg);
+  --nm2-line: var(--nm2-paper-line-control);
+  --nm2-surface: var(--nm2-paper-panel);
+  --nm2-structure: var(--nm2-paper-line-control);
+  --nm2-raised: var(--nm2-paper-raised);
+  --nm2-action: var(--nm2-paper-ink);
+  --nm2-on-action: var(--nm2-paper-bg);
+  --color-primary: var(--nm2-paper-ink);
+  --color-primary-foreground: var(--nm2-paper-bg);
+  color: var(--nm2-paper-ink);
+  background: var(--nm2-paper-bg);
+}
+
+.xp-hero__frame--paper .xp-hero__shade {
+  background: linear-gradient(
+    90deg,
+    var(--nm2-paper-bg) 0%,
+    var(--nm2-paper-bg) 34%,
+    transparent 58%
+  );
+}
+
+.xp-notebook {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.xp-nb-note {
+  font-family: var(--font-mono);
+  cursor: default;
+  pointer-events: auto;
+}
+
+.xp-nb-caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.xp-nb-part {
+  transition: opacity 0.25s ease;
+}
+
+.xp__subheading code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .xp-hero__body .nm2-hl__lede,
+  .xp-hero__body .nm2-hl__actions {
+    display: none;
+  }
+
+  .xp-hero__body .nm2-hl__title {
+    font-size: 1.25rem;
+  }
+}
