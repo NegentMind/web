@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Wordmark, type WordmarkVariant } from "@/components/nm/v2/wordmark";
+import { Wordmark, type WordmarkVariant } from "@/components/nm/v2/lab/wordmarks/round-1-variants";
 import { isLocale } from "@/lib/i18n";
 
 /*

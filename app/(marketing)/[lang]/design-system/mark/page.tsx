@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { ConceptMark, MARK_CONCEPTS } from "@/components/nm/v2/mark-concepts";
-import { SymbolMark } from "@/components/nm/v2/symbol-mark";
+import { ConceptMark, MARK_CONCEPTS } from "@/components/nm/v2/lab/marks/round-1-concepts";
+import { SymbolMark } from "@/components/nm/v2/lab/marks/round-1-symbols";
 import { isLocale } from "@/lib/i18n";
 
 /*

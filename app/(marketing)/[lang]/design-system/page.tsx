@@ -126,6 +126,7 @@ export default async function DesignSystemPage({ params }: MarketingPageProps) {
       <Section className="nm2-page-intro">
         <SectionHeading as="h1" title={g.title} description={g.description} />
         <ActionLink href={`/${lang}/design-system/art`} variant="text">{g.artwork}</ActionLink>
+        <ActionLink href={`/${lang}/design-system/explore`} variant="text">Explorar identidad</ActionLink>
       </Section>
 
       {/* ---- foundations -------------------------------------------------- */}

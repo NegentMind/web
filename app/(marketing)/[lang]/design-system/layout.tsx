@@ -1,5 +1,6 @@
 import "@/app/orbital-gallery.css";
 import "@/app/orbital-ext.css";
+import "@/app/orbital-explore.css";
 
 /*
  * Dev-only gallery styles. Kept out of orbital.css so the public bundle
