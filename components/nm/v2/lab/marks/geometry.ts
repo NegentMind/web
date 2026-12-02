@@ -1,4 +1,5 @@
-import { n2, roundedPoly, type Prim, type Scene } from "../scene";
+import { n2, type Prim, type Scene } from "../scene";
+import { ARCO_DOT, ARCO_PATH, ARCO_STROKE } from "../../arco";
 
 /*
  * Round 2 isotipos: the single geometry source. scene-svg.tsx renders these in
@@ -8,26 +9,15 @@ import { n2, roundedPoly, type Prim, type Scene } from "../scene";
  */
 
 export type MarkId =
-  | "I-01"
   | "I-02"
-  | "I-03"
   | "I-04"
   | "I-05"
   | "I-06"
   | "I-07"
-  | "I-08"
-  | "I-09"
-  | "I-10";
+  | "I-08";
 
 const VIEW: Scene["viewBox"] = [0, 0, 64, 64];
 const PHI = 1.618033988749895;
-
-/** Ink bounding boxes (x0, y0, x1, y1) for the marks that lockups reuse. */
-export const MARK_INK: Partial<Record<MarkId, readonly [number, number, number, number]>> = {
-  "I-01": [8.4, 8.4, 56.4, 56.4],
-  "I-02": [10, 7, 54, 58],
-  "I-07": [4.5, 4.5, 59.5, 59.5],
-};
 
 const mark = (id: MarkId, title: string, prims: Prim[]): Scene => ({
   id,
@@ -36,58 +26,12 @@ const mark = (id: MarkId, title: string, prims: Prim[]): Scene => ({
   prims,
 });
 
-/* ---- I-01 Emergencia ---------------------------------------------------- */
-
-const GRID = [12, 22, 32, 42, 52] as const;
-const LETTER_CELLS = new Set([
-  "0,1", "0,2", "0,3", "0,4",
-  "1,0", "2,0",
-  "3,1", "3,2", "3,3", "3,4",
-]);
-const JITTER: readonly (readonly [number, number])[] = [
-  [-1.8, 1.2], [2.1, -0.9], [-0.6, -2.3], [1.4, 2.0], [-2.4, -0.4], [0.8, 1.7], [2.3, 1.1],
-  [-1.1, 2.4], [1.9, -1.6], [-2.0, 0.9], [0.3, -2.1], [-1.5, -1.3], [2.2, 0.2], [-0.9, 1.8],
-];
-
-function emergencia(): Scene {
-  const prims: Prim[] = [];
-  let noise = 0;
-  for (let col = 0; col < 5; col += 1) {
-    for (let row = 0; row < 5; row += 1) {
-      const key = `${col},${row}`;
-      if (col === 4 && row === 4) continue;
-      const cx = GRID[col];
-      const cy = GRID[row];
-      if (LETTER_CELLS.has(key)) {
-        prims.push({ k: "circle", cx, cy, r: 3.6, fill: "ink" });
-      } else {
-        const [dx, dy] = JITTER[noise % JITTER.length];
-        noise += 1;
-        prims.push({ k: "circle", cx: cx + dx, cy: cy + dy, r: 1.25, fill: "ink", opacity: 0.3 });
-      }
-    }
-  }
-  prims.push({ k: "circle", cx: 52, cy: 52, r: 4.4, fill: "spectrum" });
-  return mark("I-01", "Emergencia", prims);
-}
-
 /* ---- I-02 Arco ---------------------------------------------------------- */
 
 function arco(): Scene {
   return mark("I-02", "Arco", [
-    { k: "path", d: "M15 53V29A17 17 0 0 1 49 29V53", stroke: "ink", sw: 10 },
-    { k: "circle", cx: 32, cy: 43, r: 6.2, fill: "spectrum" },
-  ]);
-}
-
-/* ---- I-03 Holón recursivo ----------------------------------------------- */
-
-function holon(): Scene {
-  return mark("I-03", "Holón recursivo", [
-    { k: "rect", x: 8, y: 8, w: 48, h: 48, rx: 13, stroke: "ink", sw: 5 },
-    { k: "rect", x: 26.5, y: 26.5, w: 23, h: 23, rx: 7, stroke: "ink", sw: 4 },
-    { k: "rect", x: 33, y: 33, w: 11, h: 11, rx: 3.5, stroke: "ink", sw: 3 },
-    { k: "circle", cx: 38.5, cy: 38.5, r: 2.6, fill: "spectrum" },
+    { k: "path", d: ARCO_PATH, stroke: "ink", sw: ARCO_STROKE },
+    { k: "circle", ...ARCO_DOT, fill: "spectrum" },
   ]);
 }
 
@@ -287,47 +231,13 @@ function ciclo(): Scene {
   ]);
 }
 
-/* ---- I-09 Pliegue ------------------------------------------------------- */
-
-function pliegue(): Scene {
-  return mark("I-09", "Pliegue", [
-    {
-      k: "path",
-      d: roundedPoly([[8, 8], [38, 8], [56, 26], [56, 56], [8, 56]], [10, 2, 2, 10, 10]),
-      fill: "ink",
-    },
-    {
-      k: "path",
-      d: roundedPoly([[38, 8], [38, 26], [56, 26]], 2),
-      fill: "spectrum",
-      gx: [38, 56],
-      stroke: "ground",
-      sw: 1,
-    },
-  ]);
-}
-
-/* ---- I-10 Plomada ------------------------------------------------------- */
-
-function plomada(): Scene {
-  return mark("I-10", "Plomada", [
-    { k: "path", d: "M20 12H44", stroke: "ink", sw: 6 },
-    { k: "path", d: "M32 12V38", stroke: "ink", sw: 3 },
-    { k: "circle", cx: 32, cy: 46, r: 9.6, fill: "spectrum" },
-  ]);
-}
-
 export const MARK_SCENES: Record<MarkId, () => Scene> = {
-  "I-01": emergencia,
   "I-02": arco,
-  "I-03": holon,
   "I-04": contexto,
   "I-05": convergencia,
   "I-06": nm,
   "I-07": registro,
   "I-08": ciclo,
-  "I-09": pliegue,
-  "I-10": plomada,
 };
 
 export const MARK_IDS = Object.keys(MARK_SCENES) as MarkId[];

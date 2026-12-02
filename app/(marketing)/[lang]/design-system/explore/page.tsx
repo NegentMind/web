@@ -7,11 +7,7 @@ import {
   formatKb,
 } from "@/components/nm/v2/lab/explore-cards";
 import { scanArchive } from "@/components/nm/v2/lab/archive-scan";
-import {
-  PREVIOUS_HEROES,
-  PREVIOUS_MARKS,
-  PREVIOUS_WORDMARKS,
-} from "@/components/nm/v2/lab/previous-rounds";
+import { PREVIOUS_HEROES } from "@/components/nm/v2/lab/previous-rounds";
 import { HEROES, LOCKUPS, MARKS, WORDMARKS } from "@/components/nm/v2/lab/registry";
 import { getSiteCopy } from "@/lib/content";
 import { isLocale } from "@/lib/i18n";
@@ -108,18 +104,6 @@ export default async function ExplorePage({
         <h2 className="xp__heading">
           <span>05</span> Rondas anteriores
         </h2>
-        <h3 className="xp__subheading">Isotipos · {PREVIOUS_MARKS.length}</h3>
-        <div className="xp__list">
-          {PREVIOUS_MARKS.map((entry) => (
-            <MarkCard key={entry.id} entry={entry} status="Rechazada" />
-          ))}
-        </div>
-        <h3 className="xp__subheading">Wordmarks · {PREVIOUS_WORDMARKS.length}</h3>
-        <div className="xp__list">
-          {PREVIOUS_WORDMARKS.map((entry) => (
-            <WordmarkCard key={entry.id} entry={entry} status="Rechazada" />
-          ))}
-        </div>
         <h3 className="xp__subheading">Heroes · {PREVIOUS_HEROES.length}</h3>
         <div className="xp__list">
           {PREVIOUS_HEROES.map((entry) => (

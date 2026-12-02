@@ -43,78 +43,7 @@ export const X_HEIGHT = 500;
 export const CAP_HEIGHT = 700;
 export const WORD_SPACE = 0.55 * X_HEIGHT;
 
-const R = 260;
-const BOWL: readonly Cmd[] = [M(2 * R, 250), A(R, R, 1, 1, 0, 250), A(R, R, 1, 1, 2 * R, 250)];
-
 const deg = (value: number) => (value * Math.PI) / 180;
-
-export const LOWER: Record<string, Glyph> = {
-  n: {
-    cmds: [M(0, 0), L(0, 500), M(0, 310), A(200, 200, 0, 0, 400, 310), L(400, 0)],
-    xmin: 0,
-    xmax: 400,
-    round: false,
-    top: 510,
-    bottom: 0,
-  },
-  m: {
-    cmds: [
-      M(0, 0), L(0, 500),
-      M(0, 340), A(170, 170, 0, 0, 340, 340), L(340, 0),
-      M(340, 340), A(170, 170, 0, 0, 680, 340), L(680, 0),
-    ],
-    xmin: 0,
-    xmax: 680,
-    round: false,
-    top: 510,
-    bottom: 0,
-  },
-  e: {
-    cmds: [
-      M(0, 260),
-      L(519.8, 260),
-      A(R, R, 1, 1, R + R * Math.cos(deg(40)), 250 - R * Math.sin(deg(40))),
-    ],
-    xmin: 0,
-    xmax: 2 * R,
-    round: true,
-    top: 510,
-    bottom: -10,
-  },
-  g: {
-    cmds: [...BOWL, M(2 * R, 500), L(2 * R, -60), A(160, 160, 0, 0, 2 * R - 160, -220), L(270, -220)],
-    xmin: 0,
-    xmax: 2 * R,
-    round: true,
-    top: 510,
-    bottom: -220,
-  },
-  t: {
-    cmds: [M(140, 640), L(140, 160), A(160, 160, 0, 1, 300, 0), L(370, 0), M(0, 500), L(330, 500)],
-    xmin: 0,
-    xmax: 370,
-    round: false,
-    top: 640,
-    bottom: 0,
-  },
-  i: {
-    cmds: [M(0, 0), L(0, 500)],
-    xmin: 0,
-    xmax: 0,
-    round: false,
-    top: 500,
-    bottom: 0,
-    dot: 0,
-  },
-  d: {
-    cmds: [...BOWL, M(2 * R, 720), L(2 * R, 0)],
-    xmin: 0,
-    xmax: 2 * R,
-    round: true,
-    top: 720,
-    bottom: -10,
-  },
-};
 
 const GCX = 310;
 const G_START = deg(38);
@@ -185,7 +114,6 @@ export const CAPS: Record<string, Glyph> = {
 /** Optical kerning (units on the 1000 em; negative tightens). */
 export const KERNING: Record<string, number> = {
   NE: -10, EG: -40, GE: -10, EN: -10, NT: -20, MI: 0, IN: 0, ND: 0, TM: -20,
-  ne: -20, eg: -20, ge: -20, en: -20, nt: -10, mi: 0, in: 0, nd: -10, tm: -10,
 };
 
 const f = (value: number) => String(Math.round(value * 100) / 100);
@@ -230,7 +158,7 @@ export type LayoutOptions = {
 };
 
 export function layoutWord(text: string, options: LayoutOptions): Layout {
-  const { sw, sx = 1, tracking = 0, table = { ...LOWER, ...CAPS }, wordSpace = WORD_SPACE } = options;
+  const { sw, sx = 1, tracking = 0, table = CAPS, wordSpace = WORD_SPACE } = options;
   const glyphs: PlacedGlyph[] = [];
   let pen = 0;
   let previous = "";
@@ -264,89 +192,6 @@ export function layoutWord(text: string, options: LayoutOptions): Layout {
     sw,
   };
 }
-
-/** Tittle of the i: centre and radius for a stroke width. */
-export function tittle(sw: number): { cy: number; r: number } {
-  const r = 0.62 * sw;
-  return { cy: X_HEIGHT + sw / 2 + 80 + r, r };
-}
-
-/* ---- W-03 stencil caps (stroke 90, butt caps, 45-unit breaks) -------------
- * Coordinates are literal for stroke 90 and a 45 gap: every stroke end that
- * would touch another stroke is pulled back so the ink clears it by 45. */
-
-export const STENCIL_SW = 90;
-
-export const STENCIL: Record<string, Glyph> = {
-  N: {
-    cmds: [
-      M(0, 0), L(0, 700),
-      M(126.1, 530.2), L(393.9, 169.7),
-      M(520, 0), L(520, 700),
-    ],
-    xmin: 0,
-    xmax: 520,
-    round: false,
-    top: 655,
-    bottom: 45,
-  },
-  E: {
-    cmds: [M(0, 0), L(0, 700), M(90, 655), L(420, 655), M(90, 350), L(360, 350), M(90, 45), L(420, 45)],
-    xmin: 0,
-    xmax: 375,
-    round: false,
-    top: 655,
-    bottom: 45,
-  },
-  G: {
-    cmds: [
-      M(345 + 300 * Math.cos(deg(35)), 350 + 305 * Math.sin(deg(35))),
-      A(300, 305, 1, 1, 345 + 300 * Math.cos(deg(-18)), 350 + 305 * Math.sin(deg(-18))),
-      M(350, 350), L(560, 350),
-    ],
-    xmin: 45,
-    xmax: 645,
-    round: true,
-    top: 655,
-    bottom: 45,
-  },
-  T: {
-    cmds: [M(0, 655), L(560, 655), M(280, 565), L(280, 0)],
-    xmin: 45,
-    xmax: 515,
-    round: false,
-    top: 655,
-    bottom: 45,
-  },
-  M: {
-    cmds: [
-      M(0, 0), L(0, 700),
-      M(123.3, 564.3), L(350, 315), L(576.7, 564.3),
-      M(700, 0), L(700, 700),
-    ],
-    xmin: 0,
-    xmax: 700,
-    round: false,
-    top: 655,
-    bottom: 45,
-  },
-  I: {
-    cmds: [M(0, 0), L(0, 700)],
-    xmin: 0,
-    xmax: 0,
-    round: false,
-    top: 655,
-    bottom: 45,
-  },
-  D: {
-    cmds: [M(0, 0), L(0, 700), M(90, 655), L(200, 655), A(320, 305, 0, 0, 200, 45), L(90, 45)],
-    xmin: 0,
-    xmax: 520,
-    round: true,
-    top: 655,
-    bottom: 45,
-  },
-};
 
 /* ---- W-09 dot-matrix caps (5 x 7 bitmaps) ------------------------------ */
 

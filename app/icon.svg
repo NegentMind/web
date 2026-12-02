@@ -8,9 +8,9 @@
   </defs>
   <rect width="64" height="64" rx="15.4" fill="url(#carbon)"/>
   <rect x="0.5" y="0.5" width="63" height="63" rx="14.9" fill="none" stroke="#F1F3F5" stroke-opacity="0.07"/>
-  <svg x="8.8" y="9.6" width="46.4" height="44.8" viewBox="84 87 234 226" color="#F1F3F5">
+  <svg x="4" y="4" width="56" height="56" viewBox="0 0 64 64" color="#F1F3F5">
     <defs>
-      <linearGradient id="icon-dot-spectrum" gradientUnits="userSpaceOnUse" x1="261" x2="315" y1="283" y2="283">
+      <linearGradient id="icon-dot-spectrum" gradientUnits="userSpaceOnUse" x1="25.8" x2="38.2" y1="43" y2="43">
         <stop offset="0" stop-color="#5BADA0"/>
         <stop offset=".25" stop-color="#465DCF"/>
         <stop offset=".5" stop-color="#965CCB"/>
@@ -18,8 +18,7 @@
         <stop offset="1" stop-color="#D9A45E"/>
       </linearGradient>
     </defs>
-    <path d="M110,283 L110,113" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round"/>
-    <path d="M110,173 A60,60 0 0 1 230,173 L230,283" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="288" cy="283" r="26.5" fill="url(#icon-dot-spectrum)"/>
+    <path d="M15 53V29A17 17 0 0 1 49 29V53" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="43" r="6.2" fill="url(#icon-dot-spectrum)"/>
   </svg>
 </svg>

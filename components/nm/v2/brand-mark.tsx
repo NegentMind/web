@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { ARCO_DOT, ARCO_PATH, ARCO_STROKE } from "@/components/nm/v2/arco";
 
 /*
  * Brand marks.
@@ -12,8 +13,7 @@ import { useId } from "react";
  * The closing dot is not punctuation: it is the brand's registration dot and
  * it is the only place where the spectrum appears inside the lockup.
  *
- * Symbol «n.»: original vector geometry approved in os/brand/x/avatar-n.svg
- * (frozen). Never replace it with type.
+ * Symbol: Arco, shared with the exploration gallery.
  */
 type BrandMarkProps = {
   variant?: "wordmark" | "symbol";
@@ -44,10 +44,10 @@ function SymbolMark() {
         <linearGradient
           id={gradientId}
           gradientUnits="userSpaceOnUse"
-          x1={261}
-          x2={315}
-          y1={283}
-          y2={283}
+          x1={ARCO_DOT.cx - ARCO_DOT.r}
+          x2={ARCO_DOT.cx + ARCO_DOT.r}
+          y1={ARCO_DOT.cy}
+          y2={ARCO_DOT.cy}
         >
           <stop offset="0" className="nm2-brandmark__stop--teal" />
           <stop offset="0.25" className="nm2-brandmark__stop--blue" />
@@ -56,11 +56,8 @@ function SymbolMark() {
           <stop offset="1" className="nm2-brandmark__stop--amber" />
         </linearGradient>
       </defs>
-      <g fill="none" stroke="currentColor" strokeWidth={46} strokeLinecap="round" strokeLinejoin="round">
-        <path d="M110,283 L110,113" />
-        <path d="M110,173 A60,60 0 0 1 230,173 L230,283" />
-      </g>
-      <circle cx={288} cy={283} r={26.5} fill={`url(#${gradientId})`} />
+      <path d={ARCO_PATH} fill="none" stroke="currentColor" strokeWidth={ARCO_STROKE} strokeLinecap="round" strokeLinejoin="round" />
+      <circle {...ARCO_DOT} fill={`url(#${gradientId})`} />
     </>
   );
 }
@@ -75,7 +72,7 @@ export function BrandMark({
   }
   return (
     <svg
-      viewBox="84 87 234 226"
+      viewBox="0 0 64 64"
       className={["nm2-brandmark", className].filter(Boolean).join(" ")}
       role={decorative ? undefined : "img"}
       aria-label={decorative ? undefined : "NEGENT MIND"}
