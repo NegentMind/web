@@ -75,45 +75,45 @@ la capa interna, no hex nuevos en el markup.
 
 ## Tipografía y geometría
 
-Orbital nació como **lettering SVG original**; desde 2026-11 existe además
-**Orbital Display v0.4.1**, una fuente real compilada desde la misma
-geometría (`../os/brand/assets/orbital/font/`: `orbital-display.ttf/.woff2`,
-`build-font.py`, proofs) y **servida en la web como font-face real**
-(`next/font/local` en `lib/fonts.ts` → `--font-orbital-display` en
-`<html>`, alias `--font-orbital` en `@theme`; archivo en
-`public/fonts/orbital-display.woff2`, byte a byte el export v0.4.1).
+Tres familias, tres registros (decidido 2026-12-01): **serif = argumento,
+sans = estructura, mono = medición**. La separación es estructural, no
+estilística: un número en serif o una frase en mono son errores de registro.
 
-**Alcance de la fuente (decidido 2026-12-01).** Orbital es lettering de
-marca: wordmark SVG y, solo como experimento, el toggle del TransitionLab
-(`<html data-headings="orbital">`). El sitio publicado lleva los titulares
-en **Outfit** (`data-headings="sans"`), conforme a Notion · Marca: «Orbital
-es lettering SVG propio para logo/wordmark. Títulos Outfit; texto DM Sans;
-JetBrains Mono solo para código e identificadores técnicos». Dos motivos
-técnicos: la fuente no cubre dígitos (caían a Outfit y rompían el ritmo) y
-su tracking `0.12em` en mayúsculas leía como lockup, no como titular.
-`lib/fonts.ts` exporta `fontVarsV2` para el root layout de marketing.
+- **IBM Plex Sans** (`--font-plex-sans`, variable 100–700, 46 KB): titulares,
+  navegación, controles, estados y el wordmark.
+- **Source Serif 4** (`--font-source-serif`, instancias 400/600, 48+52 KB):
+  prosa — párrafos, ledes, descripciones, FAQ.
+- **JetBrains Mono** (`--font-jetbrains-mono`, 31 KB): rutas, índices,
+  etiquetas de diagrama y código.
 
-Cobertura de la fuente (93 glifos, leídos del `cmap` del woff2 servido):
-A–Z, a–z, espacio, 20 signos de puntuación y los 18 diacríticos ES
-(`Á É Í Ó Ú Ý Ñ Ü Ç` + minúsculas) —**sin dígitos**. Los dígitos caen a
-Outfit por la pila de `font-family`. El antiguo mapa SVG de glifos
-(`nm/v2/orbital-glyphs.tsx`) se retiró: la fuente es la única vía para los
-glifos que cubre.
+El split se implementa en `app/orbital.css`: `.nm2-site` hereda el serif y
+una regla `:where(button, input, select, textarea, summary, nav, label, …)`
+devuelve el sans a la interfaz con especificidad cero, de modo que cualquier
+componente puede fijar su registro sin guerra de selectores.
+
+Orbital Display v0.4.1 sigue servida como font-face real
+(`next/font/local` → `--font-orbital-display`, alias `--font-orbital`) pero
+su alcance es ahora: geometría del símbolo «n.», experimento del
+TransitionLab (`<html data-headings="orbital">`) y material de estudio. El
+wordmark publicado se compone en Plex Sans con el punto de cierre espectral
+(`.nm2-wordmark`), no con paths SVG. Cobertura de la fuente: 93 glifos
+(A–Z, a–z, puntuación, diacríticos ES) — **sin dígitos**; los dígitos caen a
+Plex Sans por la pila. `lib/fonts.ts` exporta `fontVarsV2` para el root
+layout de marketing.
 
 Regla de nombre: la organización se escribe **NEGENT MIND en mayúsculas**
-en copy y documentación pública; el wordmark SVG ya la dibuja así.
+en copy y documentación pública; el wordmark ya la compone así.
 
 | Rol | Fuente | Uso implementado |
 |---|---|---|
-| Marca | Orbital Display (`--font-orbital-display`) | Wordmark SVG y el experimento `data-headings="orbital"` del lab; nunca interfaz ni texto corrido |
-| Títulos | Outfit (`--font-heading`) | Todos los titulares del sitio; hero `clamp(3rem, min(5.7vw, 8svh), 5.5rem)`, sentence case, tracking `-0.035em` |
-| Texto / UI | DM Sans (`--font-body`, `--font-sans`) | Body `1rem / 1.6`; lede `1.0625rem / 1.65` |
-| Código / metadatos | JetBrains Mono (`--font-mono`) | Código/identificadores y micro-etiquetas técnicas (`.nm2-label`: `--nm2-label-size` `0.6875rem`, tracking `--nm2-label-track` `0.08em`, cifras tabulares, sin forzar caja para no alterar rutas) |
+| Títulos / UI | IBM Plex Sans (`--font-heading`, `--font-sans`) | Todos los titulares; hero `clamp(3rem, min(5.7vw, 8svh), 5.5rem)`, sentence case, tracking `-0.035em`; navegación, controles, estados y wordmark |
+| Prosa | Source Serif 4 (`--font-body`, `--font-serif`) | Body `1rem / 1.65`; lede `1.0625rem / 1.65`; descripciones y FAQ |
+| Medición | JetBrains Mono (`--font-mono`) | Rutas, índices, etiquetas de diagrama y código (`.nm2-label`: `--nm2-label-size` `0.6875rem`, tracking `--nm2-label-track` `0.08em`, cifras tabulares, sin forzar caja para no alterar rutas) |
+| Marca (experimento) | Orbital Display (`--font-orbital-display`) | Símbolo «n.», `data-headings="orbital"` del lab; nunca interfaz ni texto corrido |
 
-Los títulos van en sentence case, tracking ajustado y líneas equilibradas.
-La lectura técnica no viene del ancho de letra sino de la mono en los
-metadatos, de las cifras tabulares (`font-variant-numeric`) y de la retícula
-descrita más abajo.
+La lectura editorial viene del serif en la prosa y del tracking ajustado en
+los títulos; la lectura técnica, de la mono en los metadatos, de las cifras
+tabulares (`font-variant-numeric`) y de la retícula descrita más abajo.
 Las medidas adaptativas concretas están extraídas en `DESIGN.md`.
 
 | Token | Valor |
@@ -153,17 +153,24 @@ Radios y tokens de layout tienen su fuente en `app/orbital.css`;
 por defecto** (ancho completo, sin radio); el atributo
 `data-fullbleed="false"` —que solo el TransitionLab escribe— recupera el
 marco fluido `calc(100% - 2 * var(--nm2-frame-gap))` para comparación.
-La superficie del hero es un **campo medido** dibujado en CSS
+La superficie del hero es una **placa orbital** dibujada en CSS
 (`hero-background.tsx`): base carbón, retícula de reglas 24/120 px
 (`--nm2-grid-minor`, `--nm2-grid-major`), marco con reglilla de ticks
-(`--nm2-measure-inset`, `--nm2-measure-rule`, `--nm2-measure-tick`) y la
-franja de calibración de seis tonos en el borde inferior. Sin WebGL y sin
-póster: el `h1` es el LCP. El warp fluido de Paper Shaders sigue disponible
-donde el arte es el sujeto (`design-system/art`, `art-mount.tsx`), no el
-fondo. El wordmark Orbital sobresale intencionadamente del borde inferior
+(`--nm2-measure-inset`, `--nm2-measure-rule`, `--nm2-measure-tick`), franja
+de calibración de seis tonos y el **espectro como astrolabio** (`spectral-plate.tsx`): tres
+anillos concéntricos con `--nm2-spectrum-conic`, bezel de ticks en plata y
+núcleo de registro, sobre un lavado espectral por debajo del 20%. La tarjeta
+de invitación de home monta la misma placa, de modo que el material
+policromático tiene una sola gramática entre superficies. Los anillos giran
+(130–340 s) y el grupo deriva ±18 px con el puntero; ambas cosas mueren con
+el contrato global de movimiento reducido. Sin WebGL y sin póster: el `h1`
+es el LCP. El warp fluido de Paper Shaders sigue disponible donde el arte es
+el sujeto (`design-system/art`, `art-mount.tsx`), no el fondo. El wordmark
+sobresale intencionadamente del borde inferior en escritorio
 (`--nm2-hero-sign-h` / `--nm2-hero-sign-out` / `--nm2-hero-sign-reserved`
-reservan la parte colgante para no cortarla) y la palabra rotativa va en
-Outfit mayúsculas con tinta espectral vía `--nm2-rotor-ink`. El hero
+reservan la parte colgante) y se compone en Plex Sans; bajo 768 px deja de
+straddle para que el pliegue no lo corte. La palabra rotativa va en la fuente
+de títulos, mayúsculas, con tinta espectral vía `--nm2-rotor-ink`. El hero
 reserva 104px para la navegación superpuesta y puede crecer en móvil o zoom.
 `app/orbital-shell.css` define la barra flotante a ancho de marco y el layout
 asimétrico de `PageHero`, con altura mínima `clamp(560px, 86svh, 960px)`

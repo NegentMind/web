@@ -421,7 +421,7 @@ export const en = {
     brand: "Wordmark and symbol",
     type: "Type and reading hierarchy",
     typeSample: "Infrastructure around the model.",
-    bodySample: "Outfit carries the headings. DM Sans carries the explanation. Monospace is reserved for actual technical identifiers.",
+    bodySample: "IBM Plex Sans carries the headings and the interface. Source Serif 4 carries the explanation. Monospace is reserved for actual technical identifiers.",
     neutrals: "Carbon and silver",
     spectrum: "Expressive spectrum",
     surfaces: "Surfaces",
@@ -449,7 +449,7 @@ export const en = {
       "Real mounts at fixed dimensions. Canvases only run inside the viewport and every piece honors the site's motion preference.",
     demosHeadings: "Animated headings",
     demosHeadingsNote:
-      "The same phrase through all four entrance effects. Orbital Display ink by default; the transition lab can switch it to Outfit.",
+      "The same phrase through all four entrance effects. Title face by default; the transition lab can switch it to Orbital Display.",
     demosFields: "Ambient fields",
     demosBands: "Transition bands",
     demosInstruments: "Instruments and plates",

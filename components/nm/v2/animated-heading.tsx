@@ -46,7 +46,7 @@ export function AnimatedHeading({
   const { canAnimate } = useSiteMotion();
   // The TransitionLab composition toggles override the call-site rendering:
   // `orbital` switches the same word split between the Orbital Display
-  // face and Outfit; `heading` only swaps which entrance effect plays.
+  // face and the title face; `heading` only swaps which entrance effect plays.
   const lab = useCompositionLabConfig();
   const labEffect = lab?.heading;
   const effective = labEffect ?? effect;
@@ -159,10 +159,10 @@ export function AnimatedHeading({
     };
   }, [animate, canAnimate, effective, inView, scope]);
 
-  // Headings ship in Outfit (the approved title face). The lab's
+  // Headings ship in the title face (IBM Plex Sans). The lab's
   // "Titulares Orbital" experiment renders the same word split in the
   // compiled Orbital Display lettering (nm2-animated-heading--orbital).
-  // Accessibility: Outfit mode hides the animated span and exposes a stable
+  // Accessibility: the shipped mode hides the animated span and exposes a stable
   // sr-only copy. Orbital mode exposes the words as real text, EXCEPT under
   // the decode effect — that one rewrites the glyphs of the real node for
   // ~1.1 s, so the animated span is hidden and an sr-only copy carries the

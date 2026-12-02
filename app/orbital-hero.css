@@ -77,7 +77,7 @@
   grid-column: 1 / -1;
   max-width: 14ch;
   margin: 0;
-  font-family: var(--font-heading, var(--font-outfit)), sans-serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: clamp(3rem, min(5.7vw, 8svh), 5.5rem);
   font-weight: 450;
   line-height: 1.025;
@@ -90,9 +90,9 @@
    joins the rotating word in the real face — positive tracking and
    regular weight, since the bevel skeleton reads wide and light. The
    lab's "Titulares sans" toggle drops data-headings and this rule no
-   longer applies, restoring Outfit above. */
+   longer applies, restoring the title face above. */
 html[data-headings="orbital"] .nm2-hero__title {
-  font-family: var(--font-orbital-display), var(--font-outfit), system-ui, sans-serif;
+  font-family: var(--font-orbital-display), var(--font-plex-sans), system-ui, sans-serif;
   font-weight: 400;
   letter-spacing: 0.02em;
 }
@@ -110,11 +110,11 @@ html[data-headings="orbital"] .nm2-hero__title {
   text-wrap: pretty;
 }
 
-/* Rotating word inside the hero title. Same face as the fixed line (Outfit,
-   the approved title face) so the h1 never mixes two widths; the technical
-   read comes from uppercase + tracking + tabular figures, and the ink
-   cycles through the approved spectrum via --nm2-rotor-ink. Decorative —
-   the h1 carries the full accessible text. */
+/* Rotating word inside the hero title. Same face as the fixed line, so the
+   h1 never mixes two widths; the technical read comes from uppercase +
+   tracking + tabular figures, and the ink cycles through the approved
+   spectrum via --nm2-rotor-ink. Decorative — the h1 carries the full
+   accessible text. */
 .nm2-rotating-word {
   /* Grid stacking is what actually overlaps the AnimatePresence pair:
      the entering word shares the slot instead of rendering below it.
@@ -207,21 +207,17 @@ html[data-headings="orbital"] .nm2-hero__title {
   mix-blend-mode: difference;
 }
 
+/* Set as type (2026-12-01): the lockup follows the title face, so its size
+   is a font-size instead of a width. The em scale is tuned to span the frame
+   at every breakpoint, and the downward translate reproduces the straddle. */
 .nm2-hero__signature .nm2-hero__wordmark {
   position: absolute;
   left: 50%;
-  bottom: calc(var(--nm2-hero-sign-h) * var(--nm2-hero-sign-out) * -1);
-  display: block;
-  /* Span the signature slot, capped at the designed height: on narrower
-     viewports the whole lettering scales down in ratio instead of the
-     frame's overflow clip eating the first glyph ("EGENT MIND" at
-     1440px, "ENT M" at 390px). The bottom edge stays anchored, so the
-     straddle math above is untouched. */
-  width: 100%;
-  height: auto;
-  max-height: var(--nm2-hero-sign-h);
-  overflow: visible;
-  transform: translateX(-50%);
+  bottom: 0;
+  transform: translate(-50%, 32%);
+  font-size: clamp(2rem, 11.5vw, 10.6rem);
+  letter-spacing: 0.005em;
+  line-height: 1;
   color: rgb(255 255 255);
 }
 
@@ -229,6 +225,7 @@ html[data-headings="orbital"] .nm2-hero__title {
 .nm2-hero-art__warp,
 .nm2-hero-art__grain,
 .nm2-hero-art__shade,
+.nm2-hero-art__wash,
 .nm2-measure__grid,
 .nm2-measure__frame,
 .nm2-measure__spectrum {
@@ -239,7 +236,7 @@ html[data-headings="orbital"] .nm2-hero__title {
 
 /* Measured field. Carbon base with one quiet radial lift in the upper-left
    so the plate is not a flat black rectangle; the structure comes from the
-   rule grid and the ruler frame, not from a gradient wash. */
+   rule grid and the ruler frame, the colour from the orbital plate. */
 .nm2-hero-art {
   overflow: hidden;
   z-index: 0;
@@ -247,6 +244,126 @@ html[data-headings="orbital"] .nm2-hero__title {
   background:
     radial-gradient(90% 70% at 16% 0%, rgb(28 34 42 / 78%) 0%, transparent 62%),
     #040506;
+}
+
+/* Spectral wash: the three primaries of the ring, held under 20% so the
+   plate gains colour temperature without becoming a gradient background. */
+.nm2-hero-art__wash {
+  inset: -12%;
+  background:
+    radial-gradient(44% 50% at 76% 32%, rgb(91 173 160 / 18%), transparent 72%),
+    radial-gradient(40% 46% at 94% 62%, rgb(150 92 203 / 16%), transparent 74%),
+    radial-gradient(38% 42% at 56% 10%, rgb(70 93 207 / 14%), transparent 76%),
+    radial-gradient(34% 40% at 70% 86%, rgb(220 94 137 / 10%), transparent 78%);
+}
+
+/* Orbital plate: concentric spectral rings, a tick bezel and the
+   registration core. Right-of-centre, bleeding past the frame; the group
+   drifts against the pointer through --nm2-orbit-x/y (set by JS). */
+/* Spectral plate: the shared ring system. Consumers own placement; this
+   owns the square geometry and the layering. */
+.nm2-spectral {
+  position: relative;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+/* Hero placement: right-of-centre, bleeding past the frame. The group
+   drifts against the pointer through --nm2-orbit-x/y (set by JS). */
+.nm2-hero-orbit {
+  --nm2-orbit-x: 0px;
+  --nm2-orbit-y: 0px;
+  position: absolute;
+  top: 52%;
+  right: clamp(-260px, -14vw, -72px);
+  width: min(90vh, 760px);
+  transform: translate(var(--nm2-orbit-x), calc(-50% + var(--nm2-orbit-y)));
+}
+
+.nm2-spectral__ring,
+.nm2-spectral__ticks {
+  position: absolute;
+  border-radius: 50%;
+  background-image: var(--nm2-spectrum-conic);
+  animation: nm2-orbit-turn 220s linear infinite;
+}
+
+/* A ring is the conic ramp clipped to a 1.5 px annulus: `closest-side`
+   puts 100% of the mask ray on the box edge. */
+.nm2-spectral__ring {
+  mask-image: radial-gradient(
+    closest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1px)
+  );
+  -webkit-mask-image: radial-gradient(
+    closest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1px)
+  );
+}
+
+.nm2-spectral__ring--outer {
+  inset: 0;
+  opacity: 1;
+}
+
+.nm2-spectral__ring--mid {
+  inset: 14%;
+  opacity: 0.7;
+  animation-duration: 170s;
+  animation-direction: reverse;
+}
+
+.nm2-spectral__ring--inner {
+  inset: 29%;
+  opacity: 0.48;
+  animation-duration: 130s;
+}
+
+/* Tick bezel: 0.35° marks every 2.5° in silver, not in colour — the scale
+   stays neutral, the rings carry the spectrum. */
+.nm2-spectral__ticks {
+  inset: 7%;
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    var(--nm2-measure-tick) 0 0.35deg,
+    transparent 0.35deg 2.5deg
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    transparent calc(100% - 9px),
+    #000 calc(100% - 8px)
+  );
+  -webkit-mask-image: radial-gradient(
+    closest-side,
+    transparent calc(100% - 9px),
+    #000 calc(100% - 8px)
+  );
+  animation-duration: 340s;
+  animation-direction: reverse;
+  opacity: 0.75;
+}
+
+/* Registration core: the same dot that closes the wordmark. */
+.nm2-spectral__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background-image: var(--nm2-spectrum-conic);
+}
+
+@keyframes nm2-orbit-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Two-level rule grid: 24 px minor, 120 px major. The mask clears the grid
@@ -347,7 +464,9 @@ html[data-headings="orbital"] .nm2-hero__title {
 .nm2-hero-art__shade {
   background:
     linear-gradient(0deg, rgb(3 4 5 / 78%) 0%, transparent 54%),
-    linear-gradient(100deg, rgb(3 4 5 / 64%) 0%, rgb(3 4 5 / 28%) 48%, transparent 82%);
+    linear-gradient(100deg, rgb(3 4 5 / 64%) 0%, rgb(3 4 5 / 28%) 48%, transparent 82%),
+    /* right-hand scrim: the support column sits over the orbital plate */
+    linear-gradient(270deg, rgb(3 4 5 / 72%) 0%, rgb(3 4 5 / 34%) 18%, transparent 34%);
 }
 
 .nm2-hero-art__warp {
@@ -482,6 +601,22 @@ html[data-headings="orbital"] .nm2-hero__title {
      the gutter, and the tick cadence halves to stay readable at 24 px. */
   .nm2-hero {
     --nm2-measure-inset: 10px;
+  }
+
+  /* On phones the signature cannot straddle: the fold would crop the
+     lockup mid-glyph. It sits fully inside the hero, scaled to the gutter. */
+  .nm2-hero__signature .nm2-hero__wordmark {
+    transform: translate(-50%, 0);
+    font-size: clamp(1.55rem, 9.4vw, 2.6rem);
+  }
+
+  /* The orbit drops behind the headline and scales to the viewport; the
+     rings stay thin, so the type keeps its contrast. */
+  .nm2-hero-orbit {
+    top: 34%;
+    right: -34%;
+    width: min(122vw, 520px);
+    opacity: 0.62;
   }
 
   .nm2-measure__frame {

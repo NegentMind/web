@@ -55,7 +55,7 @@ export type CompositionLabConfig = {
   orgArt: "orb" | "blueprint";
   /** Effect applied to every AnimatedHeading; null keeps each call site's. */
   heading: HeadingEffect | null;
-  /** Experimental lettering headings; false (shipped) keeps Outfit. */
+  /** Experimental lettering headings; false (shipped) keeps the title face. */
   orbitalHeadings: boolean;
 };
 
@@ -108,7 +108,7 @@ const STORAGE_KEY = "nm2-transition-lab";
  * Schema of the stored record. Bump when a shipped default changes: the
  * payload stores resolved values, not user intent, so an old record would
  * otherwise pin a retired default forever in every browser that ever opened
- * the lab. Composition defaults moved in v2 (Orbital headings → Outfit).
+ * the lab. Composition defaults moved in v2 (Orbital headings → title face).
  * Records without a version are treated as v1.
  */
 const STORAGE_VERSION = 2;
@@ -167,7 +167,7 @@ function toCompositionConfig(value: unknown): CompositionLabConfig {
   return {
     orgArt: record.orgArt === "blueprint" ? "blueprint" : "orb",
     heading: isHeadingEffect(record.heading) ? record.heading : null,
-    // Outfit is the shipped default; only an explicit stored true opts in.
+    // The title face is the shipped default; only an explicit true opts in.
     orbitalHeadings: record.orbitalHeadings === true,
   };
 }

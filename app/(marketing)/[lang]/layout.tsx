@@ -88,8 +88,7 @@ export default async function LocaleLayout({
             mirrors it on <html> after hydration — headings painted in the
             SSR default, then visibly swapped fonts seconds later. This
             synchronous script applies the stored opt-in before first paint.
-            Outfit is the shipped default (Notion · Marca: Orbital is the
-            wordmark lettering, titles are Outfit), so the script only
+            The title face is the shipped default, so the script only
             escalates to "orbital" on an explicit true. Keep in sync with
             transition-lab.tsx STORAGE_KEY. */}
         <script

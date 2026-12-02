@@ -61,8 +61,10 @@ nunca se commitea.
 - `../os/brand/assets/orbital/`: assets coordinados; copias para web en `public/brand/`.
   El wordmark es lettering SVG original y el símbolo compacto es «n.»; además existe
   **Orbital Display v0.4.1** (A–Z + a–z + puntuación + diacríticos ES; 93 glifos)
-  en `../os/brand/assets/orbital/font/`, reservada al wordmark y al experimento
-  `data-headings="orbital"`; los titulares publicados van en Outfit.
+  en `../os/brand/assets/orbital/font/`, reservada al símbolo «n.» y al
+  experimento `data-headings="orbital"`. El sitio publicado usa tres familias:
+  IBM Plex Sans (titulares, UI, wordmark), Source Serif 4 (prosa) y
+  JetBrains Mono (medición).
 - `lib/i18n/` conserva solo el contrato de locale (`LOCALES`, `isLocale`,
   `Locale`); el copy real vive en `lib/content/`.
 

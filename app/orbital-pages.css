@@ -606,8 +606,7 @@ html[data-motion="on"] .nm2-orbit-sigil__traveler {
 }
 
 .nm2-gallery-wordmark {
-  width: min(100%, 48rem);
-  height: auto;
+  font-size: clamp(1.5rem, 4.4vw, 3.25rem);
 }
 
 .nm2-gallery-symbol {

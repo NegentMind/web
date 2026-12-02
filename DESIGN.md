@@ -25,47 +25,47 @@ colors:
   spectrum-ice: "#B7CDD7"
 typography:
   display:
-    fontFamily: "Outfit, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "clamp(3rem, 5.7vw, 5.5rem)"
     fontWeight: 450
     lineHeight: 1.025
     letterSpacing: "-0.035em"
   display-mobile:
-    fontFamily: "Outfit, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "clamp(2.65rem, 8.3vw, 3.75rem)"
     fontWeight: 450
     lineHeight: 1.025
     letterSpacing: "-0.035em"
   page-title:
-    fontFamily: "Outfit, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "clamp(2.75rem, 5.8vw, 5.5rem)"
     fontWeight: 450
     lineHeight: 1.06
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Outfit, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "clamp(1.75rem, 3.4vw, 2.5rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "Outfit, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "1.375rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   body:
-    fontFamily: "DM Sans, system-ui, sans-serif"
+    fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.65
   lede:
-    fontFamily: "DM Sans, system-ui, sans-serif"
+    fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "DM Sans, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 500
     lineHeight: 1.4
@@ -181,17 +181,23 @@ El estado de proyecto siempre tiene etiqueta, no solo un punto de color.
 
 ## Typography
 
-**Display Font:** Outfit, con fallback system-ui/sans-serif.
-**Body Font:** DM Sans, con fallback system-ui/sans-serif.
-**Code Font:** JetBrains Mono, con fallback ui-monospace/monospace.
+Tres familias, tres registros: **serif = argumento, sans = estructura, mono =
+medición**. Decidido el 2026-12-01; sustituye a la pareja Outfit/DM Sans.
 
-Outfit y DM Sans aportan curvas abiertas y lectura editorial sin imponer
-la composición del wordmark a cada título. Orbital existe en dos formas: la
-fuente real `orbital-display.woff2` (compilada desde los glifos SVG,
-display-only) que `lib/fonts.ts` sirve como `font-face` para el wordmark y el
-experimento `data-headings="orbital"`; los titulares publicados van en
-Outfit. El fallback SVG (`orbital-glyphs.tsx`) se eliminó: los glifos que la
-fuente no cubre caen a Outfit por la pila CSS.
+**Heading / UI Font:** IBM Plex Sans, fallback system-ui/sans-serif.
+**Body Font:** Source Serif 4 (400/600), fallback Georgia/serif.
+**Mono Font:** JetBrains Mono, fallback ui-monospace/monospace.
+
+El serif carga la prosa (párrafos, ledes, descripciones, FAQ); el sans carga
+titulares, navegación, controles, estados y el wordmark; el mono se reserva
+para rutas, índices, etiquetas de diagrama y código. La separación es
+estructural, no estilística: un número en serif o una frase en mono son
+errores de registro. Orbital existe en dos formas: la fuente real
+`orbital-display.woff2` (compilada desde los glifos SVG, display-only) que
+`lib/fonts.ts` sirve para el experimento `data-headings="orbital"` y como
+geometría del símbolo «n.»; el wordmark publicado se compone en Plex Sans con
+el punto de cierre espectral. El fallback SVG (`orbital-glyphs.tsx`) se
+eliminó: los glifos que la fuente no cubre caen a Plex Sans por la pila CSS.
 
 ### Hierarchy
 

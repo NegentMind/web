@@ -53,8 +53,8 @@ export const COMPONENT_INVENTORY: InventoryEntry[] = [
     file: "nm/v2/animated-heading.tsx",
     category: "layout",
     purpose: {
-      es: "Titular con efectos assemble/focus/trace/decode; Orbital Display u Outfit.",
-      en: "Heading with assemble/focus/trace/decode effects; Orbital Display or Outfit.",
+      es: "Titular con efectos assemble/focus/trace/decode; Plex Sans por defecto, Orbital Display en el experimento del lab.",
+      en: "Heading with assemble/focus/trace/decode effects; Plex Sans by default, Orbital Display in the lab experiment.",
     },
     usedIn: ["section-heading", "page-hero", "page-cta", "transition-lab", "/design-system"],
   },

@@ -96,6 +96,18 @@
   --nm2-label-track: 0.08em;
   /* Inset of the measured plate (hero and any specimen that mounts it). */
   --nm2-measure-inset: clamp(14px, 1.8vw, 26px);
+  /* The six art hues as one closed loop: the ring, the calibration strip and
+     the wordmark dot all read from this single ramp. */
+  --nm2-spectrum-conic: conic-gradient(
+    from 200deg,
+    var(--nm2-spectrum-teal),
+    var(--nm2-spectrum-blue),
+    var(--nm2-spectrum-violet),
+    var(--nm2-spectrum-rose),
+    var(--nm2-spectrum-amber),
+    var(--nm2-spectrum-ice),
+    var(--nm2-spectrum-teal)
+  );
 }
 
 /* shadcn/Radix primitives resolve through these aliases, never new colors. */
@@ -125,15 +137,19 @@
   --radius-lg: var(--nm2-radius-card);
   --radius-xl: var(--nm2-radius-hero);
 
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  /* Three registers, three faces (decided 2026-12-01):
+     serif = argument (running prose) · sans = structure (headings, UI) ·
+     mono = measurement (routes, indices, code, diagram labels). */
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --font-heading: var(--font-outfit), system-ui, sans-serif;
-  --font-body: var(--font-dm-sans), system-ui, sans-serif;
-  /* v2 display face; legacy --font-display utility resolves to Outfit here. */
-  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-heading: var(--font-plex-sans), system-ui, sans-serif;
+  --font-body: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  /* v2 display utility resolves to the heading face. */
+  --font-display: var(--font-plex-sans), system-ui, sans-serif;
   /* Orbital Display (next/font/local, --font-orbital-display on <html>).
-     Glyphs outside A–Z/a–z/punctuation fall through to Outfit. */
-  --font-orbital: var(--font-orbital-display), var(--font-outfit), system-ui, sans-serif;
+     Lab experiment only; glyphs outside A–Z/a–z/punctuation fall through. */
+  --font-orbital: var(--font-orbital-display), var(--font-plex-sans), system-ui, sans-serif;
 }
 
 /*
@@ -155,11 +171,37 @@ html {
   padding-block-end: env(safe-area-inset-bottom, 0px);
   background: var(--nm2-bg);
   color: var(--nm2-text);
+  /* Prose is serif: the reading default for the whole site. */
   font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/*
+ * Register split. Serif carries argument (prose); sans carries structure
+ * (controls, navigation, labels, headings). `:where()` keeps this default at
+ * zero specificity so any component can still set its own register.
+ * Mono is never in this list: measurement sets its own family.
+ */
+.nm2-site :where(
+  button,
+  input,
+  select,
+  textarea,
+  optgroup,
+  summary,
+  nav,
+  label,
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  .nm2-action,
+  .nm2-header__github,
+  .nm2-status
+) {
+  font-family: var(--font-sans);
 }
 
 .nm2-site ::selection {
@@ -253,6 +295,30 @@ html[data-motion="off"] .nm2-site *::after {
   display: block;
   height: auto;
   color: inherit;
+}
+
+/* Wordmark lockup: title face + the registration dot. Set as type, not as
+   paths, so the mark and the type system share one voice. The dot is the
+   only spectrum inside the lockup and sits on the baseline, like a period. */
+.nm2-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.06em;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.nm2-wordmark__dot {
+  flex: none;
+  width: 0.12em;
+  height: 0.12em;
+  border-radius: 50%;
+  background-image: var(--nm2-spectrum-conic);
 }
 
 /* Surface — elevation through fill + spacing; border is secondary. */

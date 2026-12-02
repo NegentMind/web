@@ -1032,43 +1032,38 @@
   overflow: clip;
 }
 
-/* Full-spectrum warp fills the card; a left scrim plus a bottom veil keep
-   the copy readable over the luminous bands — same grammar as the hero's
-   own reading shade. */
-.nm2-home .nm2-home-invitation__art {
+/* Spectral plate on the right: the same ring system the hero mounts, so the
+   polychromatic material keeps one grammar across surfaces. The card owns
+   the scrim (::before) and the copy sits above both. */
+.nm2-home .nm2-home-invitation__spectral {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  right: clamp(-220px, -12vw, -48px);
+  width: min(76%, 640px);
+  transform: translateY(-50%);
+  opacity: 0.95;
 }
 
-/* The static poster previews the spectrum for no-JS/reduced surfaces, so
-   the card never falls back to a monochrome the art no longer has. */
-.nm2-home .nm2-home-invitation__art .nm2-art-mount__poster {
-  background:
-    radial-gradient(130% 100% at 84% 14%, color-mix(in srgb, var(--nm2-spectrum-violet) 46%, transparent) 0%, transparent 56%),
-    radial-gradient(120% 95% at 10% 82%, color-mix(in srgb, var(--nm2-spectrum-blue) 50%, transparent) 0%, transparent 60%),
-    radial-gradient(150% 120% at 62% 108%, color-mix(in srgb, var(--nm2-spectrum-rose) 30%, transparent) 0%, transparent 54%),
-    radial-gradient(100% 90% at 42% 26%, color-mix(in srgb, var(--nm2-spectrum-teal) 24%, transparent) 0%, transparent 52%),
-    #101c27;
-}
-
-.nm2-home .nm2-home-invitation__art::after {
+.nm2-home .nm2-home-invitation::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background:
-    linear-gradient(0deg, color-mix(in srgb, var(--nm2-surface) 72%, transparent) 0%, transparent 42%),
+    linear-gradient(0deg, color-mix(in srgb, var(--nm2-surface) 74%, transparent) 0%, transparent 44%),
     linear-gradient(
       95deg,
       color-mix(in srgb, var(--nm2-surface) 96%, transparent) 6%,
       color-mix(in srgb, var(--nm2-surface) 84%, transparent) 44%,
-      color-mix(in srgb, var(--nm2-surface) 38%, transparent) 76%,
-      color-mix(in srgb, var(--nm2-surface) 14%, transparent) 100%
+      color-mix(in srgb, var(--nm2-surface) 34%, transparent) 78%,
+      transparent 100%
     );
 }
 
 .nm2-home .nm2-home-invitation__copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   min-width: 0;
   max-width: 34rem;
 }

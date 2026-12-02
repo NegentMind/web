@@ -1,15 +1,14 @@
 import { notFound } from "next/navigation";
 import { ActionLink } from "@/components/nm/v2/action-link";
-import { ArtMount } from "@/components/nm/v2/art-mount";
 import { EvidencePath } from "@/components/nm/v2/evidence-path";
 import { Faq } from "@/components/nm/v2/faq";
 import { FieldCanvas } from "@/components/nm/v2/field-canvas";
 import { Hero } from "@/components/nm/v2/hero";
-import { HERO_ART_SECTION } from "@/components/nm/v2/hero-preset";
 import { HolonExplorer } from "@/components/nm/v2/holon-explorer";
 import { PrincipleRules } from "@/components/nm/v2/principle-rules";
 import { Section } from "@/components/nm/v2/section";
 import { SectionHeading } from "@/components/nm/v2/section-heading";
+import { SpectralPlate } from "@/components/nm/v2/spectral-plate";
 import { SectionTransition } from "@/components/nm/v2/section-transition/section-transition";
 import {
   TransitionLab,
@@ -118,7 +117,7 @@ export default async function Home({ params }: MarketingPageProps) {
       </Section>
       <Section id="contribute" className="nm2-invitation-section">
         <div className="nm2-home-invitation nm2-tone-dark">
-          <ArtMount preset={HERO_ART_SECTION} className="nm2-home-invitation__art" />
+          <SpectralPlate className="nm2-home-invitation__spectral" />
           <div className="nm2-home-invitation__copy">
             <SectionHeading title={h.invitation.title} description={h.invitation.body} effect="focus" />
             <div className="nm2-actions">

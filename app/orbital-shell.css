@@ -242,8 +242,9 @@ html.lenis body {
   color: var(--nm2-text);
 }
 
-.nm2-header__brand .nm2-brandmark {
-  width: 8rem;
+.nm2-header__brand .nm2-wordmark {
+  font-size: 0.9375rem;
+  letter-spacing: 0.08em;
 }
 
 .nm2-header__nav {
@@ -477,10 +478,10 @@ html.lenis body {
    word split as the sans variant rendered in the compiled Orbital
    Display face, so entrance effects apply to real text. The woff2 covers
    A–Z/a–z and its punctuation set only — accents and digits fall through
-   to Outfit. 0.12em tracking keeps the cadence of the SVG lettering
+   to the title face. 0.12em tracking keeps the cadence of the SVG lettering
    (16-unit gap on the 120-unit glyph box). */
 .nm2-animated-heading--orbital {
-  font-family: var(--font-orbital-display), var(--font-outfit), system-ui, sans-serif;
+  font-family: var(--font-orbital-display), var(--font-plex-sans), system-ui, sans-serif;
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -849,10 +850,16 @@ html.lenis body {
   color: color-mix(in srgb, var(--nm2-structure) 32%, transparent);
 }
 
-.nm2-footer__signature .nm2-brandmark {
-  display: block;
-  width: 100%;
-  height: auto;
+/* Full-width lockup: sized as type so it spans the container edge to edge
+   at every viewport without the SVG's aspect-ratio letterboxing. */
+.nm2-footer__signature {
+  display: flex;
+  justify-content: center;
+}
+
+.nm2-footer__signature .nm2-wordmark {
+  font-size: clamp(1.6rem, 12.2vw, 11rem);
+  letter-spacing: 0.01em;
 }
 
 .nm2-motion-preference {

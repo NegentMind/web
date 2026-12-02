@@ -49,7 +49,7 @@ web/
 │   ├── content/              # Copy EN canónico, ES con la misma forma; getSiteCopy
 │   │                         # + design-system-inventory.ts / design-system-preview.tsx (galería)
 │   ├── i18n/                 # Contrato vivo: LOCALES/isLocale/Locale; el copy real vive en lib/content/
-│   ├── fonts.ts              # next/font: fontVarsV2 (Outfit, DM Sans, JetBrains, Orbital Display local)
+│   ├── fonts.ts              # next/font: fontVarsV2 (Plex Sans, Source Serif 4, JetBrains, Orbital Display local)
 │   └── utils.ts              # cn()
 ├── public/brand/             # Copias de assets Orbital locales, poster base y variantes 480/960/1440 (avif+webp)
 ├── public/fonts/             # orbital-display.woff2 (servido vía next/font/local)
@@ -126,10 +126,11 @@ soporte también salen de este módulo. No exponer URLs privadas de Notion.
 | `core-orb.tsx` | Orbe-instrumento de `#org`: esfera de puntos en Canvas 2D con un punto espectral fijable; poster SVG como superficie SSR/reduced |
 | `section-transition/` | Bandas canvas entre tonos (`variants.ts` con 5 renderers puros), `section-transition.tsx` (prop `height` opcional) y el lab dev en dos piezas: `transition-lab.tsx` (contexto + provider + hooks, ligero, en el bundle) y `transition-lab-panel.tsx` (UI, chunk lazy `ssr:false`). El lab nunca se activa en producción: solo `NODE_ENV=development` lo enciende |
 | `system-story.tsx`, `holon-explorer.tsx`, `evidence-path.tsx`, `principle-rules.tsx`, `vantadb-showcase.tsx` | Historias interactivas de home; cada una compone ScrollScene + una sola gramática gráfica |
-| `art-mount.tsx` | Monta presets de arte (warp Paper o campos) en superficies no-hero, p. ej. la tarjeta de invitación |
+| `art-mount.tsx` | Monta presets de arte (warp Paper) en superficies no-hero; hoy solo la demo del catálogo interno |
+| `spectral-plate.tsx` | El espectro como instrumento: anillos concéntricos, bezel de ticks y núcleo de registro; lo monta el hero y la tarjeta de invitación |
 | `smooth-scroll.tsx` | Lenis dinámico solo con movimiento permitido; raf sincronizado con GSAP; anchors con `scroll-margin-top` |
 | `motion-preference.tsx`, `viewport-fade.tsx`, `pointer-feedback.tsx` | Control global en footer y efectos decorativos sin capturar interacción; el fade se oculta bajo el hero |
-| `hero-background.tsx` | Campo medido del hero en CSS (retícula 24/120 px, marco con reglilla, franja espectral); sin WebGL ni póster, el `h1` es el LCP; fullbleed por defecto |
+| `hero-background.tsx` | Placa orbital del hero en CSS (retícula 24/120 px, marco con reglilla, anillos espectrales con giro lento y deriva de puntero); sin WebGL ni póster, el `h1` es el LCP; fullbleed por defecto |
 | `hero-warp.tsx`, `hero-preset.ts` | Warp de Paper Shaders para donde el arte es el sujeto (`design-system/art`, `art-mount.tsx`); pool de 3 presets |
 | `hero-entrance.tsx` | Entrada CSS de primer render; sin reseteo asíncrono ni dependencia de GPU. |
 | `faq.tsx` | Disclosure nativo `details/summary`; no necesita otro motor ni dependencia |

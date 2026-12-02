@@ -422,7 +422,7 @@ export const es: SiteCopy = {
     brand: "Wordmark y símbolo",
     type: "Tipografía y jerarquía de lectura",
     typeSample: "Infraestructura alrededor del modelo.",
-    bodySample: "Outfit lleva los títulos. DM Sans lleva las explicaciones. La monoespaciada se reserva para identificadores técnicos reales.",
+    bodySample: "IBM Plex Sans lleva los títulos y la interfaz. Source Serif 4 lleva las explicaciones. La monoespaciada se reserva para identificadores técnicos reales.",
     neutrals: "Carbón y plata",
     spectrum: "Espectro expresivo",
     surfaces: "Superficies",
@@ -450,7 +450,7 @@ export const es: SiteCopy = {
       "Montajes reales con dimensiones fijas. Los canvas solo se activan dentro del viewport y todas las piezas respetan la preferencia de movimiento del sitio.",
     demosHeadings: "Titulares animados",
     demosHeadingsNote:
-      "La misma frase recorrida por los cuatro efectos de entrada. La tinta es Orbital Display por defecto; el laboratorio de transición puede alternarla a Outfit.",
+      "La misma frase recorrida por los cuatro efectos de entrada. Por defecto usa la fuente de títulos; el laboratorio de transición puede alternarla a Orbital Display.",
     demosFields: "Campos ambientales",
     demosBands: "Bandas de transición",
     demosInstruments: "Instrumentos y láminas",
