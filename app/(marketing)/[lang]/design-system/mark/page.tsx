@@ -1,0 +1,79 @@
+import { notFound } from "next/navigation";
+import { SYMBOL_VARIANTS, SymbolMark } from "@/components/nm/v2/symbol-mark";
+import { isLocale } from "@/lib/i18n";
+
+/*
+ * Dev-only avatar specimen: the five «n.» lockups at the sizes a favicon and
+ * a social avatar actually get rendered at, plus the circular crop every
+ * social platform applies. 404s outside development.
+ */
+
+const SIZES = [128, 64, 32, 24, 16] as const;
+
+export default async function MarkSpecimen({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  if (process.env.NODE_ENV !== "development") notFound();
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+
+  return (
+    <main className="nm2-logo-lab">
+      <header className="nm2-logo-lab__intro">
+        <p className="nm2-label">Specimen interno · dev</p>
+        <h1 className="nm2-logo-lab__title">Variantes del símbolo «n.»</h1>
+        <p className="nm2-logo-lab__lede">
+          Cinco lockups generados en código para favicon, avatar y perfiles
+          sociales. Cada uno se muestra a 128, 64, 32, 24 y 16 px —el tamaño
+          real de una pestaña—, recortado en círculo como hacen X, Instagram y
+          GitHub, y sobre papel para comprobar el contraste.
+        </p>
+      </header>
+
+      {SYMBOL_VARIANTS.map((variant, index) => (
+        <article className="nm2-mark-option" key={variant.id}>
+          <div className="nm2-logo-option__meta">
+            <span className="nm2-logo-option__index">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <h2 className="nm2-logo-option__name">{variant.name}</h2>
+              <p className="nm2-label nm2-logo-option__spec">{variant.spec}</p>
+              <p className="nm2-logo-option__note">{variant.note}</p>
+            </div>
+          </div>
+
+          <div className="nm2-mark-option__stage">
+            <div className="nm2-mark-option__sizes">
+              {SIZES.map((size) => (
+                <figure className="nm2-mark-option__size" key={size}>
+                  <span className="nm2-mark-option__glyph" data-size={size}>
+                    <SymbolMark variant={variant.id} decorative />
+                  </span>
+                  <figcaption className="nm2-label">{size} px</figcaption>
+                </figure>
+              ))}
+            </div>
+
+            <div className="nm2-mark-option__contexts">
+              <figure className="nm2-mark-option__context">
+                <span className="nm2-label">Recorte social · círculo</span>
+                <span className="nm2-mark-option__avatar">
+                  <SymbolMark variant={variant.id} decorative />
+                </span>
+              </figure>
+              <figure className="nm2-mark-option__context nm2-mark-option__context--paper">
+                <span className="nm2-label">Sobre papel</span>
+                <span className="nm2-mark-option__paper">
+                  <SymbolMark variant={variant.id} decorative />
+                </span>
+              </figure>
+            </div>
+          </div>
+        </article>
+      ))}
+    </main>
+  );
+}

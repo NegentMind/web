@@ -568,3 +568,241 @@
   border-radius: 50%;
   background-image: var(--nm2-spectrum-conic);
 }
+
+/* ---- symbol specimen (dev only) ------------------------------------- */
+
+.nm2-mark-option {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--nm2-rule);
+}
+
+.nm2-mark-option__stage {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.nm2-mark-option__sizes {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  flex-wrap: wrap;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--nm2-rule);
+  border-radius: var(--nm2-radius-card);
+  background: var(--nm2-section);
+}
+
+.nm2-mark-option__size {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.nm2-mark-option__glyph {
+  display: block;
+}
+
+.nm2-mark-option__glyph[data-size="128"] svg { width: 128px; height: 128px; }
+.nm2-mark-option__glyph[data-size="64"] svg { width: 64px; height: 64px; }
+.nm2-mark-option__glyph[data-size="32"] svg { width: 32px; height: 32px; }
+.nm2-mark-option__glyph[data-size="24"] svg { width: 24px; height: 24px; }
+.nm2-mark-option__glyph[data-size="16"] svg { width: 16px; height: 16px; }
+
+.nm2-symbol {
+  display: block;
+}
+
+.nm2-mark-option__contexts {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  flex-wrap: wrap;
+}
+
+.nm2-mark-option__context {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+/* Every social platform crops the avatar to a circle; show what survives. */
+.nm2-mark-option__avatar {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--nm2-section);
+}
+
+.nm2-mark-option__avatar svg {
+  width: 96px;
+  height: 96px;
+}
+
+.nm2-mark-option__paper {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--nm2-paper-bg);
+}
+
+.nm2-mark-option__paper svg {
+  width: 88px;
+  height: 88px;
+}
+
+/* ---- hero comparison (dev only) -------------------------------------- */
+
+.nm2-hl {
+  display: block;
+}
+
+.nm2-hl__scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: calc(var(--nm2-header-h) + 4rem) clamp(1.5rem, 6vw, 5rem) 4rem;
+  overflow: clip;
+  color: var(--nm2-text);
+  background: #040506;
+}
+
+.nm2-hl__art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.nm2-hl__art > * {
+  position: absolute;
+  inset: 0;
+}
+
+.nm2-hl__shade {
+  background:
+    linear-gradient(0deg, rgb(3 4 5 / 86%) 0%, transparent 56%),
+    linear-gradient(100deg, rgb(3 4 5 / 94%) 0%, rgb(3 4 5 / 72%) 44%, rgb(3 4 5 / 30%) 100%);
+}
+
+/* B only: the plate is a line system, so the colour comes from a wash. */
+.nm2-hl__wash {
+  background:
+    radial-gradient(46% 52% at 62% 34%, rgb(91 173 160 / 22%), transparent 72%),
+    radial-gradient(42% 48% at 82% 66%, rgb(150 92 203 / 20%), transparent 74%),
+    radial-gradient(40% 44% at 46% 12%, rgb(70 93 207 / 16%), transparent 76%);
+}
+
+.nm2-hl__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 46rem;
+}
+
+.nm2-hl__badge {
+  justify-self: start;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--nm2-measure-rule);
+  border-radius: var(--nm2-radius-pill);
+}
+
+.nm2-hl__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 450;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.nm2-hl__rotor {
+  display: block;
+  margin-top: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nm2-spectrum-teal);
+}
+
+.nm2-hl__lede {
+  max-width: 44ch;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--nm2-muted);
+}
+
+.nm2-hl__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+/* B — the plate takes the whole surface. */
+.nm2-hl__plate {
+  position: absolute;
+  top: 50%;
+  left: 62%;
+  width: min(120vh, 1100px);
+  transform: translate(-50%, -50%);
+  opacity: 0.9;
+}
+
+.nm2-hl--placa .nm2-hl__shade {
+  background:
+    linear-gradient(0deg, rgb(3 4 5 / 78%) 0%, transparent 52%),
+    linear-gradient(100deg, rgb(3 4 5 / 90%) 0%, rgb(3 4 5 / 58%) 44%, rgb(3 4 5 / 14%) 100%);
+}
+
+/* C — editorial: no giant signature, spectrum as a diagonal band. */
+.nm2-hl--editorial {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+}
+
+.nm2-hl__band {
+  position: absolute;
+  inset: -20% -10%;
+  z-index: 0;
+  background-image: linear-gradient(
+    104deg,
+    transparent 38%,
+    color-mix(in srgb, var(--nm2-spectrum-teal) 46%, transparent) 42%,
+    color-mix(in srgb, var(--nm2-spectrum-blue) 40%, transparent) 45%,
+    color-mix(in srgb, var(--nm2-spectrum-violet) 40%, transparent) 48%,
+    color-mix(in srgb, var(--nm2-spectrum-rose) 34%, transparent) 51%,
+    color-mix(in srgb, var(--nm2-spectrum-amber) 30%, transparent) 54%,
+    transparent 56%
+  );
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.nm2-hl__mark {
+  width: 9rem;
+  height: auto;
+  color: var(--nm2-text);
+}
+
+.nm2-hl__note {
+  max-width: 52ch;
+  margin: 1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--nm2-muted);
+}
