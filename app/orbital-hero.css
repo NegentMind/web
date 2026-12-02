@@ -82,6 +82,7 @@
   font-weight: 450;
   line-height: 1.025;
   letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
   text-wrap: balance;
 }
 
@@ -109,10 +110,11 @@ html[data-headings="orbital"] .nm2-hero__title {
   text-wrap: pretty;
 }
 
-/* Rotating word in the real Orbital Display face, sized in em so it
-   tracks the title across breakpoints (cap 700/1024 ≈ the SVG lettering
-   scale). Decorative — the h1 carries the full text. Ink cycles through
-   the approved spectrum via --nm2-rotor-ink. */
+/* Rotating word inside the hero title. Same face as the fixed line (Outfit,
+   the approved title face) so the h1 never mixes two widths; the technical
+   read comes from uppercase + tracking + tabular figures, and the ink
+   cycles through the approved spectrum via --nm2-rotor-ink. Decorative —
+   the h1 carries the full accessible text. */
 .nm2-rotating-word {
   /* Grid stacking is what actually overlaps the AnimatePresence pair:
      the entering word shares the slot instead of rendering below it.
@@ -121,9 +123,10 @@ html[data-headings="orbital"] .nm2-hero__title {
   grid-template-rows: 100%;
   height: 1.05em;
   margin-top: 0.14em;
-  font-family: var(--font-orbital-display), var(--font-outfit), system-ui, sans-serif;
-  font-weight: 400;
-  letter-spacing: 0.12em;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   text-transform: uppercase;
   color: var(--nm2-rotor-ink, var(--nm2-text, #f1f3f5));
@@ -166,13 +169,11 @@ html[data-headings="orbital"] .nm2-hero__title {
   text-align: center;
 }
 
+/* Route micro-label under each action: type comes from .nm2-label (mono,
+   tracking, tabular figures); only the inline offset is local. */
 .nm2-hero__action-path {
   padding-inline-start: 0.25rem;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
   line-height: 1;
-  color: var(--nm2-muted, #adb5c0);
   white-space: nowrap;
 }
 
@@ -225,70 +226,133 @@ html[data-headings="orbital"] .nm2-hero__title {
 }
 
 .nm2-hero-art,
-.nm2-hero-art__poster,
 .nm2-hero-art__warp,
 .nm2-hero-art__grain,
-.nm2-hero-art__shade {
+.nm2-hero-art__shade,
+.nm2-measure__grid,
+.nm2-measure__frame,
+.nm2-measure__spectrum {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
+/* Measured field. Carbon base with one quiet radial lift in the upper-left
+   so the plate is not a flat black rectangle; the structure comes from the
+   rule grid and the ruler frame, not from a gradient wash. */
 .nm2-hero-art {
   overflow: hidden;
   z-index: 0;
   border-radius: inherit;
-  background: #101c27;
+  background:
+    radial-gradient(90% 70% at 16% 0%, rgb(28 34 42 / 78%) 0%, transparent 62%),
+    #040506;
 }
 
-.nm2-hero-art__poster > img {
-  object-fit: cover;
-  object-position: center;
+/* Two-level rule grid: 24 px minor, 120 px major. The mask clears the grid
+   under the headline block — it is a scale around the copy, not a sheet
+   behind it — and lets it resolve toward the plate's edges. */
+.nm2-measure__grid {
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--nm2-grid-major) 0 1px,
+      transparent 1px 120px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--nm2-grid-major) 0 1px,
+      transparent 1px 120px
+    ),
+    repeating-linear-gradient(
+      to right,
+      var(--nm2-grid-minor) 0 1px,
+      transparent 1px 24px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--nm2-grid-minor) 0 1px,
+      transparent 1px 24px
+    );
+  mask-image: radial-gradient(
+    78% 68% at 34% 40%,
+    transparent 0%,
+    rgb(0 0 0 / 45%) 56%,
+    #000 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    78% 68% at 34% 40%,
+    transparent 0%,
+    rgb(0 0 0 / 45%) 56%,
+    #000 100%
+  );
 }
 
-.nm2-hero-art__warp {
-  width: 100%;
-  height: 100%;
+/* Ruler frame: one inset hairline plate with 5 px tick rails on all four
+   edges. Ticks are background repeats, so they scale with no extra markup
+   and no layout cost. */
+.nm2-measure__frame {
+  inset: var(--nm2-measure-inset);
+  border: 1px solid var(--nm2-measure-rule);
+  background-image:
+    repeating-linear-gradient(to right, var(--nm2-measure-tick) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to right, var(--nm2-measure-tick) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to bottom, var(--nm2-measure-tick) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to bottom, var(--nm2-measure-tick) 0 1px, transparent 1px 24px);
+  background-size: 100% 5px, 100% 5px, 5px 100%, 5px 100%;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+  background-repeat: no-repeat;
+}
+
+/* Calibration strip: the six approved art hues as one segmented rule in the
+   frame's top-left corner, clear of the floating navigation. It is the
+   palette stated as a scale, not an accent. */
+.nm2-measure__spectrum {
+  inset: calc(var(--nm2-measure-inset) + 1px) auto auto
+    calc(var(--nm2-measure-inset) + 1px);
+  width: clamp(140px, 16vw, 220px);
+  height: 2px;
+  background-image: linear-gradient(
+    to right,
+    var(--nm2-spectrum-teal) 0 15.5%,
+    transparent 15.5% 17%,
+    var(--nm2-spectrum-blue) 17% 32.5%,
+    transparent 32.5% 34%,
+    var(--nm2-spectrum-violet) 34% 49.5%,
+    transparent 49.5% 51%,
+    var(--nm2-spectrum-rose) 51% 66.5%,
+    transparent 66.5% 68%,
+    var(--nm2-spectrum-amber) 68% 83.5%,
+    transparent 83.5% 85%,
+    var(--nm2-spectrum-ice) 85% 100%
+  );
 }
 
 .nm2-hero-art__grain {
   background-image: url("/brand/orbital-grain.png");
   background-size: 192px 192px;
-  opacity: 0;
+  opacity: 0.16;
   mix-blend-mode: soft-light;
 }
 
-.nm2-hero-art:has(.nm2-hero-art__warp[data-art-ready="true"]) > .nm2-hero-art__grain,
 .nm2-hero-art-plate > .nm2-hero-art__grain {
   opacity: 0.2;
 }
 
 /*
- * Text scrim. The art palette runs from #101C27 to #B7CDD7, so the scrim has
- * to be measured against the LIGHTEST hue, not against the base: muted ink
- * (#adb5c0, L 0.457) on ice (#b7cdd7, L 0.586) is 1.25:1 — the failure the
- * previous 8% right-hand stop produced exactly where the lede and the note
- * sit. A #070809 layer at alpha a composites to L ≈ 0.049 at a = 0.72,
- * which puts the muted ink at 5.2:1 (needs 4.5:1) and full text at 9.6:1.
- * So every stop that can sit under copy stays ≥ 0.72; the art keeps its
- * range through the hue and swirl, not through a bright right edge.
+ * Text scrim. The field is carbon (#040506), so the copy clears contrast on
+ * the base alone (muted #adb5c0 ≈ 8.9:1); the scrim only deepens the left
+ * column and the bottom band so the grid never competes with the headline.
  */
 .nm2-hero-art__shade {
   background:
-    linear-gradient(0deg, rgb(7 8 9 / 88%) 0%, transparent 48%),
-    linear-gradient(100deg, rgb(7 8 9 / 94%) 1%, rgb(7 8 9 / 84%) 34%, rgb(7 8 9 / 72%) 72%);
+    linear-gradient(0deg, rgb(3 4 5 / 78%) 0%, transparent 54%),
+    linear-gradient(100deg, rgb(3 4 5 / 64%) 0%, rgb(3 4 5 / 28%) 48%, transparent 82%);
 }
 
-/* Luminous warp variants (checks/edge): same floor, slightly flatter ramp —
-   these patterns bloom harder, so the mid band sits one step darker. */
-:is(
-  .nm2-hero[data-art-variant="warp-checks"],
-  .nm2-hero[data-art-variant="warp-edge"]
-) .nm2-hero-art__shade {
-  background:
-    linear-gradient(0deg, rgb(7 8 9 / 92%) 0%, transparent 42%),
-    linear-gradient(180deg, rgb(7 8 9 / 55%) 0%, transparent 32%),
-    linear-gradient(100deg, rgb(7 8 9 / 90%) 1%, rgb(7 8 9 / 80%) 40%, rgb(7 8 9 / 74%) 78%);
+.nm2-hero-art__warp {
+  width: 100%;
+  height: 100%;
 }
 
 .nm2-hero-art-plate {
@@ -410,17 +474,22 @@ html[data-headings="orbital"] .nm2-hero__title {
 
   .nm2-hero-art__shade {
     background:
-      linear-gradient(0deg, rgb(7 8 9 / 88%), transparent 38%),
-      linear-gradient(180deg, rgb(7 8 9 / 94%) 0%, rgb(7 8 9 / 80%) 41%, rgb(7 8 9 / 72%) 73%);
+      linear-gradient(0deg, rgb(3 4 5 / 86%), transparent 40%),
+      linear-gradient(180deg, rgb(3 4 5 / 62%) 0%, rgb(3 4 5 / 22%) 42%, transparent 76%);
   }
 
-  :is(
-    .nm2-hero[data-art-variant="warp-checks"],
-    .nm2-hero[data-art-variant="warp-edge"]
-  ) .nm2-hero-art__shade {
-    background:
-      linear-gradient(0deg, rgb(7 8 9 / 92%), transparent 42%),
-      linear-gradient(180deg, rgb(7 8 9 / 94%) 0%, rgb(7 8 9 / 80%) 44%, rgb(7 8 9 / 74%) 76%);
+  /* The plate keeps a tighter inset on phones so the ruler does not eat
+     the gutter, and the tick cadence halves to stay readable at 24 px. */
+  .nm2-hero {
+    --nm2-measure-inset: 10px;
+  }
+
+  .nm2-measure__frame {
+    background-image:
+      repeating-linear-gradient(to right, var(--nm2-measure-tick) 0 1px, transparent 1px 16px),
+      repeating-linear-gradient(to right, var(--nm2-measure-tick) 0 1px, transparent 1px 16px),
+      repeating-linear-gradient(to bottom, var(--nm2-measure-tick) 0 1px, transparent 1px 16px),
+      repeating-linear-gradient(to bottom, var(--nm2-measure-tick) 0 1px, transparent 1px 16px);
   }
 }
 

@@ -188,9 +188,10 @@ El estado de proyecto siempre tiene etiqueta, no solo un punto de color.
 Outfit y DM Sans aportan curvas abiertas y lectura editorial sin imponer
 la composición del wordmark a cada título. Orbital existe en dos formas: la
 fuente real `orbital-display.woff2` (compilada desde los glifos SVG,
-display-only) que `lib/fonts.ts` sirve como `font-face` para titulares. El
-fallback SVG (`orbital-glyphs.tsx`) se eliminó: los glifos que la fuente no
-cubre caen a Outfit por la pila CSS.
+display-only) que `lib/fonts.ts` sirve como `font-face` para el wordmark y el
+experimento `data-headings="orbital"`; los titulares publicados van en
+Outfit. El fallback SVG (`orbital-glyphs.tsx`) se eliminó: los glifos que la
+fuente no cubre caen a Outfit por la pila CSS.
 
 ### Hierarchy
 

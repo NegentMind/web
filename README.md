@@ -61,8 +61,8 @@ nunca se commitea.
 - `../os/brand/assets/orbital/`: assets coordinados; copias para web en `public/brand/`.
   El wordmark es lettering SVG original y el símbolo compacto es «n.»; además existe
   **Orbital Display v0.4.1** (A–Z + a–z + puntuación + diacríticos ES; 93 glifos)
-  en `../os/brand/assets/orbital/font/` para
-  momentos display (palabra rotativa, eval `data-headings="orbital"`).
+  en `../os/brand/assets/orbital/font/`, reservada al wordmark y al experimento
+  `data-headings="orbital"`; los titulares publicados van en Outfit.
 - `lib/i18n/` conserva solo el contrato de locale (`LOCALES`, `isLocale`,
   `Locale`); el copy real vive en `lib/content/`.
 

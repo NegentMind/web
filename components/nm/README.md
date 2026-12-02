@@ -51,7 +51,7 @@ Todos los que dibujan respetan `prefers-reduced-motion` en su propio código.
 ## `nm/v2/` — biblioteca activa (Orbital)
 
 - `action-link.tsx` — acciones primaria/secundaria/texto sobre Button de shadcn.
-- `animated-heading.tsx` — titulares con efectos `assemble`/`focus`/`trace`/`decode` sobre el split por palabras; modo Orbital (default) renderiza en la fuente Orbital Display real, `data-headings="sans"` vuelve a Outfit.
+- `animated-heading.tsx` — titulares con efectos `assemble`/`focus`/`trace`/`decode` sobre el split por palabras; el default publicado es Outfit (`data-headings="sans"`); `data-headings="orbital"` es el experimento del lab con la fuente Orbital Display.
 - `art-figure.tsx` — lámina de arte canónica: `<figure>` con marco + `<figcaption>` de procedencia.
 - `art-mount.tsx` — monta presets de arte (warp Paper o campos) en superficies no-hero.
 - `blueprint-scene.tsx` — diagramas semánticos SVG con etiquetas HTML posicionadas por porcentaje (o sólidos decorativos sin etiquetas).
@@ -63,10 +63,10 @@ Todos los que dibujan respetan `prefers-reduced-motion` en su propio código.
 - `faq.tsx` — FAQ con `details/summary` nativo; accesible sin JS.
 - `field-canvas.tsx` — campos Canvas 2D (`wave`/`orbit`/`network`/`memory`) con fallback SVG SSR determinista.
 - `hero.tsx` — composición server del hero de home; hojas cliente para arte y palabra rotativa.
-- `hero-background.tsx` — poster local + mejora WebGL progresiva.
+- `hero-background.tsx` — campo medido del hero en CSS (retícula 24/120 px, marco con reglilla, franja de calibración); sin WebGL ni póster, el `h1` es el LCP.
 - `hero-entrance.tsx` — entrada CSS del primer render del hero.
 - `hero-preset.ts` — presets de arte Orbital/strata-01 (fuente única para arte en vivo y exports).
-- `hero-warp.tsx` — warp Paper Shaders del hero (pool de 3 variantes al azar).
+- `hero-warp.tsx` — warp Paper Shaders para donde el arte es el sujeto (`design-system/art`, `art-mount.tsx`); pool de 3 presets.
 - `holon-explorer.tsx` — explorador interactivo del mapa de holones.
 - `motion-preference.tsx` — control global de pausa/reanudación en el footer.
 - `motion-provider.tsx` — estado compartido de movimiento + `html[data-motion]`.
@@ -76,7 +76,7 @@ Todos los que dibujan respetan `prefers-reduced-motion` en su propio código.
 - `pointer-feedback.tsx` — anillo decorativo de puntero; nunca captura interacción ni sustituye el cursor.
 - `principle-rules.tsx` — principios del home como manifiesto numerado (regla 01–03 + marca geométrica de la gramática + pie «se comprueba en…»). Componente server; About conserva la piel `nm2-principles` de `SpecList`.
 - `project-card.tsx` — tarjeta de proyecto con estado honesto.
-- `rotating-word.tsx` — palabra rotativa del hero en Orbital Display real con tinta espectral (`--nm2-rotor-ink`).
+- `rotating-word.tsx` — palabra rotativa del hero en Outfit mayúsculas (misma cara que la línea fija) con tinta espectral (`--nm2-rotor-ink`).
 - `scroll-scene.tsx` — escena con trazo y flotación GSAP/ScrollTrigger.
 - `section-heading.tsx` — encabezado de sección (título animado + descripción).
 - `section.tsx` — ritmo de sección (`--nm2-section-gap`, tonos).

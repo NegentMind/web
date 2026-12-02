@@ -17,9 +17,9 @@ import { RotatingWord } from "@/components/nm/v2/rotating-word";
 export function Hero({ lang, copy }: { lang: Locale; copy: HeroCopy }) {
   return (
     <section className="nm2-hero" aria-labelledby="hero-heading">
-      {/* LCP: the hero poster lives in HeroBackground as a next/image with
-          priority — it emits its own responsive preload, so only the home
-          route pays for it. */}
+      {/* The opener's surface is the measured field in HeroBackground: pure
+          CSS (rule grid + ruler frame + spectrum scale), so the h1 is the
+          LCP and no image or WebGL context is requested. */}
       <HeroBackground />
       <HeroEntrance>
         <div className="nm2-hero__intro">
@@ -43,7 +43,7 @@ export function Hero({ lang, copy }: { lang: Locale; copy: HeroCopy }) {
               <ActionLink href={hrefFor(lang, "projects")} variant="primary">
                 {copy.primaryAction}
               </ActionLink>
-              <span className="nm2-hero__action-path" aria-hidden="true">
+              <span className="nm2-hero__action-path nm2-label" aria-hidden="true">
                 {hrefFor(lang, "projects")}
               </span>
             </div>
@@ -51,7 +51,7 @@ export function Hero({ lang, copy }: { lang: Locale; copy: HeroCopy }) {
               <ActionLink href={hrefFor(lang, "contribute")} variant="secondary">
                 {copy.secondaryAction}
               </ActionLink>
-              <span className="nm2-hero__action-path" aria-hidden="true">
+              <span className="nm2-hero__action-path nm2-label" aria-hidden="true">
                 {hrefFor(lang, "contribute")}
               </span>
             </div>

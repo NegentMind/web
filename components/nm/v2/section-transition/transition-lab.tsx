@@ -55,7 +55,7 @@ export type CompositionLabConfig = {
   orgArt: "orb" | "blueprint";
   /** Effect applied to every AnimatedHeading; null keeps each call site's. */
   heading: HeadingEffect | null;
-  /** Orbital lettering is the shipped default; false restores animated type. */
+  /** Experimental lettering headings; false (shipped) keeps Outfit. */
   orbitalHeadings: boolean;
 };
 
@@ -66,7 +66,7 @@ const DEFAULT_HERO: HeroLabConfig = {
 const DEFAULT_COMPOSITION: CompositionLabConfig = {
   orgArt: "orb",
   heading: null,
-  orbitalHeadings: true,
+  orbitalHeadings: false,
 };
 
 /* Exported for the lazily loaded panel; part of the internal lab contract. */
@@ -104,6 +104,14 @@ export type LabContextValue = {
 };
 
 const STORAGE_KEY = "nm2-transition-lab";
+/**
+ * Schema of the stored record. Bump when a shipped default changes: the
+ * payload stores resolved values, not user intent, so an old record would
+ * otherwise pin a retired default forever in every browser that ever opened
+ * the lab. Composition defaults moved in v2 (Orbital headings → Outfit).
+ * Records without a version are treated as v1.
+ */
+const STORAGE_VERSION = 2;
 /** Target key meaning "every band". Exported for the lazily loaded panel. */
 export const TARGET_ALL = "*";
 
@@ -159,8 +167,8 @@ function toCompositionConfig(value: unknown): CompositionLabConfig {
   return {
     orgArt: record.orgArt === "blueprint" ? "blueprint" : "orb",
     heading: isHeadingEffect(record.heading) ? record.heading : null,
-    // Orbital is the shipped default; only an explicit stored false opts out.
-    orbitalHeadings: record.orbitalHeadings !== false,
+    // Outfit is the shipped default; only an explicit stored true opts in.
+    orbitalHeadings: record.orbitalHeadings === true,
   };
 }
 
@@ -186,12 +194,19 @@ function readStored(): Stored | null {
         if (config) overrides[key] = config;
       }
     }
+    // Composition overrides only survive the schema they were written in.
+    // Band/hero settings are version-independent and are kept.
+    const version =
+      typeof record.version === "number" ? record.version : 1;
     return {
       overrides,
       target: typeof record.target === "string" ? record.target : TARGET_ALL,
       open: record.open === true,
       hero: toHeroConfig(record.hero),
-      composition: toCompositionConfig(record.composition),
+      composition:
+        version >= STORAGE_VERSION
+          ? toCompositionConfig(record.composition)
+          : DEFAULT_COMPOSITION,
     };
   } catch {
     return null;
@@ -200,7 +215,10 @@ function readStored(): Stored | null {
 
 function writeStored(value: Stored) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...value, version: STORAGE_VERSION }),
+    );
   } catch {
     // Storage can be unavailable (private mode); the lab still works in memory.
   }
@@ -244,14 +262,14 @@ export function TransitionLabProvider({ children }: { children: ReactNode }) {
   }, [hydrated, overrides, target, open, hero, composition]);
 
   // Mirror the headings mode on <html> so any heading renderer (and CSS)
-  // can read it without the context. "orbital" is the shipped default —
-  // the layout emits it server-side; the lab flips it to "sans".
+  // can read it without the context. "sans" is the shipped default — the
+  // layout emits it server-side; the lab can opt into "orbital".
   useEffect(() => {
     if (!enabled) return;
     document.documentElement.dataset.headings =
       composition.orbitalHeadings ? "orbital" : "sans";
     return () => {
-      document.documentElement.dataset.headings = "orbital";
+      document.documentElement.dataset.headings = "sans";
     };
   }, [enabled, composition.orbitalHeadings]);
 

@@ -129,7 +129,8 @@ soporte también salen de este módulo. No exponer URLs privadas de Notion.
 | `art-mount.tsx` | Monta presets de arte (warp Paper o campos) en superficies no-hero, p. ej. la tarjeta de invitación |
 | `smooth-scroll.tsx` | Lenis dinámico solo con movimiento permitido; raf sincronizado con GSAP; anchors con `scroll-margin-top` |
 | `motion-preference.tsx`, `viewport-fade.tsx`, `pointer-feedback.tsx` | Control global en footer y efectos decorativos sin capturar interacción; el fade se oculta bajo el hero |
-| `hero-background.tsx`, `hero-warp.tsx`, `hero-preset.ts` | Poster y mejora WebGL progresiva con Paper; pool de 3 warps elegido al azar por carga; fullbleed por defecto |
+| `hero-background.tsx` | Campo medido del hero en CSS (retícula 24/120 px, marco con reglilla, franja espectral); sin WebGL ni póster, el `h1` es el LCP; fullbleed por defecto |
+| `hero-warp.tsx`, `hero-preset.ts` | Warp de Paper Shaders para donde el arte es el sujeto (`design-system/art`, `art-mount.tsx`); pool de 3 presets |
 | `hero-entrance.tsx` | Entrada CSS de primer render; sin reseteo asíncrono ni dependencia de GPU. |
 | `faq.tsx` | Disclosure nativo `details/summary`; no necesita otro motor ni dependencia |
 
@@ -206,8 +207,9 @@ hospeda **Orbital Display v0.4.1** (A–Z + a–z + puntuación + diacríticos E
 93 glifos en el binario, verificado en `public/fonts/orbital-display.woff2`,
 byte a byte el mismo export): se sirve como font-face real
 (`next/font/local` → `--font-orbital-display`, archivo en
-`public/fonts/`) para titulares y la palabra rotativa; los dígitos, que la
-fuente no cubre, caen a Outfit por la pila de `font-family`.
+`public/fonts/`) para el wordmark y el experimento del lab; los titulares
+publicados van en Outfit y los dígitos, que la fuente no cubre, caen a
+Outfit por la pila de `font-family`.
 El antiguo mapa SVG de glifos (`nm/v2/orbital-glyphs.tsx`) se retiró: la
 fuente es la única vía.
 El nombre de la organización se escribe NEGENT MIND en mayúsculas.

@@ -159,16 +159,15 @@ export function AnimatedHeading({
     };
   }, [animate, canAnimate, effective, inView, scope]);
 
-  // Orbital headings are the shipped default for every section title: the
-  // same word split rendered in the real Orbital Display face
-  // (nm2-animated-heading--orbital), so the entrance effects apply to
-  // actual text. The lab toggle ("Titulares sans") restores Outfit.
-  // Accessibility: Orbital mode exposes the words as real text, EXCEPT under
+  // Headings ship in Outfit (the approved title face). The lab's
+  // "Titulares Orbital" experiment renders the same word split in the
+  // compiled Orbital Display lettering (nm2-animated-heading--orbital).
+  // Accessibility: Outfit mode hides the animated span and exposes a stable
+  // sr-only copy. Orbital mode exposes the words as real text, EXCEPT under
   // the decode effect — that one rewrites the glyphs of the real node for
   // ~1.1 s, so the animated span is hidden and an sr-only copy carries the
   // stable name (WCAG 1.3.1/4.1.2: the accessible text must not mutate).
-  // Sans mode keeps its original sr-only contract.
-  const orbitalHeadings = lab?.orbitalHeadings ?? true;
+  const orbitalHeadings = lab?.orbitalHeadings ?? false;
   const scramblesText = effective === "decode";
   const hidesVisualText = !orbitalHeadings || scramblesText;
   return (

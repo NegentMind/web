@@ -81,15 +81,17 @@ geometría (`../os/brand/assets/orbital/font/`: `orbital-display.ttf/.woff2`,
 `build-font.py`, proofs) y **servida en la web como font-face real**
 (`next/font/local` en `lib/fonts.ts` → `--font-orbital-display` en
 `<html>`, alias `--font-orbital` en `@theme`; archivo en
-`public/fonts/orbital-display.woff2`, byte a byte el export v0.4.1). Es
-material de marca para momentos
-display —los titulares de sección por defecto
-(`nm2-animated-heading--orbital`, efectos de entrada aplicados al texto),
-la palabra rotativa del hero y el toggle `orbitalHeadings` del
-TransitionLab (`<html data-headings="orbital">` ⇄ `"sans"` vuelve a
-Outfit)—, no fuente de interfaz: párrafos, navegación y controles siguen
-en Outfit/DM Sans. `lib/fonts.ts` exporta `fontVarsV2` para el root
-layout de marketing.
+`public/fonts/orbital-display.woff2`, byte a byte el export v0.4.1).
+
+**Alcance de la fuente (decidido 2026-12-01).** Orbital es lettering de
+marca: wordmark SVG y, solo como experimento, el toggle del TransitionLab
+(`<html data-headings="orbital">`). El sitio publicado lleva los titulares
+en **Outfit** (`data-headings="sans"`), conforme a Notion · Marca: «Orbital
+es lettering SVG propio para logo/wordmark. Títulos Outfit; texto DM Sans;
+JetBrains Mono solo para código e identificadores técnicos». Dos motivos
+técnicos: la fuente no cubre dígitos (caían a Outfit y rompían el ritmo) y
+su tracking `0.12em` en mayúsculas leía como lockup, no como titular.
+`lib/fonts.ts` exporta `fontVarsV2` para el root layout de marketing.
 
 Cobertura de la fuente (93 glifos, leídos del `cmap` del woff2 servido):
 A–Z, a–z, espacio, 20 signos de puntuación y los 18 diacríticos ES
@@ -103,15 +105,15 @@ en copy y documentación pública; el wordmark SVG ya la dibuja así.
 
 | Rol | Fuente | Uso implementado |
 |---|---|---|
-| Display | Orbital Display (`--font-orbital-display`) | Titulares de sección (tracking `0.12em`, mayúsculas) y palabra rotativa del hero |
-| Títulos | Outfit (`--font-heading`) | Hero `clamp(3rem, 5.7vw, 5.5rem)`; fallback de titulares y de glifos no cubiertos por Orbital Display |
+| Marca | Orbital Display (`--font-orbital-display`) | Wordmark SVG y el experimento `data-headings="orbital"` del lab; nunca interfaz ni texto corrido |
+| Títulos | Outfit (`--font-heading`) | Todos los titulares del sitio; hero `clamp(3rem, min(5.7vw, 8svh), 5.5rem)`, sentence case, tracking `-0.035em` |
 | Texto / UI | DM Sans (`--font-body`, `--font-sans`) | Body `1rem / 1.6`; lede `1.0625rem / 1.65` |
-| Código | JetBrains Mono (`--font-mono`) | Código/identificadores + micro-etiquetas de diagrama (`0.6875rem`, tracking `0.08em`) |
+| Código / metadatos | JetBrains Mono (`--font-mono`) | Código/identificadores y micro-etiquetas técnicas (`.nm2-label`: `--nm2-label-size` `0.6875rem`, tracking `--nm2-label-track` `0.08em`, cifras tabulares, sin forzar caja para no alterar rutas) |
 
-Los títulos Outfit usan sentence case, tracking ajustado y líneas
-equilibradas; los titulares Orbital Display se renderizan en mayúsculas
-(`text-transform`) con tracking `0.12em`, la cadencia del lettering SVG
-(gap de 16 unidades sobre la caja de 120).
+Los títulos van en sentence case, tracking ajustado y líneas equilibradas.
+La lectura técnica no viene del ancho de letra sino de la mono en los
+metadatos, de las cifras tabulares (`font-variant-numeric`) y de la retícula
+descrita más abajo.
 Las medidas adaptativas concretas están extraídas en `DESIGN.md`.
 
 | Token | Valor |
@@ -151,10 +153,17 @@ Radios y tokens de layout tienen su fuente en `app/orbital.css`;
 por defecto** (ancho completo, sin radio); el atributo
 `data-fullbleed="false"` —que solo el TransitionLab escribe— recupera el
 marco fluido `calc(100% - 2 * var(--nm2-frame-gap))` para comparación.
-El wordmark Orbital sobresale intencionadamente del borde inferior
+La superficie del hero es un **campo medido** dibujado en CSS
+(`hero-background.tsx`): base carbón, retícula de reglas 24/120 px
+(`--nm2-grid-minor`, `--nm2-grid-major`), marco con reglilla de ticks
+(`--nm2-measure-inset`, `--nm2-measure-rule`, `--nm2-measure-tick`) y la
+franja de calibración de seis tonos en el borde inferior. Sin WebGL y sin
+póster: el `h1` es el LCP. El warp fluido de Paper Shaders sigue disponible
+donde el arte es el sujeto (`design-system/art`, `art-mount.tsx`), no el
+fondo. El wordmark Orbital sobresale intencionadamente del borde inferior
 (`--nm2-hero-sign-h` / `--nm2-hero-sign-out` / `--nm2-hero-sign-reserved`
-reservan la parte colgante para no cortarla) y la palabra rotativa usa la
-fuente Orbital Display con tinta espectral vía `--nm2-rotor-ink`. El hero
+reservan la parte colgante para no cortarla) y la palabra rotativa va en
+Outfit mayúsculas con tinta espectral vía `--nm2-rotor-ink`. El hero
 reserva 104px para la navegación superpuesta y puede crecer en móvil o zoom.
 `app/orbital-shell.css` define la barra flotante a ancho de marco y el layout
 asimétrico de `PageHero`, con altura mínima `clamp(560px, 86svh, 960px)`
@@ -310,7 +319,7 @@ El núcleo puro está en `variants.ts` (`renderVariant`). Cinco variantes, con s
 
 El scroll desplaza la frontera (±0,12·`intensity`) y el puntero fino la abomba con una gaussiana; el grano es un hash determinista, no `Math.random`. Home usa `tear` en las cuatro bandas (`org-in`, `org-out`, `proof-in`, `proof-out`) con `height={360}` — la altura es una prop opcional de `SectionTransition` que fija `--nm2-transition-h`; el lab sigue pudiendo sobreescribirla por banda. Las secciones adyacentes conservan solo `--nm2-band-space` de aire (ver la escala de ritmo).
 
-`TransitionLab` es una herramienta de desarrollo: permite cambiar variante, parámetros y altura en vivo, invertir `from`/`to` por banda, reenmarcar el hero (`fullbleed: false` recupera la variante enmarcada para comparación; fullbleed es el default publicado), alternar el arte de `#org` (orbe ↔ blueprint), forzar un efecto de titulares y evaluar titulares en la fuente Orbital Display real (`data-headings="orbital"` ⇄ `"sans"` = Outfit); guarda la configuración en `localStorage` (`nm2-transition-lab`). **Nunca está activo en producción** (solo `NODE_ENV=development` lo enciende). Ojo: el provider y su CSS sí se sirven siempre — `transition-lab.tsx` (contexto, provider, storage y los hooks que leen los componentes vivos) va en el bundle y las reglas `.nm2-transition-lab*` viven en `orbital-home.css`; lo que nunca se descarga es la UI del panel, que vive en `transition-lab-panel.tsx` tras un límite `next/dynamic` (`ssr: false`) y solo se pide cuando el lab está activo.
+`TransitionLab` es una herramienta de desarrollo: permite cambiar variante, parámetros y altura en vivo, invertir `from`/`to` por banda, reenmarcar el hero (`fullbleed: false` recupera la variante enmarcada para comparación; fullbleed es el default publicado), alternar el arte de `#org` (orbe ↔ blueprint), forzar un efecto de titulares y evaluar titulares en la fuente Orbital Display real (`data-headings="orbital"` opt-in; el default publicado es `"sans"` = Outfit); guarda la configuración en `localStorage` (`nm2-transition-lab`, con `version` de esquema: al cambiar un default publicado, el registro viejo no lo fija). **Nunca está activo en producción** (solo `NODE_ENV=development` lo enciende). Ojo: el provider y su CSS sí se sirven siempre — `transition-lab.tsx` (contexto, provider, storage y los hooks que leen los componentes vivos) va en el bundle y las reglas `.nm2-transition-lab*` viven en `orbital-home.css`; lo que nunca se descarga es la UI del panel, que vive en `transition-lab-panel.tsx` tras un límite `next/dynamic` (`ssr: false`) y solo se pide cuando el lab está activo.
 
 ## Accesibilidad y revisión pendiente
 

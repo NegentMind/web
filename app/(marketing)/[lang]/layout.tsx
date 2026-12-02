@@ -81,24 +81,25 @@ export default async function LocaleLayout({
   if (!isLocale(lang)) notFound();
   const copy = getSiteCopy(lang);
   return (
-    <html lang={lang} className={fontVarsV2} data-headings="orbital" suppressHydrationWarning>
+    <html lang={lang} className={fontVarsV2} data-headings="sans" suppressHydrationWarning>
       <body className="nm2-site">
         {/* Pre-hydration heading-mode restore: the lab persists
             orbitalHeadings in localStorage (nm2-transition-lab) but only
             mirrors it on <html> after hydration — headings painted in the
             SSR default, then visibly swapped fonts seconds later. This
-            synchronous script applies the stored choice before first
-            paint. Keep in sync with transition-lab.tsx STORAGE_KEY. */}
+            synchronous script applies the stored opt-in before first paint.
+            Outfit is the shipped default (Notion · Marca: Orbital is the
+            wordmark lettering, titles are Outfit), so the script only
+            escalates to "orbital" on an explicit true. Keep in sync with
+            transition-lab.tsx STORAGE_KEY. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var s=JSON.parse(localStorage.getItem("nm2-transition-lab"));if(s&&s.composition&&s.composition.orbitalHeadings===false)document.documentElement.dataset.headings="sans"}catch(e){}`,
+            __html: `try{var s=JSON.parse(localStorage.getItem("nm2-transition-lab"));if(s&&s.version>=2&&s.composition&&s.composition.orbitalHeadings===true)document.documentElement.dataset.headings="orbital"}catch(e){}`,
           }}
         />
-        {/* No manual preloads live here: next/font already emits its own
-            preload for the hashed orbital-display woff2 (the literal
-            /fonts/orbital-display.woff2 URL was a wasted fetch), and the
-            hero poster preload moved into Hero so it only ships on the
-            home route that actually paints it. */}
+        {/* No manual preloads live here: next/font emits its own preload for
+            every hashed woff2 it serves, and the hero no longer ships a
+            poster image — its field is drawn in CSS. */}
         {/* Organization + WebSite structured data for search engines and
             LLM crawlers; emitted on every marketing route, deduplicated by
             parsers on @type. */}
