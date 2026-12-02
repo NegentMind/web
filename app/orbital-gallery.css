@@ -412,3 +412,159 @@
 .nm2-demo__ui-card {
   max-width: 26rem;
 }
+
+/* ---- wordmark specimen (dev only) ----------------------------------- */
+
+.nm2-logo-lab {
+  display: grid;
+  gap: var(--nm2-section-gap);
+  width: min(100% - (2 * var(--nm2-gutter)), var(--nm2-container));
+  margin-inline: auto;
+  padding-block: calc(var(--nm2-header-h) + 4rem) var(--nm2-section-gap);
+}
+
+.nm2-logo-lab__intro {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 48rem;
+}
+
+.nm2-logo-lab__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.nm2-logo-lab__lede {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--nm2-muted);
+}
+
+.nm2-logo-option {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--nm2-rule);
+}
+
+.nm2-logo-option__meta {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.nm2-logo-option__index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--nm2-muted);
+}
+
+.nm2-logo-option__name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.nm2-logo-option__spec {
+  margin: 0.25rem 0 0;
+}
+
+.nm2-logo-option__note {
+  margin: 0.5rem 0 0;
+  max-width: 54ch;
+  color: var(--nm2-muted);
+}
+
+.nm2-logo-option__stage {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.nm2-logo-option__scale {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--nm2-rule);
+  border-radius: var(--nm2-radius-card);
+  background: var(--nm2-section);
+}
+
+.nm2-logo-option__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nm2-logo-option__nav {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--nm2-muted);
+}
+
+.nm2-logo-option__pairing {
+  display: grid;
+  gap: 1rem;
+}
+
+.nm2-logo-option__pairing .nm2-heading {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Scale by width: the lockup is geometry, so it has an intrinsic ratio. */
+.nm2-logo-option__bar :is(.nm2-wordmark-svg, .nm2-wm) {
+  width: 8.5rem;
+}
+
+.nm2-logo-option__bar .nm2-wm {
+  font-size: 0.9375rem;
+}
+
+.nm2-logo-option__display :is(.nm2-wordmark-svg, .nm2-wm) {
+  width: min(100%, 42rem);
+  height: auto;
+}
+
+.nm2-logo-option__display .nm2-wm {
+  font-size: clamp(2.25rem, 6.4vw, 4.5rem);
+}
+
+.nm2-logo-option__mark :is(.nm2-wordmark-svg, .nm2-wm) {
+  width: 9rem;
+  height: auto;
+}
+
+.nm2-logo-option__mark .nm2-wm {
+  font-size: 1.125rem;
+}
+
+/* Text reference (option 00) only; the five variants are SVG. */
+.nm2-wm {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--nm2-text);
+}
+
+.nm2-wm--current {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.nm2-wm__dot {
+  width: 0.12em;
+  height: 0.12em;
+  border-radius: 50%;
+  background-image: var(--nm2-spectrum-conic);
+}
