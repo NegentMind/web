@@ -8,8 +8,8 @@ Para **marketing Orbital**, los valores ejecutables viven en `app/orbital.css`,
 que importa, en orden, `orbital-hero.css`, `orbital-pages.css`,
 `orbital-scenes.css`, `orbital-home.css`, `orbital-vanta.css` y
 `orbital-shell.css`. `DESIGN.md` es la ficha
-visual extraída; la dirección aprobada está en
-`docs/dev/_archive/site-v2-design.md`.
+visual extraída; los registros históricos de dirección están archivados fuera
+del árbol público.
 Este contrato describe código local con la ronda de navegador ya realizada y
 el gate `typecheck`/`build` en el CI, no una auditoría de
 accesibilidad aprobada.

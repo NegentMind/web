@@ -5,9 +5,8 @@ Actualizado: 2026-11-30.
 Marketing Orbital escrito localmente; home, arte y shell aceptados estáticamente
 y la ronda de navegador realizada. El gate de `typecheck` y `build` lo ejecuta el
 CI (`.github/workflows/ci.yml`) en cada push a `main` y en cada PR.
-Dirección aprobada en `docs/dev/_archive/site-v2-design.md` y ejecución en
-`docs/dev/_archive/plans/2026-11-16-orbital-site-v2.md`. Sus diagnósticos iniciales no
-describen el árbol nuevo.
+Los registros históricos de diseño se archivaron fuera del árbol público; este
+documento describe el árbol vigente.
 
 ## Estructura de directorios
 
@@ -143,7 +142,7 @@ CSS posee la entrada del hero en primer render. Motion gestiona navegación, tit
 
 `FieldCanvas` ofrece `wave`, `orbit`, `network` y `memory`, con fallback SVG SSR determinista. Canvas 2D solo anima con movimiento permitido, intersección y pestaña visible; no necesita otra librería. El límite es 1.400 puntos desktop o 600 móvil/puntero grueso, DPR máximo 1,5 y objetivo de planificación de 30 fps, no rendimiento medido. `BlueprintScene` ofrece diagramas semánticos con etiquetas HTML e iconos Lucide cuando recibe `labels`, o sólidos SVG decorativos cuando no las recibe. `ScrollScene` posee su trazo y flotación; ya no hay tilt ni bucles de la geometría explicativa.
 
-`PageHero` comparte composición asimétrica entre Proyectos (`network`), VantaDB (`memory`), Laboratorio (`orbit`) y Contribuir (`wave`). La home alterna carbón con papel/plata y usa controles accesibles para explorar sistema, memoria, Scopegrain, holones y evidencia. El footer abre con el símbolo «n.» y cierra con el wordmark Orbital a ancho completo (`nm2-footer__signature`). `ViewportFade` y `PointerFeedback` son decorativos, no capturan interacción y no sustituyen el cursor nativo.
+`PageHero` comparte composición asimétrica entre Proyectos (`network`), VantaDB (`memory`), Laboratorio (`orbit`) y Contribuir (`wave`). La home alterna carbón con papel/plata y usa controles accesibles para explorar sistema, memoria, Scopegrain, investigación y evidencia. El footer abre con el símbolo «n.» y cierra con el wordmark Orbital a ancho completo (`nm2-footer__signature`). `ViewportFade` y `PointerFeedback` son decorativos, no capturan interacción y no sustituyen el cursor nativo.
 
 Paper Shaders está fijado en **0.0.82, Apache-2.0**. El runtime elegido usa
 `ShaderMount` vanilla público y `warpFragmentShader` de `@paper-design/shaders`

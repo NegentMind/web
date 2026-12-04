@@ -15,7 +15,7 @@ el sitio marketing.
 | Ruta | Contenido |
 |---|---|
 | `/[lang]` | Organización, trabajo actual y participación |
-| `/[lang]/projects` | Portafolio con estados activo / incubación / visión |
+| `/[lang]/projects` | Portafolio con estados activo / incubación / dirección |
 | `/[lang]/projects/vantadb` | Flagship activo y enlaces a su repositorio/documentación |
 | `/[lang]/about` | Laboratorio: propósito, principios y fundador |
 | `/[lang]/contribute` | Contribución, Discussions, soporte, conducta y seguridad |
@@ -83,7 +83,7 @@ El ritmo vertical sigue una escala única de tres tokens en `app/orbital.css`: `
 
 `FieldCanvas` ofrece `wave`, `orbit`, `network` y `memory`, con fallback SVG SSR determinista. Canvas 2D solo anima con movimiento permitido, intersección y pestaña visible; no necesita otra librería. El límite es 1.400 puntos desktop o 600 móvil/puntero grueso, DPR máximo 1,5 y objetivo de planificación de 30 fps, no rendimiento medido. `BlueprintScene` ofrece diagramas semánticos con etiquetas HTML e iconos Lucide cuando recibe `labels`, o sólidos SVG decorativos cuando no las recibe. `ScrollScene` posee su trazo y flotación; ya no hay tilt ni bucles de la geometría explicativa.
 
-`PageHero` comparte composición asimétrica entre Proyectos (`network`), VantaDB (`memory`), Laboratorio (`orbit`) y Contribuir (`wave`). La home alterna carbón con papel/plata unidos por bandas `SectionTransition` (cinco variantes en `variants.ts`; `tear` a `height={360}` es la variante por defecto de home) y usa controles accesibles para explorar sistema, memoria, Scopegrain, holones y evidencia. El footer abre con el símbolo «n.» y cierra con el wordmark Orbital repetido a ancho completo (`nm2-footer__signature`, `site-footer.tsx`), sobre el campo monocromático. `ViewportFade` se oculta mientras el hero cubre su franja; junto con `PointerFeedback` es decorativo, no captura interacción y no sustituye el cursor nativo.
+`PageHero` comparte composición asimétrica entre Proyectos (`network`), VantaDB (`memory`), Laboratorio (`orbit`) y Contribuir (`wave`). La home alterna carbón con papel/plata unidos por bandas `SectionTransition` (cinco variantes en `variants.ts`; `tear` a `height={360}` es la variante por defecto de home) y usa controles accesibles para explorar sistema, memoria, Scopegrain, investigación y evidencia. El footer abre con el símbolo «n.» y cierra con el wordmark Orbital repetido a ancho completo (`nm2-footer__signature`, `site-footer.tsx`), sobre el campo monocromático. `ViewportFade` se oculta mientras el hero cubre su franja; junto con `PointerFeedback` es decorativo, no captura interacción y no sustituye el cursor nativo.
 
 ## Comandos manuales
 
@@ -133,10 +133,8 @@ Ronda de consistencia 2026-11-18: escala de ritmo única (`--nm2-section-gap`/`-
 `typecheck` y `build` los ejecuta el CI en cada push (ver «Comandos manuales»); esta ronda no acredita auditoría WCAG completa ni rendimiento medido. Las capturas de
 baseline V1 (`redesign-before`) tampoco están presentes en `../os/brand/specimens/out/`.
 
-- Dirección aprobada: [`docs/dev/_archive/site-v2-design.md`](docs/dev/_archive/site-v2-design.md).
-- Plan: [`docs/dev/_archive/plans/2026-11-16-orbital-site-v2.md`](docs/dev/_archive/plans/2026-11-16-orbital-site-v2.md).
-- Los apartados de diagnóstico previo de esos registros describen el punto de
-  partida; los contratos locales de esta carpeta describen el código Orbital.
+- Los registros históricos de diseño se archivaron fuera del árbol público; los
+  contratos locales de esta carpeta describen el código Orbital.
 
 ## Deploy
 
