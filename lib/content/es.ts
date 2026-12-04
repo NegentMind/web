@@ -22,8 +22,6 @@ export const es: SiteCopy = {
     discussions: "Discusiones",
     support: "Apóyanos",
     crypto: "Cripto",
-    handbook: "Handbook",
-    handbookPending: "En preparación",
     conduct: "Código de conducta",
     security: "Política de seguridad",
     trademark: "Política de marcas",

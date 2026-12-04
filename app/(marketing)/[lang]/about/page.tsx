@@ -21,12 +21,6 @@ export function generateMetadata({ params }: MarketingPageProps) {
   return metadataForPage(params, "about");
 }
 
-// Public vision labels, not product-to-capability assignments.
-const HOLONS = [
-  "Cardinal", "Iris", "Meta", "Execute", "Sage",
-  "Plan", "Orchestra", "Reverb", "Reason",
-];
-
 export default async function AboutPage({ params }: MarketingPageProps) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -83,7 +77,7 @@ export default async function AboutPage({ params }: MarketingPageProps) {
             <p>{c.common.conceptual}</p>
           </div>
           <ul className="nm2-holon-names" aria-label={c.common.vision}>
-            {HOLONS.map((name) => <li key={name}>{name}</li>)}
+            {c.home.holons.items.map((item) => <li key={item.name}>{item.name}</li>)}
           </ul>
           <p className="nm2-holon-note">{a.vision.note}</p>
           <ActionLink href={hrefFor(lang, "vantadb")} variant="text">

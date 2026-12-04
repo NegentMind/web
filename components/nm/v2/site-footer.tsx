@@ -8,7 +8,6 @@ import {
   CONTACT_EMAIL,
   CONTACT_EMAIL_ENABLED,
   DISCUSSIONS_URL,
-  HANDBOOK_URL,
   KO_FI_URL,
   NOWPAYMENTS_URL,
   ORG_URL,
@@ -120,15 +119,6 @@ export function SiteFooter({
                 </li>
                 <li>
                   <ExtLink href={DISCUSSIONS_URL}>{copy.discussions}</ExtLink>
-                </li>
-                <li>
-                  {HANDBOOK_URL ? (
-                    <ExtLink href={HANDBOOK_URL}>{copy.handbook}</ExtLink>
-                  ) : (
-                    <span className="nm2-footer__pending" data-pending={copy.handbookPending}>
-                      {copy.handbook}
-                    </span>
-                  )}
                 </li>
                 <li>
                   <ExtLink href={KO_FI_URL}>{copy.support}</ExtLink>

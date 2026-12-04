@@ -22,8 +22,6 @@ export const en = {
     discussions: "Discussions",
     support: "Support us",
     crypto: "Crypto",
-    handbook: "Handbook",
-    handbookPending: "In preparation",
     conduct: "Code of conduct",
     security: "Security policy",
     trademark: "Trademark policy",

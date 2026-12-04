@@ -7,7 +7,7 @@ import type { LabProps } from "@/components/nm/v2/lab/registry";
 const COUNT = 2400;
 const CYCLE_SECONDS = 4.5;
 const REPEL_RADIUS = 90;
-const FALLBACK_WORDS = ["MEMORIA", "VISTA", "VOZ", "MANOS"];
+const FALLBACK_WORDS = ["AUTOMATIZABLE", "DELEGABLE", "AUDITABLE", "SEGURO"];
 
 function rng(seed: number) {
   let s = seed >>> 0;

@@ -38,8 +38,6 @@ export type FooterCopy = {
   discussions: string;
   support: string;
   crypto: string;
-  handbook: string;
-  handbookPending: string;
   conduct: string;
   security: string;
   trademark: string;
