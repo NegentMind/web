@@ -1,6 +1,6 @@
 # NEGENT MIND
 
-> An independent open-source engineering lab building infrastructure around AI models. Its flagship project is VantaDB: embedded persistent memory and hybrid retrieval for AI agents, with a Rust core and Python and TypeScript bindings under Apache-2.0.
+> An independent open-source engineering lab building local-first infrastructure for automatable, delegable, auditable and safe agentic work. Its active project is VantaDB: an embedded persistent memory engine for AI agents, with a Rust core and Python and TypeScript bindings under Apache-2.0.
 
 ## Site (English)
 
@@ -28,6 +28,6 @@
 
 ## Projects
 
-- **VantaDB** (active, Apache-2.0 core): embedded persistent memory and hybrid retrieval for AI agents. Rust core with Python and TypeScript bindings; local-first, one file, no daemon.
-- **Scopegrain** (in incubation, not yet published): coordination meta-harness for agent-assisted engineering workflows.
-- Research artifacts: prototypes that close their lifecycle as `research-complete` and are archived.
+- **VantaDB** (active, Apache-2.0 core): embedded persistent memory engine and hybrid retrieval for AI agents. Rust core with Python and TypeScript bindings; local-first, one file, no daemon.
+- **Scopegrain** (in incubation): public work in progress; no launch date or product offer announced.
+- **Research directions**: agentic session verification and provenance; no product or date announced.

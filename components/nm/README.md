@@ -67,7 +67,7 @@ Todos los que dibujan respetan `prefers-reduced-motion` en su propio código.
 - `hero-entrance.tsx` — entrada CSS del primer render del hero.
 - `hero-preset.ts` — presets de arte Orbital/strata-01 (fuente única para arte en vivo y exports).
 - `hero-warp.tsx` — warp Paper Shaders para donde el arte es el sujeto (`design-system/art`, `art-mount.tsx`); pool de 3 presets.
-- `holon-explorer.tsx` — explorador interactivo del mapa de holones.
+- `holon-explorer.tsx` — explorador interactivo del mapa de direcciones.
 - `motion-preference.tsx` — control global de pausa/reanudación en el footer.
 - `motion-provider.tsx` — estado compartido de movimiento + `html[data-motion]`.
 - `orbit-sigil.tsx` — sello del laboratorio en `/about`: símbolo «n.» dentro de un anillo orbital que respira con un punto espectral viajero; SVG+CSS puro, sin JS, animación solo bajo `html[data-motion="on"]` y anillo trazable con `data-draw`. Sustituible por `nm/ext/Orb` si el lead lo decide.

@@ -31,13 +31,13 @@ export const es: SiteCopy = {
     builtOpen: "hecho en abierto",
   },
   hero: {
-    title: "Software alrededor del modelo:",
-    titleWords: ["MEMORIA", "VISTA", "VOZ", "MANOS"],
+    title: "El modelo es el comienzo —",
+    titleWords: ["NO EL SISTEMA"],
     description:
-      "Laboratorio de ingeniería open source. Construimos la capa que falta alrededor de los modelos de IA.",
-    primaryAction: "Explorar proyectos",
+      "Construimos infraestructura local-first de confianza alrededor de modelos y agentes de IA. VantaDB, un motor embebido de memoria persistente, es la evidencia pública que conviene inspeccionar primero.",
+    primaryAction: "Empezar por VantaDB",
     secondaryAction: "Contribuir",
-    note: "Primer producto: VantaDB — memoria persistente, el SQLite para agentes de IA. Código público; evidencia antes que promesas.",
+    note: "Public code; evidence before promises.",
     pauseMotion: "Pausar animación",
     resumeMotion: "Reanudar animación",
     reducedMotion: "Movimiento reducido activado",
@@ -46,7 +46,7 @@ export const es: SiteCopy = {
     home: {
       title: "Infraestructura alrededor del modelo",
       description:
-        "Un laboratorio independiente de infraestructura open source para agentes de IA. Conoce VantaDB, nuestro proyecto principal de memoria persistente.",
+        "Un laboratorio independiente que construye infraestructura local-first para trabajo agéntico. Inspecciona VantaDB, el motor embebido de memoria persistente activo, y su evidencia pública.",
     },
     projects: {
       title: "Proyectos",
@@ -61,7 +61,7 @@ export const es: SiteCopy = {
     about: {
       title: "El laboratorio",
       description:
-        "Por qué existe NEGENT MIND, cómo trabajamos y hacia dónde vamos. Un laboratorio independiente que construye capacidades componibles alrededor de modelos de IA.",
+        "Por qué existe NEGENT MIND, cómo trabajamos y qué direcciones siguen siendo investigación. Un laboratorio independiente que construye infraestructura local-first para trabajo agéntico.",
     },
     contribute: {
       title: "Contribuir",
@@ -72,7 +72,7 @@ export const es: SiteCopy = {
   common: {
     active: "Activo",
     incubation: "En incubación",
-    vision: "Visión",
+    vision: "Dirección",
     source: "Código fuente",
     readDocs: "Leer el README",
     exploreVantadb: "Conocer VantaDB",
@@ -86,18 +86,18 @@ export const es: SiteCopy = {
   home: {
     statement: {
       title: "El modelo es un comienzo, no el sistema completo.",
-      body: "Un agente necesita dónde guardar lo importante, cómo recuperar contexto y límites para lo que puede hacer. NEGENT MIND construye infraestructura alrededor de modelos para no rehacer esas capacidades en cada proyecto.",
-      aside: "Para desarrolladores independientes e ingenieros que construyen agentes. Empieza por el software que existe; lee el resto como una dirección, no como una lista de funciones.",
+      body: "El trabajo con agentes de IA debe ser automatizable, delegable, auditable y seguro. NEGENT MIND construye infraestructura local-first alrededor de los modelos para que esas cualidades existan en software inspeccionable, no como promesas.",
+      aside: "VantaDB es el punto de partida concreto: un motor embebido de memoria persistente con código público. Lo que aún no existe se etiqueta como investigación o dirección, nunca como función.",
       system: {
-        controls: "Explorar el sistema conceptual",
+        controls: "Explorar los criterios de la misión",
         orbAction: "Fijar o liberar el color de acento",
-        boundary: "Un modelo en el centro, capacidades a su alrededor. Es un sistema conceptual, no una lista de módulos que NEGENT MIND ofrece hoy.",
+        boundary: "Un modelo en el centro, con cuatro criterios de calidad alrededor. Estos criterios no son módulos entregados ni una suite de productos.",
         items: [
-          { label: "Modelo", body: "El modelo es el centro de este diagrama, no toda la aplicación. El sistema que lo rodea determina qué contexto y herramientas puede usar." },
-          { label: "Memoria", body: "Conservar y recuperar contexto puede dar continuidad a una aplicación más allá de una interacción. La memoria persistente es nuestro punto de partida concreto con VantaDB." },
-          { label: "Percepción", body: "Un sistema puede necesitar convertir información entrante en contexto utilizable. Aquí, la percepción es una responsabilidad conceptual, no un módulo disponible de NEGENT MIND." },
-          { label: "Acción", body: "Un sistema puede conectar un modelo con herramientas dentro de los límites que fija la aplicación. Este diagrama no anuncia un producto de ejecución." },
-          { label: "Verificación", body: "Contrastar un resultado es una responsabilidad distinta de generar una respuesta. Es una dirección de diseño, no una garantía de que las respuestas de un modelo estén verificadas." },
+          { label: "Modelo", body: "El modelo es el centro de este diagrama, no todo el sistema. La infraestructura que lo rodea determina cómo puede controlarse e inspeccionarse el trabajo agéntico." },
+          { label: "Automatizable", body: "El trabajo agéntico repetible debería poder expresarse como pasos inspeccionables, no como interacción improvisada." },
+          { label: "Delegable", body: "Delegar exige alcance, contexto y límites explícitos; la responsabilidad debe permanecer visible." },
+          { label: "Auditable", body: "La auditabilidad requiere evidencia durable sobre qué ocurrió, qué se usó y qué cambió." },
+          { label: "Seguro", body: "La operación segura depende de control local, restricciones explícitas y acceso estrecho a herramientas." },
         ],
       },
     },
@@ -107,7 +107,7 @@ export const es: SiteCopy = {
         "VantaDB es el primer producto del laboratorio: un motor embebido que gobierna el ciclo de vida de la memoria de agentes —conservar, recuperar, priorizar, actualizar, invalidar y auditar.",
       vanta: {
         name: "VantaDB",
-        tagline: "SQLite for AI Agents",
+        tagline: "Motor de memoria embebido — «SQLite for AI Agents» como analogía de despliegue local-first.",
         problem:
           "La ventana de contexto es una mesa de trabajo que se vacía al cerrar la sesión, no un sistema de memoria: el contexto se pierde en el medio, cada token cuesta y nada gobierna lo que el agente conserva.",
         body: "VantaDB mantiene la memoria del agente dentro de la aplicación: un solo archivo .vanta, sin demonio y sin nube obligatoria. Tres capas estratifican lo que conviene conservar —un registro episódico append-only, un grafo semántico de hechos atómicos y un núcleo procedural protegido— mientras una consolidación asíncrona promueve lo que sobrevive.",
@@ -123,29 +123,29 @@ export const es: SiteCopy = {
       scopegrainBody: "Scopegrain es trabajo público en curso. Sigue en incubación, sin un anuncio de lanzamiento como producto.",
     },
     holons: {
-      title: "Una pieza por sí misma. Parte de algo mayor.",
-      definition: "Un holón tiene una función propia y, al mismo tiempo, forma parte de un sistema mayor.",
-      usage: "En NEGENT MIND usamos esta idea para ordenar capacidades que podrían colaborar sin perder una responsabilidad clara.",
-      boundary: "Es un mapa de diseño a largo plazo, no nueve productos disponibles. Cardinal no es otro nombre de VantaDB.",
-      controls: "Explorar los nueve holones y VantaDB",
-      whole: "el conjunto",
+      title: "Qué existe. Qué es solo dirección.",
+      definition: "VantaDB es software activo. Las demás celdas describen cualidades y preguntas de investigación alrededor del trabajo agéntico, no productos separados.",
+      usage: "Usa este mapa para inspeccionar la frontera entre evidencia y dirección; no anuncia una plataforma, una suite de productos ni fechas.",
+      boundary: "Estas son direcciones y criterios de calidad, no productos disponibles. VantaDB es el único software activo de este mapa.",
+      controls: "Explorar las direcciones y VantaDB",
+      whole: "trabajo agéntico",
       /* La pieza construida del mapa — ocupa el último asiento en el
-         explorador, no es un holón: membrana sólida entre permeables. */
+         explorador como membrana sólida entre membranas permeables. */
       vanta: {
         name: "VantaDB",
-        tagline: "SQLite for AI Agents",
-        body: "Memoria persistente embebida para agentes de IA — la única pieza de este mapa que ya existe como software.",
+        tagline: "Motor de memoria embebido — «SQLite for AI Agents» como analogía de despliegue local-first.",
+        body: "Memoria persistente embebida para agentes de IA — el software activo de este mapa.",
       },
       items: [
-        { name: "Cardinal", role: "Contexto y memoria de trabajo", body: "La dirección de Cardinal sería organizar contexto y memoria de trabajo dentro de un sistema mayor. Es una visión de diseño, no un producto disponible." },
-        { name: "Iris", role: "Percepción e ingesta", body: "La dirección de Iris sería abordar percepción e ingesta como una responsabilidad propia. Aquí no se anuncia un pipeline de ingesta disponible." },
-        { name: "Meta", role: "Verificación y metacognición", body: "La dirección de Meta sería abordar verificación y metacognición dentro de un sistema mayor. Su lugar en el mapa no afirma que exista software de verificación operativo." },
-        { name: "Execute", role: "Ejecución de herramientas", body: "La dirección de Execute sería abordar la ejecución de herramientas como una responsabilidad acotada. No es un servicio de ejecución disponible." },
-        { name: "Sage", role: "Corrección y feedback", body: "La dirección de Sage sería abordar corrección y feedback. No implica que exista un sistema autónomo de corrección disponible." },
-        { name: "Plan", role: "Capacidad en visión", body: "Parte del mapa a largo plazo; no se anuncia aquí como software disponible." },
-        { name: "Orchestra", role: "Capacidad en visión", body: "Parte del mapa a largo plazo; no se anuncia aquí como software disponible." },
-        { name: "Reverb", role: "Capacidad en visión", body: "Parte del mapa a largo plazo; no se anuncia aquí como software disponible." },
-        { name: "Reason", role: "Capacidad en visión", body: "Parte del mapa a largo plazo; no se anuncia aquí como software disponible." },
+        { name: "Automatizable", role: "Criterio de misión", body: "Una exigencia para la infraestructura agéntica, no un producto de automatización disponible." },
+        { name: "Delegable", role: "Criterio de misión", body: "Una exigencia para delegar con límites, no un producto de delegación disponible." },
+        { name: "Auditable", role: "Criterio de misión", body: "Una exigencia para trabajo inspeccionable, no un producto de auditoría disponible." },
+        { name: "Seguro", role: "Criterio de misión", body: "Una exigencia para operación restringida, no un producto de seguridad disponible." },
+        { name: "Verificación de sesiones", role: "Dirección de investigación", body: "La verificación de sesiones agénticas es investigación; no se anuncia producto ni fecha." },
+        { name: "Procedencia de sesiones", role: "Dirección de investigación", body: "La procedencia de sesiones agénticas es investigación; no se anuncia producto ni fecha." },
+        { name: "Memoria embebida", role: "Activo mediante VantaDB", body: "La memoria persistente existe como VantaDB; esta celda no es un producto separado." },
+        { name: "Despliegue local-first", role: "Principio de despliegue", body: "Una restricción visible en el diseño embebido de VantaDB, no un producto separado." },
+        { name: "Evidencia pública", role: "Principio de publicación", body: "El código y la evidencia reproducible preceden a las afirmaciones; esto no es una función." },
       ],
     },
     method: {
@@ -216,8 +216,8 @@ export const es: SiteCopy = {
         answer: "Sí. Un fallo reproducible, una corrección de documentación o una pregunta con contexto en GitHub Discussions son contribuciones válidas. La página Contribuir detalla las tres vías y qué contexto incluir.",
       },
       {
-        question: "¿Qué relación tiene VantaDB con los holones?",
-        answer: "VantaDB es la primera capacidad del mapa que existe como software: memoria persistente como proyecto independiente. El resto de los holones sigue siendo una visión de diseño a largo plazo, no productos anunciados.",
+        question: "¿Depende VantaDB de una suite de productos más amplia?",
+        answer: "No. VantaDB es software independiente para memoria persistente embebida. La verificación y la procedencia siguen siendo direcciones de investigación, no productos anunciados.",
       },
     ],
   },
@@ -236,7 +236,7 @@ export const es: SiteCopy = {
     },
     boundary: {
       title: "Un mapa de capacidades no es un catálogo de productos.",
-      body: "Los nueve holones describen una visión de largo plazo. No son nueve paquetes que puedes instalar. Cardinal forma parte de esa visión; no es otro nombre de VantaDB.",
+      body: "Las direcciones de investigación y diseño no son paquetes que puedas instalar. VantaDB es software activo; Scopegrain sigue en incubación y no se anuncia una suite integrada de productos.",
       action: "Entender la dirección del laboratorio",
     },
     closing: {
@@ -315,11 +315,11 @@ export const es: SiteCopy = {
   },
   about: {
     title: "Construir lo que rodea al modelo.",
-    description: "NEGENT MIND es un laboratorio independiente de infraestructura y capacidades para agentes de IA. Empezamos por la memoria persistente y mantenemos una visión más amplia, expresamente de largo plazo.",
+    description: "NEGENT MIND es un laboratorio independiente que construye infraestructura local-first de confianza para trabajo agéntico. Empezamos por la memoria persistente y etiquetamos verificación y procedencia como investigación, no como promesas de producto.",
     mission: {
       title: "Un modelo no es un agente completo.",
-      body: "Memoria, percepción, razonamiento, acción y verificación requieren infraestructura además de modelos. Trabajamos en piezas útiles de ese sistema, como proyectos independientes que puedan sostenerse por sí mismos.",
-      boundary: "No somos un proveedor de modelos. Tampoco anunciamos una plataforma integrada en la que ya exista cada capacidad.",
+      body: "Hacer que el trabajo agéntico sea automatizable, delegable, auditable y seguro requiere infraestructura además de modelos. Trabajamos en piezas útiles de ese sistema, como proyectos independientes que puedan sostenerse por sí mismos.",
+      boundary: "No somos un proveedor de modelos. Tampoco anunciamos una plataforma integrada ni una suite de productos.",
     },
     principles: {
       title: "Unos límites que merece la pena mantener.",
@@ -332,9 +332,9 @@ export const es: SiteCopy = {
       ],
     },
     vision: {
-      title: "Un mapa de intención. No software publicado.",
-      description: "Cardinal, Iris, Meta, Execute, Sage, Plan, Orchestra, Reverb y Reason son los nueve holones de nuestra visión de capacidades. Sus nombres describen una dirección, no nueve productos activos.",
-      note: "El proyecto activo es VantaDB. Cardinal no es VantaDB y este mapa no asigna productos actuales a holones futuros.",
+      title: "Direcciones de investigación. No software publicado.",
+      description: "La verificación y la procedencia de sesiones son direcciones de investigación para hacer inspeccionable el trabajo agéntico. No son productos anunciados y no se promete fecha.",
+      note: "El proyecto activo es VantaDB. No se anuncia una plataforma integrada ni una suite de productos.",
     },
     founder: {
       title: "Un laboratorio lo bastante pequeño para que su mantenedor tenga nombre.",
@@ -406,8 +406,8 @@ export const es: SiteCopy = {
         answer: "Debes entender, revisar y responsabilizarte de todo lo que envíes. Incluye las pruebas y la explicación que pide la guía de contribución; el código generado no demuestra que un cambio sea correcto.",
       },
       {
-        question: "¿Puedo construir uno de los nueve holones?",
-        answer: "Los holones son una visión de largo plazo, no nueve repositorios activos ni una lista de tareas preparada. Empieza por los proyectos existentes y conversa sobre una propuesta acotada antes de abordar una implementación grande.",
+        question: "¿Puedo construir una dirección de investigación futura?",
+        answer: "Las direcciones de investigación no son repositorios activos ni una lista de tareas preparada. Empieza por los proyectos existentes y conversa sobre una propuesta acotada antes de abordar una implementación grande.",
       },
     ],
     closing: {

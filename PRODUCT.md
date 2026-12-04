@@ -18,7 +18,7 @@ Sitio marketing bilingüe (EN/ES) de un laboratorio de ingeniería independiente
 
 ## Positioning
 
-Negent Mind desarrolla infraestructura y arquitecturas alrededor de los modelos; no es proveedor de modelos. Memoria persistente es la entrada concreta actual; percepción, razonamiento, acción verificable y las demás capacidades expresan dirección de largo plazo, no una oferta ya construida. Fuente estratégica: Notion (Identidad y Estrategia), ya contrastada para esta dirección. Scopegrain está en incubación pública WIP. Los nueve holones son visión; Cardinal no es VantaDB ni un producto entregado.
+Negent Mind desarrolla infraestructura local-first alrededor de los modelos; no es proveedor de modelos. La misión pública es hacer el trabajo con agentes más automatizable, delegable, auditable y seguro. Memoria persistente es la entrada concreta actual mediante VantaDB; verificación y procedencia de sesiones agénticas son investigación, no una oferta construida. Scopegrain está en incubación pública WIP; no se anuncia una plataforma integrada ni una suite de productos.
 
 ## Operating Context
 
@@ -30,7 +30,7 @@ Un único root layout vive en `app/(marketing)/[lang]/layout.tsx`: `orbital.css`
 
 - Escrito localmente: cinco páginas EN/ES, metadata por página, sitemap bilingüe, biblioteca `components/nm/v2`, hero con poster/fallback y mejora progresiva. No equivale a validación runtime ni cierre visual.
 - VantaDB está activo en `https://github.com/ness-e/Vantadb`; la transferencia a NegentMind aún no se ha hecho. No cambiar por anticipado su URL ni su marca de producto.
-- Scopegrain: repositorio público WIP en incubación, sin anuncio de lanzamiento, fecha ni oferta comercial. Nueve holones: visión explícita, no nueve productos disponibles.
+- Scopegrain: repositorio público WIP en incubación, sin anuncio de lanzamiento, fecha ni oferta comercial. Verificación y procedencia de sesiones agénticas: investigación, sin producto ni fecha anunciados.
 - Galerías `/[lang]/design-system` y `/[lang]/design-system/art` (`en | es`): internas, solo development, `noindex`, fuera del sitemap y `notFound()` fuera de development.
 - Handbook sigue en `null`; email tras flag `false`. No publicar enlaces privados de Notion ni prometer canales operativos sin habilitación.
 - Auth ampliada, blog, research, precios y otras superficies no forman parte de este alcance ni son próximos lanzamientos comprometidos. No sustituir contenido inexistente por secciones vacías.
@@ -48,7 +48,7 @@ Un único root layout vive en `app/(marketing)/[lang]/layout.tsx`: `orbital.css`
 ## Evidence on Hand
 
 - Notion: Identidad y Estrategia, Marca y contexto del Handbook ya contrastados. El Handbook no es todavía un enlace público habilitado.
-- Dirección y ejecución aprobadas: `docs/dev/site-v2-design.md` y `docs/dev/plans/2026-11-16-orbital-site-v2.md`. Sus diagnósticos previos son baseline, no estado actual del código.
+- Registros históricos de diseño: archivados fuera del árbol público; no son contratos vigentes.
 - Contratos web: `README.md`, `ARCHITECTURE.md`, `DESIGN_SYSTEM.md`, `DATA_MODELS.md`, `AGENTS.md`.
 - Implementación local: `components/nm/v2/`, `lib/content/`, `app/orbital*.css`; ficha visual `DESIGN.md`. La ronda de navegador de esta iteración está realizada: cinco rutas por idioma en escritorio, home y héroes interiores a 390×844, y hero a 1024×600. Se ejercieron selección de diagramas, menú móvil con Escape y retorno de foco, pausa/reanudación sin perder la selección y preferencia reducida real de Chromium. La consola de una sesión normal nueva no mostró errores ni el aviso espurio de movimiento reducido. `npm run typecheck` y `npm run build` los ejecuta el CI en cada push; la ronda posterior con Playwright sobre el build de producción cubrió rutas, 404, interacción, foco, menú móvil y movimiento reducido. Evidencias de esa ronda: capturas locales de la sesión de auditoría (no versionadas).
 - `../os/brand/specimens/out/redesign-before/` conserva fotos de V1: no son evidencia visual del nuevo sitio.
@@ -57,7 +57,7 @@ Un único root layout vive en `app/(marketing)/[lang]/layout.tsx`: `orbital.css`
 ## Product Principles
 
 1. Organización primero; VantaDB como entrada concreta, no sustituto de toda la organización.
-2. Evidencia antes que marketing: separar activo, incubación y visión; enlazar artefactos reales.
+2. Evidencia antes que marketing: separar activo, incubación y dirección; enlazar artefactos reales.
 3. Carbón y plata organizan la lectura; el espectro expresa posibilidades sin convertirse en telemetría ni oferta ficticia.
 4. Contenido inmediato y movimiento opcional: poster/fallback, reduced motion, pausa y visibilidad antes que espectáculo bloqueante.
 5. Participación con caminos reales y colaboración escrita; no prometer canales ni material todavía no públicos.

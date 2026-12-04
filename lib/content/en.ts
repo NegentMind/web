@@ -31,13 +31,13 @@ export const en = {
     builtOpen: "built in the open",
   } satisfies FooterCopy,
   hero: {
-    title: "Software around the model:",
-    titleWords: ["MEMORY", "SIGHT", "VOICE", "HANDS"],
+    title: "The model is the beginning —",
+    titleWords: ["NOT THE SYSTEM"],
     description:
-      "An open-source engineering lab. We build the missing layer around AI models.",
-    primaryAction: "Explore projects",
+      "We build local-first trust infrastructure around AI models and agents. VantaDB, an embedded persistent memory engine, is the public evidence to inspect first.",
+    primaryAction: "Start with VantaDB",
     secondaryAction: "Contribute",
-    note: "First product: VantaDB — persistent memory, the SQLite for AI agents. Public code; evidence before promises.",
+    note: "Public code; evidence before promises.",
     pauseMotion: "Pause animation",
     resumeMotion: "Resume animation",
     reducedMotion: "Reduced motion enabled",
@@ -46,7 +46,7 @@ export const en = {
     home: {
       title: "Infrastructure around the model",
       description:
-        "An independent lab building open-source infrastructure for AI agents. Explore VantaDB, our persistent-memory flagship, and the work behind it.",
+        "An independent lab building local-first infrastructure for agentic work. Inspect VantaDB, the active embedded persistent memory engine, and its public evidence.",
     },
     projects: {
       title: "Projects",
@@ -61,7 +61,7 @@ export const en = {
     about: {
       title: "The lab",
       description:
-        "Why NEGENT MIND exists, how we work, and where we are headed. An independent lab building composable capabilities around AI models.",
+        "Why NEGENT MIND exists, how we work, and which directions remain research. An independent lab building local-first infrastructure for agentic work.",
     },
     contribute: {
       title: "Contribute",
@@ -72,7 +72,7 @@ export const en = {
   common: {
     active: "Active",
     incubation: "In incubation",
-    vision: "Vision",
+    vision: "Direction",
     source: "Source code",
     readDocs: "Read the README",
     exploreVantadb: "Explore VantaDB",
@@ -86,18 +86,18 @@ export const en = {
   home: {
     statement: {
       title: "The model is a beginning, not the whole system.",
-      body: "An agent needs somewhere to keep what matters, a way to use context again, and boundaries for what it can do. NEGENT MIND builds infrastructure around models so those capabilities do not have to be rebuilt for every project.",
-      aside: "For independent developers and engineers building agents. Start with the software that exists; read the rest as a direction, not a feature list.",
+      body: "Work with AI agents should be automatable, delegable, auditable, and safe. NEGENT MIND builds local-first infrastructure around models so those qualities exist in inspectable software rather than as promises.",
+      aside: "VantaDB is the concrete starting point: an embedded persistent memory engine with public source. What does not exist yet is labeled research or direction, never a feature.",
       system: {
-        controls: "Explore the conceptual system",
+        controls: "Explore the mission criteria",
         orbAction: "Pin or release the accent color",
-        boundary: "A model at the center, capabilities around it. This is a conceptual system, not a list of modules NEGENT MIND currently ships.",
+        boundary: "A model at the center, with four quality criteria around it. These criteria are not shipped modules or a product suite.",
         items: [
-          { label: "Model", body: "The model is the center of this diagram, not the whole application. The surrounding system determines which context and tools it can use." },
-          { label: "Memory", body: "Keeping and retrieving context can give an application continuity beyond one interaction. Persistent memory is our concrete starting point with VantaDB." },
-          { label: "Perception", body: "A system may need to turn incoming information into usable context. Here, perception is a conceptual responsibility, not an available NEGENT MIND module." },
-          { label: "Action", body: "A system may connect a model to tools within boundaries set by the application. This diagram does not announce an execution product." },
-          { label: "Verification", body: "Checking an outcome is a responsibility beyond generating a response. This is a design direction, not a guarantee that a model's answers are verified." },
+          { label: "Model", body: "The model is the center of this diagram, not the whole system. Infrastructure around it determines how agent work can be controlled and inspected." },
+          { label: "Automatable", body: "Repeatable agent work should be expressible as inspectable steps rather than ad hoc interaction." },
+          { label: "Delegable", body: "Delegation requires explicit scope, context and boundaries; responsibility must remain visible." },
+          { label: "Auditable", body: "Auditability requires durable evidence about what happened, what was used and what changed." },
+          { label: "Safe", body: "Safe operation depends on local control, explicit constraints and narrow access to tools." },
         ],
       },
     },
@@ -107,7 +107,7 @@ export const en = {
         "VantaDB is the lab's first product: an embedded engine that governs the lifecycle of agent memory — keep, retrieve, prioritize, update, invalidate and audit.",
       vanta: {
         name: "VantaDB",
-        tagline: "SQLite for AI Agents",
+        tagline: "Embedded memory engine — “SQLite for AI Agents” as a local-first deployment analogy.",
         problem:
           "The context window is a workbench that empties when the session ends, not a memory system: recall fades in the middle, every token has a cost, and nothing governs what the agent keeps.",
         body: "VantaDB keeps an agent's memory inside the application: one .vanta file, no daemon, no required cloud service. Three layers stratify what is worth keeping — an append-only episodic log, a semantic graph of atomic facts and a protected procedural core — while an asynchronous consolidation run promotes what survives.",
@@ -123,29 +123,29 @@ export const en = {
       scopegrainBody: "Scopegrain is public work in progress. It remains in incubation, without a product launch announcement.",
     },
     holons: {
-      title: "A piece in its own right. Part of something larger.",
-      definition: "A holon has a function of its own while also belonging to a larger system.",
-      usage: "At NEGENT MIND, this idea organizes capabilities that could work together while keeping clear responsibilities.",
-      boundary: "This is a long-term design map, not nine available products. Cardinal is not another name for VantaDB.",
-      controls: "Explore the nine holons and VantaDB",
-      whole: "the whole",
-      /* The built piece of the map — seats last in the explorer, not a
-         holon: a solid membrane among permeable ones. */
+      title: "What exists. What is only direction.",
+      definition: "VantaDB is active software. The other cells describe qualities and research questions around agent work, not separate products.",
+      usage: "Use this map to inspect the boundary between evidence and direction; it does not announce a platform, a product suite, or dates.",
+      boundary: "These are directions and quality criteria, not available products. VantaDB is the only active software in this map.",
+      controls: "Explore the directions and VantaDB",
+      whole: "agent work",
+      /* The built piece of the map — seats last in the explorer as a solid
+         membrane among permeable ones. */
       vanta: {
         name: "VantaDB",
-        tagline: "SQLite for AI Agents",
-        body: "Embedded persistent memory for AI agents — the one piece of this map that already exists as software.",
+        tagline: "Embedded memory engine — “SQLite for AI Agents” as a local-first deployment analogy.",
+        body: "Embedded persistent memory for AI agents — the active software in this map.",
       },
       items: [
-        { name: "Cardinal", role: "Context and working memory", body: "The direction of Cardinal would be to organize context and working memory within a larger system. It is a design vision, not an available product." },
-        { name: "Iris", role: "Perception and ingestion", body: "The direction of Iris would be to address perception and ingestion as a distinct responsibility. No available ingestion pipeline is announced here." },
-        { name: "Meta", role: "Verification and metacognition", body: "The direction of Meta would be to address verification and metacognition within a larger system. Its place on the map is not a claim of working verification software." },
-        { name: "Execute", role: "Tool execution", body: "The direction of Execute would be to address tool execution as a bounded responsibility. This is not an available execution service." },
-        { name: "Sage", role: "Correction and feedback", body: "The direction of Sage would be to address correction and feedback. It does not imply that an autonomous correction system is available." },
-        { name: "Plan", role: "Capability vision", body: "Part of the long-term map; not announced here as available software." },
-        { name: "Orchestra", role: "Capability vision", body: "Part of the long-term map; not announced here as available software." },
-        { name: "Reverb", role: "Capability vision", body: "Part of the long-term map; not announced here as available software." },
-        { name: "Reason", role: "Capability vision", body: "Part of the long-term map; not announced here as available software." },
+        { name: "Automatable", role: "Mission criterion", body: "A quality bar for agent infrastructure, not an available automation product." },
+        { name: "Delegable", role: "Mission criterion", body: "A quality bar for bounded delegation, not an available delegation product." },
+        { name: "Auditable", role: "Mission criterion", body: "A quality bar for inspectable work, not an available audit product." },
+        { name: "Safe", role: "Mission criterion", body: "A quality bar for constrained operation, not an available safety product." },
+        { name: "Session verification", role: "Research direction", body: "Verification of agentic sessions is research; no product or date is announced." },
+        { name: "Session provenance", role: "Research direction", body: "Provenance for agentic sessions is research; no product or date is announced." },
+        { name: "Embedded memory", role: "Active through VantaDB", body: "Persistent memory exists as VantaDB; this cell is not a separate product." },
+        { name: "Local-first deployment", role: "Deployment principle", body: "A constraint visible in VantaDB's embedded design, not a separate product." },
+        { name: "Public evidence", role: "Publication principle", body: "Code and reproducible evidence come before claims; this is not a feature." },
       ],
     },
     method: {
@@ -216,8 +216,8 @@ export const en = {
         answer: "Yes. A reproducible bug report, a documentation fix or a question with context in GitHub Discussions are all valid contributions. The Contribute page details the three paths and the context to include.",
       },
       {
-        question: "How does VantaDB relate to the holons?",
-        answer: "VantaDB is the first capability on the map that exists as software: persistent memory as a standalone project. The rest of the holons remain a long-term design vision, not announced products.",
+        question: "Does VantaDB depend on a broader product suite?",
+        answer: "No. VantaDB is standalone software for embedded persistent memory. Verification and provenance remain research directions, not announced products.",
       },
     ],
   },
@@ -236,7 +236,7 @@ export const en = {
     },
     boundary: {
       title: "A capability map is not a product catalogue.",
-      body: "The nine holons describe a long-term vision. They are not nine packages you can install. Cardinal is part of that vision; it is not another name for VantaDB.",
+      body: "Research and design directions are not packages you can install. VantaDB is active software; Scopegrain remains in incubation, and no integrated product suite is announced.",
       action: "Understand the lab's direction",
     },
     closing: {
@@ -314,11 +314,11 @@ export const en = {
   },
   about: {
     title: "Build what belongs around the model.",
-    description: "NEGENT MIND is an independent lab working on infrastructure and capabilities for AI agents. We start with persistent memory and keep a broader, explicitly long-term vision.",
+    description: "NEGENT MIND is an independent lab building local-first trust infrastructure for agentic work. We start with persistent memory and label verification and provenance as research, not product promises.",
     mission: {
       title: "Models are not complete agents.",
-      body: "Memory, perception, reasoning, action and verification require infrastructure as well as models. Our work is to build useful pieces of that surrounding system, as independent projects that can stand on their own.",
-      boundary: "We are not a model provider. Nor are we announcing an integrated platform in which every capability already exists.",
+      body: "Making agent work automatable, delegable, auditable, and safe requires infrastructure as well as models. Our work is to build useful pieces of that surrounding system, as independent projects that can stand on their own.",
+      boundary: "We are not a model provider. Nor are we announcing an integrated platform or product suite.",
     },
     principles: {
       title: "A few constraints worth keeping.",
@@ -331,9 +331,9 @@ export const en = {
       ],
     },
     vision: {
-      title: "A map of intent. Not shipped software.",
-      description: "Cardinal, Iris, Meta, Execute, Sage, Plan, Orchestra, Reverb and Reason are the nine holons in our capability vision. These names describe a direction, not nine active products.",
-      note: "The active project is VantaDB. Cardinal is not VantaDB, and this map does not assign current products to future holons.",
+      title: "Research directions. Not shipped software.",
+      description: "Session verification and provenance are research directions for making agent work inspectable. They are not announced products, and no date is promised.",
+      note: "The active project is VantaDB. No integrated platform or product suite is announced.",
     },
     founder: {
       title: "Small enough to name the maintainer.",
@@ -405,8 +405,8 @@ export const en = {
         answer: "You must understand, review and take responsibility for everything you submit. Include the tests and explanation required by the contribution guide; generated code is not evidence that a change is correct.",
       },
       {
-        question: "Can I build one of the nine holons?",
-        answer: "The holons are a long-term vision, not nine active repositories or a ready-made issue list. Start with the existing projects and discuss a scoped proposal before committing to a large implementation.",
+        question: "Can I build a future research direction?",
+        answer: "Research directions are not active repositories or a ready-made issue list. Start with the existing projects and discuss a scoped proposal before committing to a large implementation.",
       },
     ],
     closing: {

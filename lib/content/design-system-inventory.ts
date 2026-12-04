@@ -369,8 +369,8 @@ export const COMPONENT_INVENTORY: InventoryEntry[] = [
     file: "nm/v2/holon-explorer.tsx",
     category: "scenes",
     purpose: {
-      es: "Explorador interactivo del mapa de holones.",
-      en: "Interactive explorer for the holon map.",
+      es: "Explorador interactivo del mapa de direcciones.",
+      en: "Interactive explorer for the direction map.",
     },
     usedIn: ["/"],
   },
